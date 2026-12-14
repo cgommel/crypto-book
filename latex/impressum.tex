@@ -1,0 +1,62 @@
+% =============================================================
+% Impressum — Rückseite des Titelblatts (innere Umschlagseite).
+%
+% Wird vom Hauptbuch-Master direkt nach der Titelseite eingebunden.
+% Branch und Commit kommen aus _gitinfo.tex, das das Makefile vor jedem
+% Build schreibt (gitignored). Fehlt die Datei (Build ohne make),
+% greifen die Rückfallwerte unten.
+% =============================================================
+
+% Adresse des öffentlichen Repos — an EINER Stelle, damit sie beim
+% Anlegen oder Umziehen des Repos nur hier geändert werden muss.
+\providecommand{\buchrepo}{https://github.com/cgommel/crypto-book}
+
+\providecommand{\gitbranch}{unbekannt}
+\providecommand{\gitsha}{unbekannt}
+\providecommand{\gitdatum}{\today}
+\InputIfFileExists{_gitinfo}{}{}
+
+\clearpage
+\thispagestyle{empty}
+\null\vfill
+
+{\small\raggedright
+\textbf{Alice und Bob im Chiffrenland}\par
+\medskip
+© 2026 Christoph Gommel\par
+
+\bigskip
+\textbf{Lizenz.}
+Der Text dieses Buchs mit allen Aufgaben, Lösungen, Zeichnungen und
+Werkstattbögen steht unter der Lizenz
+\emph{Creative Commons Namensnennung – Weitergabe unter gleichen
+Bedingungen 4.0 International} (CC BY-SA 4.0). Du darfst das Buch
+kopieren, weitergeben und verändern, auch gewerblich, solange du den
+Urheber nennst und deine Fassung unter derselben Lizenz weitergibst.
+Lizenztext: \url{https://creativecommons.org/licenses/by-sa/4.0/deed.de}\par
+
+\medskip
+Die Python-Programme stehen unter der MIT-Lizenz und dürfen ohne
+diese Auflage in eigenen Projekten verwendet werden. Die Fotos haben
+eigene Lizenzen; Urheber und Lizenz jedes Fotos stehen im Bildnachweis
+am Ende des Buchs. Gesetzt in Source Serif, Source Sans und Source
+Code Pro (SIL Open Font License).\par
+
+\bigskip
+\textbf{Entstehung.}
+Dieses Buch ist mit Unterstützung von KI entstanden. Idee, Konzept und
+Auswahl stammen vom Autor; Texte, Aufgaben und Programme wurden im
+Dialog mit einem KI-Sprachmodell entworfen, nachgerechnet und
+überarbeitet. Die Verantwortung für den Inhalt liegt beim Autor. Wer
+einen Fehler findet, tut allen einen Gefallen, wenn er ihn meldet.\par
+
+\bigskip
+\textbf{Quellen.}
+Die LaTeX-Quellen, die Programme und die Werkstattbögen liegen unter\\
+\url{\buchrepo}\par
+
+\bigskip
+\textbf{Stand.}
+Branch \texttt{\gitbranch}, Commit \texttt{\gitsha}, gebaut am \gitdatum.\par
+}
+\clearpage

@@ -1,5 +1,5 @@
 ---
-stand: b59ba54
+stand: 8fdb373
 datum: 2026-12-14
 ---
 
@@ -51,6 +51,8 @@ liegen vendored unter `latex/fonts/`.
 │   │                          Hauptbuch-Master (Titelseite, \maxetappe)
 │   ├── buch-rumpf.tex         Body fürs Hauptbuch (Schleife über die Etappen)
 │   ├── auszug-rumpf.tex       Body für Auszüge (\auszugvon .. \auszugbis)
+│   ├── impressum.tex          Rückseite des Titelblatts (Lizenz, KI-Hinweis, Git-Stand)
+│   ├── bildquellen.tex        Quellenregister der Fotos
 │   ├── praeambel.tex          Pakete, Geometrie, Schriften, Kopfzeile
 │   ├── farben.tex             CMYK-Farbset für die vier Aufgabentypen
 │   ├── befehle.tex            Aufgaben-Umgebungen, Code-Snippet-Wrapper
@@ -81,6 +83,16 @@ liegen vendored unter `latex/fonts/`.
 \begin{werkzeugcheck}{Titel}      ... \end{werkzeugcheck}     % grün
 \begin{angriff}{N}{Titel}         ... \end{angriff}           % ziegelrot, neu
 ```
+
+## Impressum und Git-Stand
+
+Die Rückseite des Titelblatts (`latex/impressum.tex`) nennt Lizenz,
+KI-Unterstützung, Repo-Adresse sowie Branch und Commit. `make` schreibt dafür
+vor jedem Build `latex/_gitinfo.tex` (`latex/scripts/gitinfo.py`, gitignored).
+Ein `+` hinter dem Hash heißt: Beim Bauen gab es uncommittete Änderungen. Für
+ein PDF, das weitergegeben wird, erst committen, dann bauen.
+
+Die Repo-Adresse steht an genau einer Stelle: `\buchrepo` in `impressum.tex`.
 
 ## Fotos
 

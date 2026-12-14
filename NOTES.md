@@ -107,3 +107,18 @@ das ist gewollt und wird in Aufgabe und Lösung thematisiert.
   Bogens kommt dafür ohne `center`-Umgebungen und ohne Absatzabstand aus;
   unten bleiben rund 3 cm Luft. Maßstab für künftige Bögen: Felder zum
   Hineinschreiben mindestens etwa 9 mm.
+
+## 2026-12-14 — Impressum
+
+Rückseite des Titelblatts: Titel, © 2026, CC BY-SA 4.0 (Text), MIT (Code),
+Verweis auf den Bildnachweis, Schriften, Hinweis auf KI-unterstützte
+Entstehung, Repo-Adresse, Branch + Commit + Baudatum.
+
+**Annahme, bitte prüfen:** Als Adresse steht
+`https://github.com/cgommel/crypto-book` im Impressum (Christoph sprach von
+einem GitHub-Link; das Schwesterbuch liegt unter `cgommel/…`). Dieses Repo
+gibt es noch nicht, und laut globaler Regel ist sonst Gitea der Ort für
+private Projekte. Sobald klar ist, wo das Buch öffentlich liegt: `\buchrepo`
+in `latex/impressum.tex` anpassen und `origin` setzen.
+
+Der KI-Hinweis nennt bewusst kein Produkt („KI-Sprachmodell").

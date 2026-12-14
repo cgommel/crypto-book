@@ -19,7 +19,7 @@ BUILD_DIR  := build/latex
 PDF_DIR    := pdf
 HAUPTBUCH  := alice-und-bob-im-chiffrenland
 
-.PHONY: all buch clean shell test-code container container-clean
+.PHONY: all buch gitinfo clean shell test-code container container-clean
 
 all: buch
 
@@ -28,7 +28,12 @@ all: buch
 # das PDF erfolgreich gebaut wird (Glossar braucht zwei Durchläufe,
 # hyperref-Warnings beim ersten Durchlauf). Wir tolerieren das mit dem
 # vorangestellten "-" und prüfen am Ende explizit auf das PDF.
-buch: test-code
+# Git-Stand fürs Impressum: schreibt latex/_gitinfo.tex (gitignored) mit
+# Branch, Kurz-Hash und Datum. Details in latex/scripts/gitinfo.py.
+gitinfo:
+	@python3 $(LATEX_DIR)/scripts/gitinfo.py
+
+buch: test-code gitinfo
 	mkdir -p $(BUILD_DIR)/kapitel $(PDF_DIR) $(LATEX_DIR)/.snippets
 	-cd $(LATEX_DIR) && latexmk -f $(HAUPTBUCH).tex
 	@cp $(BUILD_DIR)/$(HAUPTBUCH).pdf $(PDF_DIR)/

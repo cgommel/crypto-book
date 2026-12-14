@@ -72,5 +72,9 @@ Christophs eigener Zähler und er gibt ihn frei.
 ## Git
 
 Branches `master` / `develop` / `feature/*`. Commit-Texte deutsch, kurz, ohne
-Hinweis auf KI. Remote: Gitea privat (`gitea.gommel.net`, Account `cgommel`) —
-Repo muss Christoph anlegen.
+Hinweis auf KI (im Buch selbst steht der KI-Hinweis im Impressum, das ist
+gewollt). Remote: noch keines. Das Impressum nennt
+`https://github.com/cgommel/crypto-book` — ob GitHub oder Gitea, ist mit
+Christoph zu klären; das Repo muss er anlegen.
+Vor der Weitergabe eines PDFs: erst committen, dann `make` (sonst steht ein `+`
+hinter dem Commit im Impressum).
