@@ -83,5 +83,6 @@ das ist gewollt und wird in Aufgabe und Lösung thematisiert.
   Vorderseite markiert" würde zwei Seiten statt einer verschenken.
 - Enigma ist Besuchstag 2 (von Christoph bestätigt); alle späteren Tage sind im
   Inhaltsplan um eins verschoben, das Buch hat damit elf Besuchstage.
-- Fotos erwünscht (Enigma, historische Chiffrierscheibe): frei lizenzierte
-  Bilder suchen, Bildnachweis-Anhang anlegen. Noch offen.
+- Fotos: Kandidaten mit Lizenz und Urheber stehen in `doku/bildquellen.md`.
+  Offen: Christophs Auswahl, dann Übernahme nach `latex/abbildungen/fotos/` und
+  Bildnachweis-Anhang.

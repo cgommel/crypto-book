@@ -1,0 +1,61 @@
+---
+stand: e0f56bb
+datum: 2026-12-14
+---
+
+# Bildquellen (Kandidaten)
+
+> Recherche vom 2026-12-14 auf Wikimedia Commons. Lizenz, Urheber und Größe
+> stammen aus den Commons-Metadaten (API), die Vorschaubilder wurden angesehen.
+> **Noch nichts ist ins Repo übernommen** — Christoph wählt aus. Vor der
+> Übernahme die Lizenzangabe auf der Dateiseite noch einmal prüfen.
+
+Adresse einer Datei: `https://commons.wikimedia.org/wiki/File:<Dateiname>`.
+
+## Regeln für die Übernahme
+
+- Bilder liegen im Repo unter `latex/abbildungen/fotos/` (keine externen Links).
+- Jedes Foto bekommt einen Eintrag im Bildnachweis des Buchs: Urheber, Lizenz,
+  Quelle, ggf. „bearbeitet" (Zuschnitt).
+- CC0 und gemeinfrei sind am einfachsten. CC BY und CC BY-SA sind in Ordnung:
+  Das Foto behält seine eigene Lizenz, das Buch (CC BY-SA 4.0) nennt sie.
+- Keine Bilder mit „NC" oder „ND".
+
+## Enigma (Besuchstag 2)
+
+| Empfehlung | Datei | Lizenz | Urheber | Größe | Was man sieht |
+|---|---|---|---|---|---|
+| **Hauptbild** | `Army ENIGMA - National Cryptologic Museum - DSC07782.JPG` | CC0 | Daderot | 3240×4320 | Draufsicht: Walzenfenster, Lampenfeld, Tastatur, Steckerbrett vorn. Typenschild „1937" |
+| **Innenleben** | `Enigma Machine A16672 open, letter L pressed.agr.jpg` | CC BY-SA 4.0 | ArnoldReinhold | 3024×4032 | Geöffnete Maschine, ein Finger drückt eine Taste, Walzensatz sichtbar |
+| **Walzen nah** | `Enigma rotors with alphabet rings.jpg` | CC0 | TedColes | 4034×3275 | Drei Walzen mit Buchstabenringen |
+| **Kontakte** | `Enigma rotors and spindle showing contacts rachet and notch.jpg` | gemeinfrei | TedColes | 3134×1662 | Einzelne Walzen mit Kontaktstiften, Achse, Kerbe |
+| Alternative | `Enigma Machine A16672 open plugboard.agr.jpg` | CC BY-SA 4.0 | ArnoldReinhold | 3590×3024 | Steckerbrett mit Kabeln von schräg vorn |
+| Alternative | `Enigma 1 cipher machine Museum of Communication Berlin INV. NO. 4.0.23443.jpg` | CC BY-SA 4.0 | Museum für Kommunikation Berlin | 3152×2102 | Freigestelltes Museumsfoto, eher klein im Bild |
+
+## Bombe (Besuchstag 2)
+
+| Empfehlung | Datei | Lizenz | Urheber | Größe | Was man sieht |
+|---|---|---|---|---|---|
+| **Hauptbild** | `Bletchley Park Bombe.jpg` | CC BY-SA 4.0 | Mike Peel | 2560×1920 | Nachbau der Bombe in Bletchley Park, Rückseite geöffnet |
+| Alternative | `Back of rebuilt Bombe showing wiring.jpg` | CC BY-SA 3.0 | TedColes | 3681×3241 | Verdrahtung der Rückseite, sehr dicht |
+
+## Chiffrierscheiben (Etappe 1)
+
+Eine Scheibe aus dem alten Rom gibt es nicht: Cäsars Verfahren ist nur als
+Textstelle bei Sueton überliefert. Die Chiffrierscheibe stammt von Leon
+Battista Alberti (um 1467).
+
+| Empfehlung | Datei | Lizenz | Urheber | Größe | Was man sieht |
+|---|---|---|---|---|---|
+| **Schönstes Objekt** | `Cäsar-Scheibe.JPG` | CC BY-SA 4.0 | Cherubino | 2592×1944 | Messingscheibe mit zwei Alphabetringen im Etui. Alter und Herkunft auf der Dateiseite nachlesen, bevor etwas dazu im Buch steht |
+| **Historisch** | `Alberti cipher disk.JPG` | CC BY-SA 3.0 | Augusto Buonafalce | 980×980 | Albertis Scheibe als Zeichnung. Klein; für eine Viertelseite reicht es |
+| **Lokalbezug** | `Encryption device, probably German, before 1587, severely damaged in 1945 - Mathematisch-Physikalischer Salon, Dresden - DSC08038.JPG` | gemeinfrei | Daderot | 3379×3148 | Verschlüsselungsgerät aus dem Mathematisch-Physikalischen Salon in Dresden, viele konzentrische Ringe, stark beschädigt |
+| Alternative | `Confederate cipher disk.jpg` | CC BY-SA 2.0 | austinmills | 1944×2592 | Scheibe der Konföderierten (amerikanischer Bürgerkrieg) auf Museumstafel |
+| Alternative | `The Union Cipher Disk (5176186267).jpg` | CC BY 2.0 | Ryan Somma | 1200×1200 | Scheibe der Nordstaaten, Buchstaben gegen Zahlenfolgen aus 1 und 8 |
+
+## Nicht geklärt
+
+- Fotos von Personen (Rejewski, Turing): nicht gesucht. Historische Porträts
+  haben oft unklare Rechte.
+- Die Commons-Suche war am Recherchetag überlastet; gefunden wurde über
+  Kategorien. Es gibt deutlich mehr Enigma-Fotos als hier gelistet.

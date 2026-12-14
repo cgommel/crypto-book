@@ -34,6 +34,7 @@ Details in [BUILD.md](BUILD.md).
 | [doku/zielpublikum.md](doku/zielpublikum.md) | Was Greta mitbringt, wohin es gehen soll |
 | [doku/schreibstil.md](doku/schreibstil.md) | Tonalität und Konventionen |
 | [doku/feedback-greta.md](doku/feedback-greta.md) | Rückmeldungen je Besuchstag |
+| [doku/bildquellen.md](doku/bildquellen.md) | Foto-Kandidaten mit Lizenz und Urheber |
 | [doku/LAYOUT_BRIEFING.md](doku/LAYOUT_BRIEFING.md) | Layout-Entscheidungen (aus dem Schwesterbuch) |
 | `latex/` | Quellen: Präambel, Aufgaben-Umgebungen, Etappen, Lösungen, Code |
 | `knowledge/` | Fremdliteratur (Standards, Datenblätter) |
