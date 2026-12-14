@@ -1,5 +1,5 @@
 ---
-stand: 5b80bbf
+stand: 3832f4e
 datum: 2026-12-14
 ---
 
@@ -49,6 +49,10 @@ erst der Disney-Film erfunden hat (z. B. der sprechende Türknauf).
 | Zwiddeldum und Zwiddeldei | Zwei, die gleich aussehen: Kollision | Tag 6 |
 | Rote Königin | Rennen, um auf der Stelle zu bleiben: Wettlauf der Schlüssellängen | Ausblick |
 | Haselmaus | Schläft fast immer: Batteriezähler, Offline-Schloss | Tag 4, Teil III |
+
+Festgelegt mit dem Einführungskapitel (2026-12-14): Alice (Senderin), Bob
+(Empfänger), Weißes Kaninchen (Bote), Grinsekatze (Eve), Herzkönigin (Mallory)
+stehen dort als Steckbriefe. Alles Weitere bleibt Vorschlag.
 
 Vorschlag: Kernbesetzung Kaninchen, Grinsekatze, Herzkönigin, Raupe; die
 übrigen als einmalige Gastauftritte.

@@ -122,3 +122,111 @@ Der KI-Hinweis nennt bewusst kein Produkt („KI-Sprachmodell").
 In den Zeilen 1 bis 10 des Briefs steht das R 48-mal, das leere Diagramm
 reichte nur bis 46. Die Höhe kommt jetzt als `\briefdiagrammhoehe` aus
 `etappe1_material.py` (nächste Fünferlinie über dem Spitzenwert, derzeit 50).
+
+## 2026-12-14 — Neue Buchgestaltung und Werkstattbögen als eigene Blätter
+
+Branch `feature/gestaltung`. Christoph wollte eine schickere Optik für das
+ganze Buch und überzeugendere Arbeitsblätter.
+
+### Buch (`latex/gestaltung.tex`)
+
+Eine Schicht über Präambel und Aufgaben-Umgebungen:
+
+- Hausfarbe `cTinte` (dunkles Tintenblau) für Überschriften, Fußlinie und
+  Randstriche; `cMerk` (warmes Gelb) für Merksatz- und Tipp-Rahmen.
+- Lesetext bleibt Source Serif Regular. Kapitel- und Abschnittsüberschriften
+  in Source Serif, farbig. Serifenlos sind Kästen, Etiketten, Aufgabentitel
+  und Bögen, und zwar in **Light und Semibold** (Schnitte ins Repo geholt,
+  `latex/fonts/README.md`). Durchgehend serifenloser Lesetext war ausprobiert
+  und verworfen; die Zeile steht auskommentiert am Ende der Datei.
+- Kapitelkopf: kurzer Balken, Etikett („Etappe 1“, am Gedankenstrich aus dem
+  Titel geschnitten), Titel, darunter das Band der vier Aufgabenfarben.
+- Fußzeile über Text- und Randspalte statt Kopfzeile: feine Linie in der
+  Hausfarbe, darunter Kapiteltitel und Seitenzahl. Ein gefüllter dunkler
+  Balken war ausprobiert und Christoph zu schwer.
+- Zeitangaben als kleines Schild (`\dauer{10}`).
+- Kästen nur umrandet, nie gefüllt, mit eckigen Ecken (Christoph: wenig bis
+  gar nicht abrunden).
+- Bausteine: `auftakt`, `randblock`, `lernziele` (Liste zum Abhaken, auch für
+  „Was du heute gelernt hast“), `\material`, `merksatz`, `tipp`, `\loesungzu`.
+- Titelseite als Linienzeichnung: zwei Alphabetringe, um drei verdreht, der
+  Titel darunter Cäsar-verschlüsselt (`scripts/titel_material.py`, Schlüssel 3).
+- Aufgabentitel in der abgedunkelten Farbe der Aufgabenart; die Randspalte
+  mit Symbol ist unverändert (die Ausrichtung dort war mühsam erarbeitet).
+
+Bewusst nicht angefasst: Satzspiegel des Buchs, Code-Blöcke (grauer Grund
+bleibt), Glossar. `doku/LAYOUT_BRIEFING.md` beschreibt weiter die Randspalte
+und die vier Aufgabenfarben; Kopfzeile und Überschriften dort sind überholt.
+
+### Bögen (`latex/werkstatt.tex`)
+
+- Umgebung `werkstattbogen`: eigener Satzspiegel (18 mm Rand), Kopf und
+  Farblinie im Shipout-Hook, Seitenlage und Seitenzahl hart geprüft
+  („Werkstattbogen-Fehler“ lässt `make` scheitern).
+- **Doppelseite ist Pflicht** (Christoph): Brief und Strichliste müssen
+  aufgeschlagen nebeneinander liegen, sonst wird das Zählen zur Qual.
+  Voreinstellung deshalb `beginn=links`, `seiten=2`. Ein erster Entwurf mit
+  Vorder- und Rückseite eines Blatts war genau falsch. Regel steht in `CLAUDE.md`.
+- Seitenfolge im Anhang von Etappe 1: Übersichtsseite mit Kapitelkopf →
+  Doppelseite Brief | Schlüsseltabelle, Strichliste, Diagramm → Notizblatt
+  mit Rechenkästchen (Rückseite der Strichliste, statt Leerseite) →
+  Bastelbogen auf eigenem Blatt. Buch bleibt bei 28 Seiten.
+- Brief mit 4,9 statt 4,1 mm breiten Zellen, ganz auf einer Seite;
+  Zählbereich (Zeilen 1 bis 10) am Rand markiert (`\chiffmarkbis`).
+- Auf der rechten Seite: Tipp neben der Schlüsseltabelle, Abhakliste der
+  Schritte (a) bis (f), Vergleichsprofil „Deutsch im Durchschnitt“. Die
+  Häufigkeitsliste hat eine Quelle (`\deutschsortiert` aus
+  `etappe1_material.py`), Kapitel und Bogen nutzen sie.
+- `bastelbogen` steht jetzt in derselben Datei und nutzt denselben Rahmen
+  (Fußzeile „Vorderseite“/„Rückseite“). Scheiben 12 % größer.
+- Fuß der Bögen wie im Buch: feine Linie in der Farbe des Bogens, Text
+  darunter abgedunkelt (Pastelltöne allein sind als Schrift zu blass).
+
+### Hineingetreten
+
+- `minipage[t]` richtet sich an der Grundlinie des ersten Kastens aus; für
+  Spalten nebeneinander `\vspace{0pt}` voranstellen (steckt in `werkspalte`).
+- Kleber am Ende einer `minipage` wird entfernt: `\leaders…\vfill` braucht
+  ein `\null` dahinter.
+- `\hrule` in einer leeren `\vbox` hat Breite null; Breite ausdrücklich angeben.
+- microtype kann unter XeTeX nicht sperren; Etiketten sperren über fontspec
+  (`LetterSpace`).
+- scrlayer-scrpage macht `\newgeometry` nicht mit; Kopf und Fuß der Bögen
+  deshalb mit festen Papierkoordinaten.
+- Die Commit-SHA für Source Sans in `latex/fonts/README.md` taugt nicht als
+  Download-Adresse; Tag `3.052R` verwenden.
+
+### Offen
+
+- Ausdruck steht aus: reicht die Strichspalte für 48 Striche beim R, trägt der
+  Light-Schnitt in kleinen Graden im Laserdruck, passt die größere innere
+  Scheibe sauber unter die äußere.
+- Die Übersichtsseite der Werkstattbögen ist nur zu einem Drittel gefüllt.
+- Eigenes PDF nur mit den Bögen zum Drucken (Make-Target) fehlt noch.
+- Auszug-Rumpf lädt die neue Gestaltung, ist damit aber noch nicht gebaut worden.
+
+## 2026-12-14 — Einführungskapitel „Bevor es losgeht“
+
+Branch `feature/einfuehrung` (auf `feature/gestaltung`). Christoph fehlte eine
+Einführung: Wer sind Alice und Bob, was hat es mit dem Kaninchenbau auf sich.
+
+- Neues unnummeriertes Kapitel `latex/einfuehrung.tex` vor Etappe 1, vier
+  Seiten: der Sturz, Tür und goldener Schlüssel (als Bild für das
+  Schlüsselproblem), Alice und Bob seit dem RSA-Aufsatz von 1978, Steckbriefe
+  der Besetzung, „Wozu das alles“.
+- Baustein `steckbrief` (mit `\steckbild` für ein Bild rechts) in
+  `latex/gestaltung.tex`.
+- Vier Tenniel-Zeichnungen von Wikimedia Commons, siehe `doku/bildquellen.md`.
+- Vorwort gekürzt: „Der Kaninchenbau“ und „Alice und Bob“ sind in die
+  Einführung gewandert, vorn steht nur noch ein Verweis.
+- Etappe 1 beginnt jetzt auf Seite 5, das Buch hat 32 Seiten.
+
+Annahmen: Greta kennt „Alice im Wunderland“ nicht aus eigener Lektüre; die
+Besetzung Kaninchen/Grinsekatze/Herzkönigin gilt damit als festgelegt.
+
+Hineingetreten: `wrapfigure` direkt nach einer Überschrift hebt deren
+Umbruchschutz auf (deshalb `\clearpage` vor „Die Tür und der Schlüssel“), und
+ein Kasten kurz nach dem Bild wird eingerückt, wenn man den Umfluss nicht mit
+`\WFclear` beendet.
+
+Offen: Seite 4 der Einführung trägt nur ein paar Zeilen.
