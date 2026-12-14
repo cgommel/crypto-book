@@ -20,7 +20,12 @@ Pro Familie sind nur die im Buch tatsächlich genutzten Schnitte
 abgelegt. Falls weitere Gewichte (Light, Semibold, Black, …) gebraucht
 werden, aus den oberen Quellen nachladen.
 
-- **Source Serif / Sans / Code Pro:** Regular, Italic, Bold, BoldItalic
+- **Source Serif / Code Pro:** Regular, Italic, Bold, BoldItalic
+- **Source Sans:** zusätzlich Light, LightItalic, Semibold, SemiboldItalic
+  (für die Buchgestaltung in `gestaltung.tex`; geladen vom Tag `3.052R`,
+  Prüfsumme des dortigen Regular stimmt mit dem hier abgelegten überein).
+  Achtung: Die SHA in der Tabelle funktioniert nicht in
+  `raw.githubusercontent.com`-Adressen, dort den Tag verwenden.
 - **STIX Two Math:** nur Regular (Math-Schrift, alle Symbole im
   Regular-Schnitt)
 

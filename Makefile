@@ -44,10 +44,10 @@ buch: test-code gitinfo
 	-cd $(LATEX_DIR) && latexmk -f $(HAUPTBUCH).tex
 	@cp $(BUILD_DIR)/$(HAUPTBUCH).pdf $(PDF_DIR)/
 	@# Bastelbögen: latexmk -f baut trotz Fehler weiter, deshalb hier hart prüfen.
-	@if grep -q "Bastelbogen-Fehler" $(BUILD_DIR)/$(HAUPTBUCH).log; then \
-	    grep "Bastelbogen-Fehler" $(BUILD_DIR)/$(HAUPTBUCH).log; \
-	    echo "FEHLER: Ein Bastelbogen würde beim Ausschneiden Inhalt zerstören."; exit 1; fi
-	@grep "Bastelbogen ok" $(BUILD_DIR)/$(HAUPTBUCH).log || true
+	@if grep -qE "(Bastel|Werkstatt)bogen-Fehler" $(BUILD_DIR)/$(HAUPTBUCH).log; then \
+	    grep -E "(Bastel|Werkstatt)bogen-Fehler" $(BUILD_DIR)/$(HAUPTBUCH).log; \
+	    echo "FEHLER: Ein Bogen passt nicht auf sein Blatt (Bastelbogen: Ausschneiden würde Inhalt zerstören)."; exit 1; fi
+	@grep -E "(Bastel|Werkstatt)bogen ok" $(BUILD_DIR)/$(HAUPTBUCH).log || true
 	@test -f $(PDF_DIR)/$(HAUPTBUCH).pdf && echo "OK $(PDF_DIR)/$(HAUPTBUCH).pdf"
 
 # --- Code-Sanity ----------------------------------------------------

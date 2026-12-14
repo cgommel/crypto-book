@@ -88,21 +88,21 @@
 % als Inline-Befehl keinen Absatzumbruch (\par) im Argument verträgt
 % ("Paragraph ended before \text@command was complete").
 \newenvironment{bleistiftuebung}[2]%
-  {\begin{aufgabe}{✏}{Bleistift-}{Übung #1}{cBleistift}{\bfseries #2.\par}}
+  {\begin{aufgabe}{✏}{Bleistift-}{Übung #1}{cBleistift}\aufgabentitel{cBleistift}{#2}}
   {\end{aufgabe}}
 
 \newenvironment{pythoneinheit}[2]%
-  {\begin{aufgabe}{⌨}{Python-}{Einheit #1}{cPython}{\bfseries #2.\par}}
+  {\begin{aufgabe}{⌨}{Python-}{Einheit #1}{cPython}\aufgabentitel{cPython}{#2}}
   {\end{aufgabe}}
 
 \newenvironment{werkzeugcheck}[1]%
-  {\begin{aufgabe}{⚙}{Werkzeug-}{Check}{cWerkzeug}{\bfseries #1.\par}}
+  {\begin{aufgabe}{⚙}{Werkzeug-}{Check}{cWerkzeug}\aufgabentitel{cWerkzeug}{#1}}
   {\end{aufgabe}}
 
 % Angriff: Greta bricht, was sie vorher gebaut hat. Neu gegenüber dem
 % Schwesterbuch; Symbol ⚔ (U+2694) kommt wie die anderen aus DejaVu Sans.
 \newenvironment{angriff}[2]%
-  {\begin{aufgabe}{⚔}{Angriff}{Nr. #1}{cAngriff}{\bfseries #2.\par}}
+  {\begin{aufgabe}{⚔}{Angriff}{Nr. #1}{cAngriff}\aufgabentitel{cAngriff}{#2}}
   {\end{aufgabe}}
 
 % --- Code-Snippet-Einbindung ---
@@ -138,79 +138,51 @@
 % \chiffluecke{}. Unter jedem Geheimbuchstaben bleibt Platz für den
 % handgeschriebenen Klartextbuchstaben. Die Zeilen erzeugt ein Skript
 % (latex/scripts/etappeN_material.py), nie von Hand tippen.
+\makeatletter
 \newcounter{chiffzeilennr}
 \newlength{\chiffbreite}\setlength{\chiffbreite}{4.1mm}
+% Abstand zwischen Schreibstrich und nächster Geheimtextzeile.
+\newlength{\chiffabstand}\setlength{\chiffabstand}{1.9mm}
+% Schrift der Geheimbuchstaben; ein Werkstattbogen darf sie größer setzen.
+\newcommand{\chiffschrift}{\ttfamily\bfseries}
+% Zählbereich: \chiffmarkbis{N}{Text} markiert die Zeilen 1 bis N mit einem
+% Farbstrich am linken Rand und schreibt den Text hochkant daneben.
+% Voreinstellung 0 = keine Markierung.
+\newcommand{\chiff@markbis}{0}
+\newcommand{\chiff@marktext}{}
+\newcommand{\chiffmarkbis}[2]{\def\chiff@markbis{#1}\def\chiff@marktext{#2}}
 \newcommand{\chiffzelle}[1]{%
   \parbox[t]{\chiffbreite}{\centering
-    {\ttfamily\bfseries #1}\\[0.8mm]
+    {\chiffschrift #1}\\[0.8mm]
     {\color{gray}\rule{0.8\chiffbreite}{0.3pt}}}%
 }
 \newcommand{\chiffluecke}{\hspace*{\chiffbreite}}
+% Der Farbstrich jeder markierten Zeile reicht 4 mm über die Grundlinie und
+% bis zur Mitte des Abstands unter dem Schreibstrich. Aufeinanderfolgende
+% Striche überlappen sich knapp und ergeben eine durchgehende Linie, ohne
+% dass die Zeilenhöhe hier bekannt sein muss.
+\newcommand{\chiff@marke}{%
+  \ifnum\value{chiffzeilennr}>\chiff@markbis\relax\else
+    \makebox[0pt][r]{\smash{\color{cBleistift}%
+      \rule[-\dimexpr 6.2mm+0.5\chiffabstand\relax]{1.1mm}{\dimexpr 10.2mm+0.5\chiffabstand\relax}}%
+      \hspace{6.5mm}}%
+    \ifnum\value{chiffzeilennr}=\numexpr\chiff@markbis/2\relax
+      \makebox[0pt][r]{\smash{\raisebox{-\dimexpr 6.2mm+0.5\chiffabstand\relax}{%
+        \rotatebox{90}{\makebox[0pt]{\sffamily\bfseries\scriptsize
+          \color{cBleistift!70!black}\chiff@marktext}}}}\hspace{9mm}}%
+    \fi
+  \fi}
 \newcommand{\chiffzeile}[1]{%
   \stepcounter{chiffzeilennr}%
   \par\noindent
+  \chiff@marke
   \makebox[0pt][r]{\raisebox{0pt}{\scriptsize\color{gray}\arabic{chiffzeilennr}\hspace{2mm}}}%
-  \mbox{#1}\par\vspace{1.9mm}%
+  \mbox{#1}\par\vspace{\chiffabstand}%
 }
 
-% --- Bastelbogen: Blatt, das zerschnitten werden darf ---
-% \begin{bastelbogen}{Name} ... \end{bastelbogen}
-%
-% Garantien (hart geprüft, Verstoß = Fehler mit dem Stichwort
-% "Bastelbogen-Fehler", den das Makefile im Log sucht und den Build
-% scheitern lässt):
-%   1. Der Inhalt steht auf einer PHYSISCHEN Vorderseite (rechte Seite).
-%      Gezählt wird mit dem Shipout-Zähler, also der echten Blattfolge im
-%      PDF, nicht mit der gedruckten Seitennummer (die im Vorspann römisch
-%      neu beginnt und in Auszügen versetzt sein kann).
-%   2. Der Inhalt passt auf genau eine Seite.
-%   3. Die Rückseite desselben Blatts wird von der Umgebung selbst erzeugt,
-%      ist gekennzeichnet und trägt sonst nichts.
-% Steht vor dem Bogen eine beschriebene Vorderseite, bleibt deren Rückseite
-% leer (Füllseite) — sie gehört zu einem anderen Blatt und bleibt ganz.
-\makeatletter
-\newcommand{\bastel@physischeseite}{\the\numexpr\ReadonlyShipoutCounter+1\relax}
-\newcommand{\bastel@fehler}[1]{%
-  \PackageError{bastelbogen}{Bastelbogen-Fehler: #1}{Siehe latex/befehle.tex.}}
-\newenvironment{bastelbogen}[1]{%
-  \clearpage
-  % Auf eine physische Vorderseite vorrücken; die Füllseite bleibt leer.
-  \ifodd\bastel@physischeseite\relax\else
-    \thispagestyle{empty}\null\clearpage
-  \fi
-  \xdef\bastel@start{\bastel@physischeseite}%
-  \xdef\bastel@name{#1}%
-  \ifodd\bastel@start\relax\else
-    \bastel@fehler{"#1" beginnt nicht auf einer Vorderseite}\fi
-  \ifodd\value{page}\relax\else
-    \bastel@fehler{"#1": Seitennummer \thepage\space ist gerade, das Blatt aber eine Vorderseite}\fi
-  \thispagestyle{empty}%
-  \noindent{\markerfont\Large ✂}\enspace
-  {\sffamily\small\textbf{Bastelbogen: #1.} Dieses Blatt darfst du
-   heraustrennen und zerschneiden. Auf der Rückseite steht nichts, was
-   du brauchst.}\par\medskip
-}{%
-  \clearpage
-  \ifnum\bastel@physischeseite=\numexpr\bastel@start+1\relax\else
-    \bastel@fehler{"\bastel@name" ist länger als eine Seite}\fi
-  % Rückseite desselben Blatts: gekennzeichnet, sonst leer.
-  \thispagestyle{empty}%
-  \null\vfill
-  \begin{center}
-    \color{gray}%
-    {\markerfont\Huge ✂}\par\bigskip
-    {\sffamily\Large Rückseite des Bastelbogens\par\medskip
-     \textbf{\bastel@name}\par\bigskip
-     \normalsize Diese Seite ist absichtlich frei.\par}
-  \end{center}
-  \vfill\null
-  \clearpage
-  \ifnum\bastel@physischeseite=\numexpr\bastel@start+2\relax\else
-    \bastel@fehler{Rückseite von "\bastel@name" ist nicht genau eine Seite}\fi
-  \typeout{Bastelbogen ok: "\bastel@name" auf Blatt mit den PDF-Seiten
-    \bastel@start\space und \the\numexpr\bastel@start+1\relax}%
-}
 \makeatother
+
+% Bastelbogen und Werkstattbogen stehen in werkstatt.tex.
 
 % --- Fotos mit Quellenregister ---
 % Jedes Foto wird einmal in bildquellen.tex angemeldet:
@@ -272,7 +244,7 @@
     „\csname foto@#1@datei\endcsname“. Verkleinert.}
 \newcommand{\bildnachweis}{%
   \ifx\foto@liste\@empty\else
-    \chapter*{Bildnachweis}
+    \chapter*{Bildnachweis}\markboth{Bildnachweis}{Bildnachweis}
     \addcontentsline{toc}{chapter}{Bildnachweis}
     {\small\raggedright
     \begin{description}[leftmargin=1.6cm, style=nextline, font=\sffamily\bfseries]

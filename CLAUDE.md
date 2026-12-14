@@ -29,6 +29,11 @@ Kryptographie-Buch für Greta, Schwesterprojekt von `~/git/redundancy-book`
 - **Fotos:** Lehrbuch-Anmutung, nicht wissenschaftliche Arbeit — Bilder folgen
   dem Lesefluss, gern mit umlaufendem Text (`\textbild`), gute Platzausnutzung
   (Christoph, 2026-12-14). Immer JPEG, nie PNG für Fotos (PDF-Größe).
+- **Gleichzeitig Gebrauchtes auf eine Doppelseite** (Christoph, 2026-12-14):
+  Was man beim Arbeiten zusammen im Blick braucht (Brief und Strichliste),
+  muss aufgeschlagen nebeneinander liegen, nie Vorder- und Rückseite eines
+  Blatts — sonst wird Zählen und Strichemachen zur Qual.
+  `werkstattbogen` erzwingt das in der Voreinstellung.
 - **Arbeitsblätter dicht setzen:** kein halb leeres Blatt, zusammengehörige
   Bögen auf möglichst wenige Seiten (Christoph, 2026-12-14).
 - Nach jeder Änderung `make` laufen lassen und die betroffenen Seiten ansehen

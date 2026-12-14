@@ -142,13 +142,19 @@ def main() -> int:
     # Das leere Diagramm auf dem Werkstattbogen muss den höchsten Balken der
     # Handzählung fassen: nächste Fünferlinie oberhalb des Spitzenwerts.
     diagrammhoehe = (hand.most_common(1)[0][1] // 5 + 1) * 5
+    deutsch_liste = ", ".join(
+        f"{b}/{w:.2f}" for b, w in sorted(DEUTSCH.items(), key=lambda paar: -paar[1])
+    )
     (ZIEL / "werte.tex").write_text(
         "% Erzeugt von latex/scripts/etappe1_material.py — nicht von Hand ändern.\n"
         "% \\gdef, weil die Kapitel in einer \\foreach-Schleife (Gruppe) geladen werden.\n"
         f"\\gdef\\briefzaehlzeilen{{{ZAEHLZEILEN}}}\n"
         f"\\gdef\\briefzaehlbuchstaben{{{sum(hand.values())}}}\n"
         f"\\gdef\\briefbuchstaben{{{gesamt}}}\n"
-        f"\\gdef\\briefdiagrammhoehe{{{diagrammhoehe}}}\n",
+        f"\\gdef\\briefdiagrammhoehe{{{diagrammhoehe}}}\n"
+        "% Deutsche Buchstabenhäufigkeit in Prozent, absteigend sortiert,\n"
+        "% als Liste für \\foreach \\b/\\w (Kapitel und Werkstattbogen).\n"
+        f"\\gdef\\deutschsortiert{{{deutsch_liste}}}\n",
         encoding="utf-8",
     )
     # Vollständige tabular-Umgebung: ein \input mitten in einer Tabelle

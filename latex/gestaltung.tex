@@ -1,0 +1,234 @@
+% =============================================================
+% Gestaltung des ganzen Buchs.
+%
+% Eine Schicht über Präambel und Aufgaben-Umgebungen. Die Haltung ist die
+% eines guten Arbeitsblatts, auf ein Buch übertragen (NOTES.md, 2026-12-14):
+%
+%   - eine Hausfarbe (Tinte) für alles Tragende: Überschriften, Fußbalken,
+%     Randstriche; dazu die vier Aufgabenfarben als wiederkehrendes Band
+%   - Überschriften in der Serifenschrift, farbig
+%   - Farbbalken im Fuß statt Kopfzeile mit Linie
+%   - Kästen nur umrandet, nie gefüllt; Randstrich statt Farbfläche
+%   - alles, was man abhaken kann, bekommt ein Kästchen
+%
+% Bausteine für die Kapitel:
+%   \dauer{N}                    Zeitangabe hinter einer Abschnittsüberschrift
+%   auftakt{Etikett}             Einstieg ins Kapitel, Randstrich, größere Schrift
+%   randblock{Etikett}           Block mit Randstrich und Etikett
+%   lernziele{Titel}             grün umrandeter Kasten mit Abhak-Liste (\item)
+%   \material{Text}              Materialzeile mit Etikett
+%   merksatz{Titel}              gelb umrandeter Kasten für Regeln
+%   tipp                         kleiner gelb umrandeter Hinweis
+%   \loesungzu{Farbe}{Art}{Titel}  Überschrift im Lösungsteil mit Farbmarke
+%   \vierfarbband{Breite}        das Band der vier Aufgabenfarben
+%   \abhakkaestchen              leeres Kästchen zum Abhaken
+%   \titelseite                  gestaltete Titelseite
+%
+% Wird nach befehle.tex geladen, vor werkstatt.tex.
+% =============================================================
+
+\makeatletter
+
+% --- Serifenlose Schrift: Light und Semibold ---
+% Die Sans läuft in einem leichteren Schnittpaar, das wirkt luftiger:
+% Light für Text, Semibold für Hervorhebungen. Überschreibt die
+% Einstellung der Präambel (Regular/Bold). Der Lesetext in Source Serif
+% bleibt Regular, damit er im Laserdruck nicht dünn wirkt.
+\setsansfont{SourceSans3}[
+  Path=fonts/source-sans/,
+  Extension=.otf,
+  UprightFont=*-Light,
+  ItalicFont=*-LightIt,
+  BoldFont=*-Semibold,
+  BoldItalicFont=*-SemiboldIt,
+  Scale=0.95,
+]
+
+% --- Kleinwerkzeug ---
+% Gesperrte Versalien für Etiketten. microtype kann unter XeTeX nicht
+% sperren, deshalb über fontspec.
+\newcommand{\etikett}[1]{%
+  {\sffamily\bfseries\footnotesize\addfontfeature{LetterSpace=9}\MakeUppercase{#1}}}
+
+\newcommand{\vierfarbband}[1]{%
+  \begingroup
+  \color{cBleistift}\rule{0.25\dimexpr#1\relax}{0.9mm}%
+  \color{cPython}\rule{0.25\dimexpr#1\relax}{0.9mm}%
+  \color{cWerkzeug}\rule{0.25\dimexpr#1\relax}{0.9mm}%
+  \color{cAngriff}\rule{0.25\dimexpr#1\relax}{0.9mm}%
+  \endgroup}
+
+\newcommand{\abhakkaestchen}{%
+  \raisebox{-0.6mm}{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.25mm}%
+    \fbox{\rule{0pt}{3.2mm}\hspace{3.2mm}}}}
+
+% --- Überschriften ---
+\setkomafont{disposition}{\sffamily\bfseries\color{cTinte}}
+\setkomafont{chapter}{\rmfamily\bfseries\huge}
+\setkomafont{section}{\rmfamily\bfseries\Large}
+\setkomafont{subsection}{\sffamily\bfseries\large}
+\setkomafont{chapterentry}{\sffamily\bfseries\color{cTinte}}
+
+% Kapitelkopf: kurzer Balken, darunter Etikett und Titel, darunter das Band.
+% Titel der Form „Etappe 1 — Der Sturz …“ werden am Gedankenstrich geteilt:
+% vorn das Etikett, hinten der eigentliche Titel. Die Kapitelnummer steht
+% dann nicht noch einmal davor. Im Anhang (A, B, …) dient der Buchstabe
+% als Etikett.
+\renewcommand*{\chapterformat}{}
+% Im Fußbalken steht der Kapiteltitel ohne Nummer („Etappe 1 — …“ trägt sie schon).
+\renewcommand*{\chaptermarkformat}{}
+\newcommand*{\appendixmore}{%
+  \renewcommand*{\chapterformat}{Anhang \thechapter}}
+\newcommand{\kapitel@etikett}{}
+\newcommand{\kapitel@titel}{}
+\renewcommand{\chapterlinesformat}[3]{%
+  \begingroup
+  \noexpandarg
+  \IfSubStr{#3}{ — }{%
+    \StrBefore{#3}{ — }[\kapitel@etikett]%
+    \StrBehind{#3}{ — }[\kapitel@titel]%
+  }{%
+    \def\kapitel@etikett{#2}\def\kapitel@titel{#3}%
+  }%
+  \parbox[b]{\textwidth}{\raggedright
+    {\color{cTinte}\rule{16mm}{1.8mm}}\par\vspace{3.5mm}
+    \ifx\kapitel@etikett\@empty\else
+      {\normalsize\color{cTinte!70}\etikett{\kapitel@etikett}}\par\vspace{1.2mm}
+    \fi
+    \kapitel@titel\par\vspace{0.5mm}
+    \vierfarbband{\textwidth}}%
+  \endgroup}
+\RedeclareSectionCommand[beforeskip=0pt, afterskip=1.4\baselineskip]{chapter}
+
+% Zeitangabe hinter der Abschnittsüberschrift: kleines umrandetes Schild.
+% Im PDF-Lesezeichen steht sie als Klammer.
+\newtcbox{\dauer@schild}{on line, enhanced, colback=white, colframe=cTinte!45,
+  boxrule=0.25mm, arc=0pt, boxsep=0pt, left=1.6mm, right=1.6mm,
+  top=0.7mm, bottom=0.7mm}
+\DeclareRobustCommand{\dauer}[1]{%
+  \texorpdfstring{\hspace{0.4em}\dauer@schild{\normalfont\sffamily\footnotesize
+    \color{cTinte!80}≈\,#1\,min}}{(≈ #1 min)}}
+
+% --- Listen: kleines Quadrat in der Hausfarbe statt Punkt ---
+\setlist[itemize,1]{label={\textcolor{cTinte!70}{\rule[0.28ex]{0.85ex}{0.85ex}}}}
+
+% --- Fußbalken statt Kopfzeile ---
+% Der Balken reicht über Textspalte und Randspalte. Außen die Seitenzahl,
+% innen der Kapiteltitel. Gilt auch für Kapitelanfänge (Stil plain).
+\KOMAoptions{headsepline=false, footwidth=textwithmarginpar}
+\clearpairofpagestyles
+\setkomafont{pageheadfoot}{\normalfont\sffamily\bfseries\footnotesize}
+\setkomafont{pagenumber}{\normalfont\sffamily\bfseries\footnotesize}
+\newcommand{\fussbalken}{%
+  \begingroup\setlength{\fboxsep}{0pt}%
+  \colorbox{cTinte}{\parbox[c][5.2mm][c]{\dimexpr\textwidth+\marginparsep+\marginparwidth\relax}{%
+    \color{white}%
+    \ifodd\value{page}%
+      \hspace*{3mm}\headmark\hfill\pagemark\hspace*{3mm}%
+    \else
+      \hspace*{3mm}\pagemark\hfill\headmark\hspace*{3mm}%
+    \fi}}%
+  \endgroup}
+\cfoot*{\fussbalken}
+
+% --- Block mit Randstrich und Etikett ---
+\newtcolorbox{randblock}[2][]{%
+  enhanced, breakable, frame hidden, colback=white, boxrule=0pt, arc=0pt,
+  boxsep=0pt, left=5mm, right=0pt, top=0.8mm, bottom=0.8mm,
+  borderline west={1.1mm}{0pt}{cTinte},
+  parbox=false,
+  before upper={{\color{cTinte}\etikett{#2}}\par\vspace{1mm}\noindent\ignorespaces},
+  before skip=0.9em, after skip=0.9em, #1}
+
+% Auftakt eines Kapitels: wie randblock, Schrift eine Stufe größer.
+\newenvironment{auftakt}[1]
+  {\begin{randblock}[fontupper=\large, after skip=1.2em]{#1}}
+  {\end{randblock}}
+
+% --- Umrandete Kästen ---
+\tcbset{buchkasten/.style={enhanced, colback=white, boxrule=0.45mm, arc=0pt,
+  boxsep=0pt, left=3mm, right=3mm, top=2.2mm, bottom=2.2mm, parbox=false,
+  before skip=0.9em, after skip=0.9em}}
+
+% Lernziele und Rückblick: Liste zum Abhaken.
+\newenvironment{lernziele}[1]{%
+  \begin{tcolorbox}[buchkasten, colframe=cWerkzeug,
+    before upper={{\sffamily\bfseries\color{cTinte}#1}\par\vspace{-1.5mm}}]
+  \begin{itemize}[label=\abhakkaestchen, leftmargin=7mm, labelsep=2.5mm,
+    itemsep=0.25em, topsep=0.3em, parsep=0pt]}
+  {\end{itemize}\end{tcolorbox}}
+
+% Merksatz: eine Regel, die man sich merken soll.
+\newtcolorbox{merksatz}[1]{buchkasten, colframe=cMerk,
+  before upper={{\color{cTinte}\etikett{#1}}\par\vspace{1mm}\noindent\ignorespaces}}
+
+% Tipp: kleiner Hinweis, auch innerhalb einer Aufgabe.
+\newtcolorbox{tipp}{buchkasten, colframe=cMerk, boxrule=0.3mm,
+  left=2.4mm, right=2.4mm, top=1.5mm, bottom=1.5mm, fontupper=\small,
+  before skip=0.5em, after skip=0.5em,
+  before upper={\noindent{\sffamily\bfseries Tipp.}\enspace\ignorespaces}}
+
+% Materialzeile unter den Lernzielen.
+\newcommand{\material}[1]{%
+  \par\smallskip\noindent{\color{cTinte}\etikett{Material}}\enspace
+  {\sffamily\small #1}\par\medskip}
+
+% --- Aufgabentitel: Farbe der Aufgabenart, abgedunkelt ---
+\newcommand{\aufgabentitel}[2]{{\sffamily\bfseries\color{#1!60!black}#2\par}\vspace{0.2em}}
+
+% --- Lösungsteil: Überschrift mit Farbmarke der Aufgabenart ---
+\newcommand{\loesungzu}[3]{%
+  \subsection*{\texorpdfstring{{\color{#1}\rule[-0.1ex]{1.1mm}{1.9ex}}\hspace{2.2mm}%
+    {\color{#1!60!black}#2}\hspace{0.6em}{\normalfont\sffamily #3}}{#2 — #3}}}
+
+% --- Titelseite ---
+% Linienzeichnung statt Farbfläche: zwei Alphabetringe wie auf der
+% Chiffrierscheibe, um drei Plätze verdreht (das D des inneren Rings steht
+% unter dem äußeren A, wie in Etappe 1). Die Zeile unter dem Titel ist der
+% Titel selbst, mit demselben Schlüssel verschlüsselt; sie kommt aus
+% scripts/titel_material.py.
+\newcommand{\titel@ring}[4]{% #1 = Radius innen, #2 = Radius außen, #3 = Verschiebung, #4 = Farbe
+  \draw[#4, line width=0.5mm] (0,0) circle (#2);
+  \draw[#4, line width=0.25mm] (0,0) circle (#1);
+  \foreach \b [count=\i from 0] in {A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z} {
+    \pgfmathsetmacro{\winkel}{90 - (\i-#3)*360/26}
+    \node[#4, font=\ttfamily\bfseries\LARGE, rotate=\winkel-90] at (\winkel:{(#1+#2)/2}) {\b};
+    \draw[#4, line width=0.25mm] (\winkel+180/26:#1) -- (\winkel+180/26:#2);
+  }}
+\newcommand{\titelseite}{%
+  \begin{titlepage}
+    \begin{tikzpicture}[remember picture, overlay, x=1mm, y=1mm]
+      % Scheibe unten rechts, über den Blattrand hinaus angeschnitten.
+      \begin{scope}[shift={([xshift=-38mm, yshift=62mm]current page.south east)}]
+        \clip (-180,-70) rectangle (38,150);
+        \titel@ring{88}{104}{0}{cTinte!30}
+        \titel@ring{71}{87}{3}{cAngriff!55}
+        \draw[cTinte!30, line width=0.25mm] (-3,0) -- (3,0) (0,-3) -- (0,3);
+      \end{scope}
+      % Farbiger Bund an der linken Kante.
+      \fill[cTinte] (current page.north west) rectangle ([xshift=9mm]current page.south west);
+    \end{tikzpicture}%
+    \raggedright
+    \vspace*{2.2cm}
+    {\color{cTinte}\rule{16mm}{1.8mm}}\par\vspace{7mm}
+    {\rmfamily\bfseries\color{cTinte}\fontsize{38}{44}\selectfont
+      Alice und Bob\\im Chiffrenland\par}
+    \vspace{7mm}
+    \vierfarbband{9cm}\par
+    \vspace{6mm}
+    {\ttfamily\bfseries\large\color{cTinte!55}\addfontfeature{LetterSpace=14}%
+      \input{abbildungen/titel/chiffre}\par}
+    \vfill
+    {\sffamily\bfseries\Large\color{cTinte}Christoph Gommel\par}
+    \vspace{1.5mm}
+    {\sffamily\color{cTinte!70}\today\par}
+    \vspace*{0.6cm}
+  \end{titlepage}}
+
+\makeatother
+
+% --- Fließtext ---
+% Lesetext in Source Serif (Voreinstellung der Präambel). Serifenlos sind nur
+% Kästen, Etiketten, Aufgabentitel und die Werkstattbögen. Zum Vergleich mit
+% durchgehend serifenlosem Text die folgende Zeile einschalten:
+% \renewcommand{\familydefault}{\sfdefault}
