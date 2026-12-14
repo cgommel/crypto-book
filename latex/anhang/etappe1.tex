@@ -26,27 +26,43 @@ grauen Zahlen am Rand sind Zeilennummern. Schreibe mit Bleistift.
 \input{abbildungen/etappe1/chiffrat}
 \endgroup
 
+% Ab hier ohne den halben Absatzabstand des Buchs und ohne center-Umgebungen
+% (die je einen Listenabstand kosten): Die Rückseite des Bogens muss
+% Briefende, Schlüsseltabelle, Strichliste und Diagramm fassen.
+\begingroup
+\setlength{\parskip}{0pt}
 \minisec{Schlüsseltabelle}
-Oben der Geheimbuchstabe, darunter der Klartextbuchstabe, sobald du ihn kennst.
+Oben der Geheimbuchstabe, darunter der Klartextbuchstabe, sobald du ihn kennst.\par\vspace{2mm}
 
-\begin{center}
+% Zwei Reihen zu 13 Buchstaben: Felder 9,4 mm breit und 9,5 mm hoch, damit
+% ein handgeschriebener Buchstabe samt Radieren hineinpasst.
+{\centering
 \setlength{\tabcolsep}{0pt}
-\renewcommand{\arraystretch}{1.5}
-\begin{tabular}{|l|*{26}{>{\centering\arraybackslash}p{4.4mm}|}}
+\begin{tabular}{|>{\,}l<{\,}|*{13}{>{\centering\arraybackslash}p{9.4mm}|}}
   \hline
-  \small Geheim\; & \ttfamily A&\ttfamily B&\ttfamily C&\ttfamily D&\ttfamily E&\ttfamily F&\ttfamily G&\ttfamily H&\ttfamily I&\ttfamily J&\ttfamily K&\ttfamily L&\ttfamily M&\ttfamily N&\ttfamily O&\ttfamily P&\ttfamily Q&\ttfamily R&\ttfamily S&\ttfamily T&\ttfamily U&\ttfamily V&\ttfamily W&\ttfamily X&\ttfamily Y&\ttfamily Z \\
+  \small Geheim & \ttfamily\bfseries A & \ttfamily\bfseries B & \ttfamily\bfseries C & \ttfamily\bfseries D & \ttfamily\bfseries E & \ttfamily\bfseries F & \ttfamily\bfseries G & \ttfamily\bfseries H & \ttfamily\bfseries I & \ttfamily\bfseries J & \ttfamily\bfseries K & \ttfamily\bfseries L & \ttfamily\bfseries M \\
   \hline
-  \small Klar & &&&&&&&&&&&&&&&&&&&&&&&&& \\
+  \small Klar\rule[-3mm]{0pt}{9.5mm} &  &  &  &  &  &  &  &  &  &  &  &  &  \\
   \hline
 \end{tabular}
-\end{center}
 
+\vspace{2mm}
+\begin{tabular}{|>{\,}l<{\,}|*{13}{>{\centering\arraybackslash}p{9.4mm}|}}
+  \hline
+  \small Geheim & \ttfamily\bfseries N & \ttfamily\bfseries O & \ttfamily\bfseries P & \ttfamily\bfseries Q & \ttfamily\bfseries R & \ttfamily\bfseries S & \ttfamily\bfseries T & \ttfamily\bfseries U & \ttfamily\bfseries V & \ttfamily\bfseries W & \ttfamily\bfseries X & \ttfamily\bfseries Y & \ttfamily\bfseries Z \\
+  \hline
+  \small Klar\rule[-3mm]{0pt}{9.5mm} &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+  \hline
+\end{tabular}
+\par}
+
+\vspace{2mm}
 \minisec{Strichliste und Häufigkeitsdiagramm}
 Zähle die Zeilen 1 bis \briefzaehlzeilen{} des Briefs. Im Diagramm steht
-ein Kästchen in der Höhe für einen Strich.
+ein Kästchen in der Höhe für einen Strich.\par\vspace{2mm}
 
-\begin{center}
-\renewcommand{\arraystretch}{1.22}
+{\centering
+\renewcommand{\arraystretch}{1.15}
 \begin{tabular}{|c|p{3.9cm}|c|c|c|p{3.9cm}|c|}
   \cline{1-3}\cline{5-7}
   & \small Striche & \small Anzahl & & & \small Striche & \small Anzahl \\
@@ -79,8 +95,8 @@ ein Kästchen in der Höhe für einen Strich.
   \cline{1-3}\cline{5-7}
 \end{tabular}
 
-\medskip
-\begin{tikzpicture}[x=0.50cm, y=0.125cm]
+\par\vspace{3mm}
+\begin{tikzpicture}[x=0.50cm, y=0.115cm]
   \draw[step=1, gray!35, very thin] (0.5, 0) grid (26.5, 46);
   \foreach \y in {5, 10, ..., 45} {
     \draw[gray!80, thin] (0.5, \y) -- (26.5, \y);
@@ -91,7 +107,9 @@ ein Kästchen in der Höhe für einen Strich.
     \node[font=\ttfamily\small, anchor=north] at (\i, -0.3) {\b};
   }
 \end{tikzpicture}
-\end{center}
+\par}
+
+\endgroup
 
 % Die Scheiben werden ausgeschnitten: bastelbogen stellt sicher, dass sie
 % auf einer Vorderseite stehen und die Rückseite frei und markiert ist.

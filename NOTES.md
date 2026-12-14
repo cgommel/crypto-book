@@ -102,3 +102,8 @@ das ist gewollt und wird in Aufgabe und Lösung thematisiert.
   Buchstabe) für Gretas Handschrift reichen — am Ausdruck ansehen.
 - Lizenzangaben der Fotos stammen aus der Commons-API, die Dateiseiten hat
   niemand gelesen.
+- Schlüsseltabelle nach Christophs Rückmeldung („zu wenig Platz") in zwei
+  Reihen zu 13 Buchstaben umgebaut, Felder 9,4 mm × 9,5 mm. Die Rückseite des
+  Bogens kommt dafür ohne `center`-Umgebungen und ohne Absatzabstand aus;
+  unten bleiben rund 3 cm Luft. Maßstab für künftige Bögen: Felder zum
+  Hineinschreiben mindestens etwa 9 mm.
