@@ -73,8 +73,8 @@ Christophs eigener Zähler und er gibt ihn frei.
 
 Branches `master` / `develop` / `feature/*`. Commit-Texte deutsch, kurz, ohne
 Hinweis auf KI (im Buch selbst steht der KI-Hinweis im Impressum, das ist
-gewollt). Remote: noch keines. Das Impressum nennt
-`https://github.com/cgommel/crypto-book` — ob GitHub oder Gitea, ist mit
-Christoph zu klären; das Repo muss er anlegen.
+gewollt). Remote: `origin` = `https://github.com/cgommel/crypto-book` (öffentlich, seit
+2026-12-14; dieselbe Adresse steht im Impressum). Alles im Repo ist damit
+öffentlich lesbar.
 Vor der Weitergabe eines PDFs: erst committen, dann `make` (sonst steht ein `+`
 hinter dem Commit im Impressum).

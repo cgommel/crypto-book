@@ -141,5 +141,5 @@ Der Buch-Build ruft es nicht auf.
 
 ## Noch nicht übernommen
 
-- CI (`.github/workflows` des Schwesterprojekts): kommt, sobald das Remote steht.
+- CI (`.github/workflows` des Schwesterprojekts): steht noch aus; das Remote gibt es seit 2026-12-14.
 - Auszug-Master und Make-Targets pro Besuchstag: kommen mit der ersten Etappe.

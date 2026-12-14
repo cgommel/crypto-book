@@ -26,10 +26,8 @@ Noch kein Kapiteltext — Christoph: „Noch nichts schreiben", „ganz langsam 
 - **Untertitel** des Buchs (Titelseite hat derzeit keinen).
 - Dosierung der Wunderland-Rahmengeschichte (Vorschlag in `doku/inhaltsplan.md`).
 - **Termin** von Gretas erstem Besuchstag.
-- **Remote:** Repo `crypto-book` in Gitea (`gitea.gommel.net`, Account `cgommel`)
-  muss Christoph anlegen; danach `origin` setzen und pushen.
-- **CI** aus dem Schwesterprojekt übernehmen, sobald das Remote steht
-  (dort GitHub Actions; für Gitea prüfen).
+- **CI** aus dem Schwesterprojekt übernehmen (GitHub Actions; das Remote
+  steht seit 2026-12-14).
 - **Mode-5-Zähler** für Besuchstag 5 (Betriebsarten) finden (reines AES-CBC).
 - Kompletter AES-128-Block von Hand: Werkstattbogen mit Zwischenständen jeder Runde.
 - Mängelliste des Schwesterbuchs (`redundancy-book/doku/MAENGEL.md`) betrifft
@@ -114,11 +112,9 @@ Rückseite des Titelblatts: Titel, © 2026, CC BY-SA 4.0 (Text), MIT (Code),
 Verweis auf den Bildnachweis, Schriften, Hinweis auf KI-unterstützte
 Entstehung, Repo-Adresse, Branch + Commit + Baudatum.
 
-**Annahme, bitte prüfen:** Als Adresse steht
-`https://github.com/cgommel/crypto-book` im Impressum (Christoph sprach von
-einem GitHub-Link; das Schwesterbuch liegt unter `cgommel/…`). Dieses Repo
-gibt es noch nicht, und laut globaler Regel ist sonst Gitea der Ort für
-private Projekte. Sobald klar ist, wo das Buch öffentlich liegt: `\buchrepo`
-in `latex/impressum.tex` anpassen und `origin` setzen.
+**Bestätigt 2026-12-14:** Das Buch liegt öffentlich unter
+`https://github.com/cgommel/crypto-book` (bewusst GitHub statt Gitea, wie das
+Schwesterbuch); `develop` und `master` sind gepusht, samt `doku/` und
+`NOTES.md`, so von Christoph entschieden.
 
 Der KI-Hinweis nennt bewusst kein Produkt („KI-Sprachmodell").
