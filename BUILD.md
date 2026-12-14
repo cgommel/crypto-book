@@ -1,5 +1,5 @@
 ---
-stand: c88d73e
+stand: bce1b3e
 datum: 2026-12-14
 ---
 
@@ -78,6 +78,8 @@ liegen vendored unter `latex/fonts/`.
 │   ├── praeambel.tex          Pakete, Geometrie, Schriften, Kopfzeile
 │   ├── farben.tex             CMYK-Farbset für die vier Aufgabentypen
 │   ├── befehle.tex            Aufgaben-Umgebungen, Code-Snippet-Wrapper
+│   ├── gestaltung.tex         Buchweite Gestaltung: Überschriften, Fußzeile, Kästen, Titelseite
+│   ├── werkstatt.tex          Werkstattbögen als eigenständige Blätter (Umgebung, Bausteine)
 │   ├── glossar.tex            Glossar-Einträge
 │   ├── kapitel/etappeN.tex    Etappen
 │   ├── loesungen/etappeN.tex  Lösungen pro Etappe
@@ -150,6 +152,26 @@ und lässt `make` scheitern. Im Erfolgsfall steht im Log
 
 Voraussetzung für die Garantie: Das PDF wird doppelseitig ab PDF-Seite 1
 gedruckt, ohne vorgeschaltete Einzelseite.
+
+## Werkstattbögen als eigenständige Blätter
+
+`\begin{werkstattbogen}[seiten=2, beginn=links]{Farbe}{Kopfzeile}{Fußzeile}`
+(`latex/werkstatt.tex`) setzt einen Bogen mit eigenem Satzspiegel (18 mm Rand),
+eigenem Kopf und Farblinie im Fuß.
+
+- Voreinstellung ist die **Doppelseite**: Beginn auf einer linken Seite, zwei
+  Seiten. Beide Hälften liegen aufgeschlagen nebeneinander. Das ist Pflicht
+  für alles, was man gleichzeitig liest und ausfüllt (Brief und Strichliste).
+- `beginn=rechts` erzwingt eine Vorderseite, `beginn=egal` nimmt die nächste
+  Seite (Notizblatt).
+- Seitenlage und Seitenzahl werden hart geprüft. Läuft ein Bogen über oder
+  liegt er falsch, meldet LaTeX einen „Werkstattbogen-Fehler“ und `make`
+  scheitert, wie beim Bastelbogen.
+- Der Bastelbogen (`bastelbogen`) steht in derselben Datei und nutzt denselben
+  Rahmen.
+
+Bausteine (Auftrag, Tipp-Kasten, Abhakliste, Schlüsseltabelle, Strichliste,
+leeres Diagramm, Vergleichsprofil, Rechenkästchen) stehen im Kopf der Datei.
 
 ## Werkstattbögen neu erzeugen
 

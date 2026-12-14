@@ -1,0 +1,192 @@
+% =============================================================
+% Einführung vor Etappe 1: Woher Kaninchenbau, Alice und Bob kommen
+% und wer im Chiffrenland wohnt. Kein Rechnen, kein Bleistift.
+%
+% Unnummeriertes Kapitel (\addchap), damit Etappe 1 Kapitel 1 bleibt.
+% Der Titel wird am Gedankenstrich geteilt: vorn das Etikett.
+%
+% Fakten, die hier stehen und geprüft sind: Erstausgabe 1865 mit den
+% Zeichnungen von John Tenniel; Dodgson lehrte Mathematik in Oxford;
+% Bootsfahrt im Sommer 1862 mit drei Schwestern, eine hieß Alice;
+% Alice und Bob erstmals 1978 im RSA-Aufsatz von Rivest, Shamir und
+% Adleman; Eve von „eavesdropper“, Mallory von „malicious“.
+% Die Szenen folgen Carrolls erstem Kapitel, nichts aus dem Film.
+% =============================================================
+
+\addchap{Bevor es losgeht — Hinab in den Kaninchenbau}
+
+\begin{auftakt}{Zwei Geschichten, ein Buch}
+Dieses Buch borgt sich seine Figuren aus zwei Welten: aus einem
+Kinderbuch von 1865 und aus einem Fachaufsatz von 1978. Bevor du den
+ersten Buchstaben verschlüsselst, solltest du beide kennen. Das dauert
+zehn Minuten, und einen Bleistift brauchst du noch nicht.
+\end{auftakt}
+
+\section*{Der Sturz}
+
+\textbild{tenniel-kaninchen}{4.4cm}{Das Weiße Kaninchen sieht auf die
+Uhr. Zeichnung von John Tenniel für die Erstausgabe von 1865.}
+Alice sitzt mit ihrer Schwester am Ufer und langweilt sich. Die
+Schwester liest ein Buch ohne Bilder und ohne Gespräche, und wozu,
+denkt Alice, soll so ein Buch gut sein? Da läuft ein weißes Kaninchen
+vorbei. Das allein wäre nicht weiter bemerkenswert. Aber dieses
+Kaninchen murmelt, es komme zu spät, zieht eine Uhr aus der
+Westentasche, sieht nach und rennt weiter.
+
+Alice rennt hinterher, quer über die Wiese, und sieht gerade noch, wie
+das Kaninchen in einem Loch unter der Hecke verschwindet. Sie springt
+hinein, ohne eine Sekunde darüber nachzudenken, wie sie je wieder
+herauskommen soll.
+
+Dann fällt sie. Sie fällt so lange und so langsam, dass sie unterwegs
+die Schränke und Bücherregale an den Wänden betrachten kann. Sie nimmt
+im Vorbeifallen ein Marmeladenglas aus einem Regal (es ist leer) und
+überlegt, ob sie wohl gleich auf der anderen Seite der Erde herauskommt.
+
+So beginnt \emph{Alice im Wunderland}. Geschrieben hat es Charles
+Dodgson, der in Oxford Mathematik unterrichtete und sich als
+Schriftsteller Lewis Carroll nannte. Erzählt hat er die Geschichte
+zuerst im Sommer 1862 bei einer Bootsfahrt, drei Schwestern, die
+unterhalten werden wollten. Eine von ihnen hieß Alice.
+
+Der Kaninchenbau ist seitdem ein Bild geworden für etwas, das du
+vielleicht kennst: Du willst nur kurz eine Sache nachschauen, und drei
+Stunden später weißt du Dinge, von denen du am Morgen nicht einmal
+wusstest, dass es sie gibt. Im Englischen heißt das \emph{going down
+the rabbit hole}, und Leute, die mit Computern arbeiten, sagen es
+ständig.
+
+Dieses Buch ist so ein Kaninchenbau. Unten liegt das Chiffrenland.
+
+% Neue Seite: wrapfigure direkt nach der Überschrift hebt deren
+% Umbruchschutz auf, sie bliebe sonst allein am Seitenende stehen.
+\clearpage
+\section*{Die Tür und der Schlüssel}
+
+\textbild{tenniel-tuer}{3.3cm}{Hinter dem Vorhang: die Tür, zu der der
+goldene Schlüssel passt.}
+Unten landet Alice in einer langen, niedrigen Halle mit vielen Türen.
+Alle sind verschlossen. Auf einem dreibeinigen Tisch aus Glas liegt ein
+winziger goldener Schlüssel, der in keines der Schlösser passt — bis
+Alice hinter einem niedrigen Vorhang eine Tür entdeckt, keine vierzig
+Zentimeter hoch. Der Schlüssel passt. Hinter der Tür liegt der schönste
+Garten, den sie je gesehen hat. Nur passt Alice nicht hindurch.
+
+Auf dem Tisch steht inzwischen ein Fläschchen mit einem Zettel:
+\textsc{trink mich}. Alice trinkt und schrumpft, bis sie genau die
+richtige Größe für die Tür hat. Dann fällt ihr ein, dass der Schlüssel
+noch oben auf dem Glastisch liegt. Da kommt sie jetzt nicht mehr hin.
+
+% Umfluss des Bildes ausdrücklich beenden, sonst wird der Kasten eingerückt.
+\WFclear
+\begin{merksatz}{Merk dir diese Szene}
+Tür, Schloss und Schlüssel sind alle da, und Alice kommt trotzdem nicht
+hinein: Der Schlüssel liegt am falschen Ort. Dieses Problem begleitet
+dich durch das ganze Buch. Eine Chiffre zu bauen ist die kleinere
+Sorge. Den Schlüssel dorthin zu bringen, wo er gebraucht wird, ohne
+dass ihn unterwegs jemand sieht — das ist die größere.
+\end{merksatz}
+
+Carroll hätte der Vergleich gefallen. Er hat selbst Chiffren entworfen;
+einer davon begegnest du schon am ersten Besuchstag.
+
+\section*{Alice und Bob}
+
+Springen wir gut hundert Jahre weiter. 1978 beschreiben drei Forscher,
+Ron Rivest, Adi Shamir und Leonard Adleman, ein neues Verfahren, um
+Nachrichten zu verschlüsseln. Es heißt nach ihren Anfangsbuchstaben
+RSA, und du baust es in diesem Buch selbst nach.
+
+In solchen Aufsätzen hießen die beiden Leute, die einander Nachrichten
+schicken, bis dahin „A“ und „B“: A sendet an B, B antwortet A. Das
+liest sich so trocken, wie es klingt. Die drei schrieben stattdessen
+\textbf{Alice} und \textbf{Bob}.
+
+Die Namen blieben hängen. Heute heißen Senderin und Empfänger in fast
+jedem Lehrbuch so, und mit der Zeit haben sie Gesellschaft bekommen:
+eine Lauscherin namens Eve (vom englischen \emph{eavesdropper}), eine
+Fälscherin namens Mallory (von \emph{malicious}, böswillig) und etliche
+mehr. Der Trick ist derselbe wie in jeder guten Geschichte. Mit Namen
+kannst du dir merken, wer was weiß und wer was will, und genau darum
+geht es in der Kryptographie ständig: Wer kennt den Schlüssel? Wer hört
+nur zu? Wer gibt sich für jemand anderen aus?
+
+Mit Carrolls Alice hat die Alice der Kryptographen erst einmal nur den
+Namen gemeinsam. Dieses Buch ändert das. Alice und Bob wohnen hier im
+Chiffrenland, und ihre Gegenspieler tragen Gesichter aus dem Wunderland.
+
+\section*{Wer im Chiffrenland wohnt}
+
+\noindent
+\begin{minipage}[t]{0.492\textwidth}
+\begin{steckbrief}[equal height group=alicebob]{Alice}{Senderin}{Im Fach: A}
+Will Bob etwas mitteilen, das nur ihn etwas angeht. Schreibt Zettel,
+verschlüsselt sie und hat ständig neue Ideen, wie das noch sicherer
+ginge. Nicht jede davon hält.
+\end{steckbrief}
+\end{minipage}\hspace*{0.016\textwidth}%
+\begin{minipage}[t]{0.492\textwidth}
+\begin{steckbrief}[equal height group=alicebob]{Bob}{Empfänger}{Im Fach: B}
+Sitzt am anderen Ende des Chiffrenlands und kennt denselben Schlüssel
+wie Alice. Macht aus dem Geheimtext wieder Klartext. Wenn er
+antwortet, tauschen die beiden die Rollen.
+\end{steckbrief}
+\end{minipage}
+
+\begin{steckbrief}{Das Weiße Kaninchen}{Bote}{Im Fach: der Kanal}
+Trägt die Zettel von Alice zu Bob, immer in Eile, immer mit Blick auf
+die Uhr. Es liest nichts und verliert nichts, aber es lässt sich von
+jedem über die Schulter schauen. Was du ihm mitgibst, ist unterwegs
+für alle sichtbar.
+\end{steckbrief}
+
+\begin{steckbrief}[sidebyside, sidebyside align=center, righthand width=3.6cm,
+                   lower separated=false]{Die Grinsekatze}{Lauscherin}{Im Fach: Eve}
+Sitzt auf einem Ast über dem Weg und liest jeden Zettel mit, der unter
+ihr vorbeigetragen wird. Sie verändert nichts, sie hört nur zu.
+Aufhalten kann man sie nicht, und man merkt nicht einmal, ob sie gerade
+da ist: Manchmal ist von ihr nur noch das Grinsen zu sehen.
+\tcblower
+\steckbild{tenniel-grinsekatze}
+\end{steckbrief}
+
+\begin{steckbrief}[sidebyside, sidebyside align=center, righthand width=3.6cm,
+                   lower separated=false]{Die Herzkönigin}{Fälscherin}{Im Fach: Mallory}
+Begnügt sich nicht mit Zuhören. Sie fängt Zettel ab, ändert sie,
+schreibt eigene und behauptet, sie kämen von Alice. Gegen sie hilft
+Verschlüsseln allein nicht. Du triffst sie erst später im Buch; bis
+dahin macht dir die Katze genug Arbeit.
+\tcblower
+\steckbild{tenniel-herzkoenigin}
+\end{steckbrief}
+
+\begin{steckbrief}{Du}{Die Dritte im Bunde}{Im Fach: kommt nicht vor}
+Du baust jedes Verfahren selbst, erst mit dem Bleistift, dann in
+Python. Und danach brichst du es. Dafür sitzt du mal bei Alice und Bob
+am Tisch und mal neben der Katze auf dem Ast.
+\end{steckbrief}
+
+Auch andere Bewohner des Wunderlands laufen dir über den Weg: der
+Hutmacher, die Raupe, ein paar Spielkarten. Sie sind nicht zur
+Dekoration da. Jeder von ihnen steht für eine Idee, die du brauchen
+wirst.
+
+\section*{Wozu das alles}
+
+Du benutzt Kryptographie längst, jeden Tag, ohne sie zu sehen. Eine
+Nachricht im Messenger wird auf deinem Handy verschlüsselt und erst
+auf dem Handy am anderen Ende wieder lesbar. Das kleine Schloss in der
+Adresszeile des Browsers heißt: Unterwegs hört niemand mit. Eine Tür,
+die sich mit einem Chip öffnet statt mit einem Schlüssel aus Metall,
+prüft, ob der Chip echt ist. Sogar der Stromzähler im Keller funkt
+seinen Stand verschlüsselt.
+
+In all dem stecken dieselben wenigen Ideen. Du lernst sie ungefähr in
+der Reihenfolge kennen, in der Menschen sie gefunden haben, und jede
+brichst du, bevor die nächste kommt. So merkst du selbst, warum die
+nächste nötig war.
+
+\begin{randblock}{Los geht’s}
+Erster Besuchstag, Vormittag. Alice hat einen Zettel für Bob, das
+Kaninchen wartet schon, und auf dem Ast über dem Weg sitzt jemand.
+\end{randblock}

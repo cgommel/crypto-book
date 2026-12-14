@@ -1,128 +1,146 @@
 % =============================================================
 % Anhang zu Etappe 1 — Werkstattbögen:
-%   1. Der Brief von Alice und Bob (Geheimtext mit Schreibzeilen)
-%   2. Schlüsseltabelle, Strichliste, leeres Häufigkeitsdiagramm
-%      (alles zusammen auf zwei Seiten, damit Greta wenig blättert)
-%   3. Chiffrierscheibe zum Ausschneiden
+%   0. Übersichtsseite (rechte Seite, Kapitelkopf)
+%   1. Der Brief von Alice und Bob als DOPPELSEITE: links Auftrag und
+%      Brief, rechts Schlüsseltabelle, Strichliste, leeres Diagramm und
+%      Arbeitsschritte. Beide Hälften müssen aufgeschlagen nebeneinander
+%      liegen, sonst wird das Zählen zur Blätterei (Christoph, 2026-12-14).
+%   2. Notizblatt mit Rechenkästchen (Rückseite der Strichliste)
+%   3. Chiffrierscheibe zum Ausschneiden (eigenes Blatt)
 %
-% Der Geheimtext kommt aus latex/scripts/etappe1_material.py und wird
-% über abbildungen/etappe1/chiffrat.tex eingebunden.
+% Der Geheimtext und alle Zahlen kommen aus
+% latex/scripts/etappe1_material.py (abbildungen/etappe1/*.tex).
+% Bausteine der Bögen: latex/werkstatt.tex.
 % =============================================================
 
 \chapter*{Werkstattbögen zu Etappe 1}
 \addcontentsline{toc}{chapter}{Werkstattbögen zu Etappe 1}
+\markboth{Werkstattbögen zu Etappe 1}{Werkstattbögen zu Etappe 1}
 
-\section*{Der Brief von Alice und Bob}
+\begin{auftakt}{So benutzt du die Bögen}
+Auf den nächsten Seiten wird geschrieben, gezählt, radiert und
+geschnitten. Die Bögen gehören dir: Schreib hinein.
+\end{auftakt}
 
-Unter jedem Geheimbuchstaben ist Platz für den Klartextbuchstaben. Die
-grauen Zahlen am Rand sind Zeilennummern. Schreibe mit Bleistift.
+\begin{lernziele}{Was hier liegt}
+\item \textbf{Der Brief von Alice und Bob} — eine Doppelseite für
+  Angriff~2. Links steht der Brief, rechts stehen Schlüsseltabelle,
+  Strichliste und Diagramm. Du hast alles gleichzeitig im Blick und
+  musst beim Zählen nicht blättern.
+\item \textbf{Notizblatt} — Rechenkästchen für Nebenrechnungen, etwa
+  für die Formel aus Bleistift-Übung~1 oder das lange Produkt aus
+  Bleistift-Übung~2.
+\item \textbf{Chiffrierscheibe} — ein Bastelbogen für den
+  Werkzeug-Check. Er steht auf einem eigenen Blatt; die Rückseite ist
+  leer, du zerschneidest also nichts, was du noch brauchst.
+\end{lernziele}
 
-\medskip
-% parskip aus: sonst kommt zum Zeilenabstand der Schreibzeilen noch der
-% halbe Absatzabstand des Buchs dazu und der Brief braucht eine Seite mehr.
+\material{Bleistift, Radiergummi, Schere, eine Musterbeutelklammer.}
+
+% Voreinstellung der Umgebung: zwei Seiten, Beginn links = Doppelseite.
+\begin{werkstattbogen}{cAngriff}{Werkstattbogen · Etappe 1}%
+  {Angriff 2 · Der Brief von Alice und Bob}
+\werktitel{Angriff 2: Der Brief von Alice und Bob}
+
+\begin{auftrag}
+\textbf{Dein Auftrag.} Jeder Buchstabe des Briefs trägt eine Verkleidung,
+und zwar überall dieselbe. Finde heraus, wer hinter welchem Buchstaben
+steckt. Auf dem Strich unter jedem Geheimbuchstaben ist Platz für den
+Klartextbuchstaben. Schreibe mit Bleistift, du wirst radieren. Die grauen
+Zahlen am Rand sind Zeilennummern; die Zeilen 1 bis \briefzaehlzeilen{}
+zählst du für die Strichliste auf der rechten Seite aus.
+\end{auftrag}
+
+% Der Brief füllt den Rest der linken Seite: Zellenbreite und Zeilenabstand
+% sind auf 34 Zeichen Breite und 22 Zeilen abgestimmt. Wird der Brief
+% länger, meldet der Bogen einen Fehler (Seitenzahl), statt umzubrechen.
 \begingroup
-\setlength{\parskip}{0pt}
+\setlength{\chiffbreite}{4.9mm}
+\setlength{\chiffabstand}{1.7mm}
+\renewcommand{\chiffschrift}{\ttfamily\bfseries\large}
+\chiffmarkbis{\briefzaehlzeilen}{Strichliste: Zeilen 1 bis \briefzaehlzeilen}
 \setcounter{chiffzeilennr}{0}
+% Einzug: Zeilennummern, Farbstrich und Hochkant-Text hängen links heraus.
+\setlength{\leftskip}{6mm}
 \input{abbildungen/etappe1/chiffrat}
 \endgroup
 
-% Ab hier ohne den halben Absatzabstand des Buchs und ohne center-Umgebungen
-% (die je einen Listenabstand kosten): Die Rückseite des Bogens muss
-% Briefende, Schlüsseltabelle, Strichliste und Diagramm fassen.
-\begingroup
-\setlength{\parskip}{0pt}
-\minisec{Schlüsseltabelle}
-Oben der Geheimbuchstabe, darunter der Klartextbuchstabe, sobald du ihn kennst.\par\vspace{2mm}
+\clearpage
 
-% Zwei Reihen zu 13 Buchstaben: Felder 9,4 mm breit und 9,5 mm hoch, damit
-% ein handgeschriebener Buchstabe samt Radieren hineinpasst.
-{\centering
-\setlength{\tabcolsep}{0pt}
-\begin{tabular}{|>{\,}l<{\,}|*{13}{>{\centering\arraybackslash}p{9.4mm}|}}
-  \hline
-  \small Geheim & \ttfamily\bfseries A & \ttfamily\bfseries B & \ttfamily\bfseries C & \ttfamily\bfseries D & \ttfamily\bfseries E & \ttfamily\bfseries F & \ttfamily\bfseries G & \ttfamily\bfseries H & \ttfamily\bfseries I & \ttfamily\bfseries J & \ttfamily\bfseries K & \ttfamily\bfseries L & \ttfamily\bfseries M \\
-  \hline
-  \small Klar\rule[-3mm]{0pt}{9.5mm} &  &  &  &  &  &  &  &  &  &  &  &  &  \\
-  \hline
-\end{tabular}
+% --- Rechte Seite ---
+\werkabschnitt{Schlüsseltabelle}
+\begin{werkspalte}[32.5mm]{126mm}
+  \schluesseltabelle{126mm}
+\end{werkspalte}\hfill
+\begin{werkspalte}[32.5mm]{43mm}
+  % Schmale Spalte: kleiner und im Flattersatz, sonst reißt der Blocksatz Löcher.
+  \begin{tippkasten}[fontupper=\footnotesize]{Tipp}
+    \raggedright
+    Sei beim E mutig und ab dem dritten Platz vorsichtig. I, S, R, A
+    und T liegen so dicht beieinander, dass in einem kurzen Text die
+    Reihenfolge durcheinandergerät.
+  \end{tippkasten}
+\end{werkspalte}
+\par\vspace{4mm}
 
-\vspace{2mm}
-\begin{tabular}{|>{\,}l<{\,}|*{13}{>{\centering\arraybackslash}p{9.4mm}|}}
-  \hline
-  \small Geheim & \ttfamily\bfseries N & \ttfamily\bfseries O & \ttfamily\bfseries P & \ttfamily\bfseries Q & \ttfamily\bfseries R & \ttfamily\bfseries S & \ttfamily\bfseries T & \ttfamily\bfseries U & \ttfamily\bfseries V & \ttfamily\bfseries W & \ttfamily\bfseries X & \ttfamily\bfseries Y & \ttfamily\bfseries Z \\
-  \hline
-  \small Klar\rule[-3mm]{0pt}{9.5mm} &  &  &  &  &  &  &  &  &  &  &  &  &  \\
-  \hline
-\end{tabular}
-\par}
+% Zwei Spalten über den Rest der Seite: links die Strichliste, rechts
+% Diagramm, Wissenskasten, Arbeitsschritte und Schreiblinien.
+\werkresthoehe
+\begin{werkspalte}{64mm}
+  \werkabschnitt{Strichliste (Zeilen 1 bis \briefzaehlzeilen)}
+  \vspace{3mm}
+  \strichliste{64mm}{\dimexpr\werkrest-10mm\relax}
+\end{werkspalte}\hfill
+\begin{werkspalte}{105mm}
+  \werkabschnitt{Häufigkeitsdiagramm}
+  {\small Ein Kästchen in der Höhe steht für einen Strich.\par}
+  \vspace{2mm}
+  \leerdiagramm{105mm}{\briefdiagrammhoehe}
+  \par\vspace{2mm}
+  \begin{tippkasten}{Gut zu wissen}
+    E, N, I, S und R machen zusammen fast die Hälfte jedes deutschen
+    Textes aus. Die häufigsten Buchstabenpaare sind EN, ER, CH, DE, EI,
+    TE, IN und ND.
+  \end{tippkasten}
+  \par\vspace{4mm}
+  \werkabschnitt{Dein Weg durch den Brief}
+  \begin{abhakliste}
+    \schritt{(a) Zählen}{Strichliste, Anzahl, Balken}
+    \schritt{(b) Die ersten Verdächtigen}{E und N eintragen, überall im Brief}
+    \schritt{(c) Kurze Wörter}{zwei und drei Buchstaben}
+    \schritt{(d) Paare}{denk an das C}
+    \schritt{(e) Ziehen lassen}{raten, prüfen, radieren}
+    \schritt{(f) Fertig?}{Welche Buchstaben fehlen ganz?}
+  \end{abhakliste}
+  \par\vspace{4mm}
+  % Vergleichsprofil direkt neben dem eigenen Diagramm, damit Greta nicht
+  % ins Kapitel zurückblättern muss.
+  \werkabschnitt{Zum Vergleich: Deutsch im Durchschnitt}
+  \haeufigkeitsprofil{\deutschsortiert}{105mm}{15mm}
+\end{werkspalte}
+\end{werkstattbogen}
 
-\vspace{2mm}
-\minisec{Strichliste und Häufigkeitsdiagramm}
-Zähle die Zeilen 1 bis \briefzaehlzeilen{} des Briefs. Im Diagramm steht
-ein Kästchen in der Höhe für einen Strich.\par\vspace{2mm}
-
-{\centering
-\renewcommand{\arraystretch}{1.15}
-\begin{tabular}{|c|p{3.9cm}|c|c|c|p{3.9cm}|c|}
-  \cline{1-3}\cline{5-7}
-  & \small Striche & \small Anzahl & & & \small Striche & \small Anzahl \\
-  \cline{1-3}\cline{5-7}
-  \ttfamily\bfseries A & & \hspace{1cm} & & \ttfamily\bfseries N & & \hspace{1cm} \\
-  \cline{1-3}\cline{5-7}
-  \ttfamily\bfseries B & & \hspace{1cm} & & \ttfamily\bfseries O & & \hspace{1cm} \\
-  \cline{1-3}\cline{5-7}
-  \ttfamily\bfseries C & & \hspace{1cm} & & \ttfamily\bfseries P & & \hspace{1cm} \\
-  \cline{1-3}\cline{5-7}
-  \ttfamily\bfseries D & & \hspace{1cm} & & \ttfamily\bfseries Q & & \hspace{1cm} \\
-  \cline{1-3}\cline{5-7}
-  \ttfamily\bfseries E & & \hspace{1cm} & & \ttfamily\bfseries R & & \hspace{1cm} \\
-  \cline{1-3}\cline{5-7}
-  \ttfamily\bfseries F & & \hspace{1cm} & & \ttfamily\bfseries S & & \hspace{1cm} \\
-  \cline{1-3}\cline{5-7}
-  \ttfamily\bfseries G & & \hspace{1cm} & & \ttfamily\bfseries T & & \hspace{1cm} \\
-  \cline{1-3}\cline{5-7}
-  \ttfamily\bfseries H & & \hspace{1cm} & & \ttfamily\bfseries U & & \hspace{1cm} \\
-  \cline{1-3}\cline{5-7}
-  \ttfamily\bfseries I & & \hspace{1cm} & & \ttfamily\bfseries V & & \hspace{1cm} \\
-  \cline{1-3}\cline{5-7}
-  \ttfamily\bfseries J & & \hspace{1cm} & & \ttfamily\bfseries W & & \hspace{1cm} \\
-  \cline{1-3}\cline{5-7}
-  \ttfamily\bfseries K & & \hspace{1cm} & & \ttfamily\bfseries X & & \hspace{1cm} \\
-  \cline{1-3}\cline{5-7}
-  \ttfamily\bfseries L & & \hspace{1cm} & & \ttfamily\bfseries Y & & \hspace{1cm} \\
-  \cline{1-3}\cline{5-7}
-  \ttfamily\bfseries M & & \hspace{1cm} & & \ttfamily\bfseries Z & & \hspace{1cm} \\
-  \cline{1-3}\cline{5-7}
-\end{tabular}
-
-\par\vspace{3mm}
-\begin{tikzpicture}[x=0.50cm, y=0.115cm]
-  \draw[step=1, gray!35, very thin] (0.5, 0) grid (26.5, 46);
-  \foreach \y in {5, 10, ..., 45} {
-    \draw[gray!80, thin] (0.5, \y) -- (26.5, \y);
-    \node[font=\footnotesize, anchor=east] at (0.5, \y) {\y};
-  }
-  \draw (0.5, 0) -- (26.5, 0);
-  \foreach \b [count=\i] in {A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z} {
-    \node[font=\ttfamily\small, anchor=north] at (\i, -0.3) {\b};
-  }
-\end{tikzpicture}
-\par}
-
-\endgroup
+% Rückseite der Strichliste: ein Notizblatt, damit die Seite vor dem
+% Bastelbogen nicht leer bleibt.
+\begin{werkstattbogen}[seiten=1, beginn=egal]{cBleistift}{Werkstattbogen · Etappe 1}{Notizblatt}
+\werktitel{Platz für Nebenrechnungen}
+\begin{auftrag}
+Für die Formel aus Bleistift-Übung~1, das lange Produkt aus
+Bleistift-Übung~2 und alles, was du erst einmal ausprobieren willst.
+\end{auftrag}
+\rechenkaros
+\end{werkstattbogen}
 
 % Die Scheiben werden ausgeschnitten: bastelbogen stellt sicher, dass sie
 % auf einer Vorderseite stehen und die Rückseite frei und markiert ist.
 \begin{bastelbogen}{Chiffrierscheibe}
-\section*{Chiffrierscheibe}
-
 Schneide beide Scheiben aus, lege die kleine auf die große und
 verbinde sie in der Mitte mit einer Musterbeutelklammer. Außen steht
 der Klartext, innen der Geheimtext.
 
 \begin{center}
 % Äußere Scheibe (Klartext)
-\begin{tikzpicture}
+\begin{tikzpicture}[scale=1.12]
   \draw[thick] (0,0) circle (5.0cm);
   \draw (0,0) circle (3.9cm);
   \foreach \b [count=\i from 0] in {A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z} {
@@ -137,7 +155,7 @@ der Klartext, innen der Geheimtext.
 \bigskip
 
 % Innere Scheibe (Geheimtext)
-\begin{tikzpicture}
+\begin{tikzpicture}[scale=1.12]
   \draw[thick] (0,0) circle (3.85cm);
   \draw (0,0) circle (2.8cm);
   \foreach \b [count=\i from 0] in {A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z} {
