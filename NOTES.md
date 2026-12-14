@@ -116,3 +116,9 @@ Schwesterbuch); `develop` und `master` sind gepusht, samt `doku/` und
 `NOTES.md`, so von Christoph entschieden.
 
 Der KI-Hinweis nennt bewusst kein Produkt („KI-Sprachmodell").
+
+## 2026-12-14 — Diagramm auf dem Werkstattbogen zu niedrig
+
+In den Zeilen 1 bis 10 des Briefs steht das R 48-mal, das leere Diagramm
+reichte nur bis 46. Die Höhe kommt jetzt als `\briefdiagrammhoehe` aus
+`etappe1_material.py` (nächste Fünferlinie über dem Spitzenwert, derzeit 50).

@@ -139,12 +139,16 @@ def main() -> int:
         print("FEHLER: Lösungstext zu Angriff 2 passt nicht mehr zur Handzählung.")
         return 1
     (ZIEL / "spitze.tex").write_text(tex_spitze(hand), encoding="utf-8")
+    # Das leere Diagramm auf dem Werkstattbogen muss den höchsten Balken der
+    # Handzählung fassen: nächste Fünferlinie oberhalb des Spitzenwerts.
+    diagrammhoehe = (hand.most_common(1)[0][1] // 5 + 1) * 5
     (ZIEL / "werte.tex").write_text(
         "% Erzeugt von latex/scripts/etappe1_material.py — nicht von Hand ändern.\n"
         "% \\gdef, weil die Kapitel in einer \\foreach-Schleife (Gruppe) geladen werden.\n"
         f"\\gdef\\briefzaehlzeilen{{{ZAEHLZEILEN}}}\n"
         f"\\gdef\\briefzaehlbuchstaben{{{sum(hand.values())}}}\n"
-        f"\\gdef\\briefbuchstaben{{{gesamt}}}\n",
+        f"\\gdef\\briefbuchstaben{{{gesamt}}}\n"
+        f"\\gdef\\briefdiagrammhoehe{{{diagrammhoehe}}}\n",
         encoding="utf-8",
     )
     # Vollständige tabular-Umgebung: ein \input mitten in einer Tabelle
