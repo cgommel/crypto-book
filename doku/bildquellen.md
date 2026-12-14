@@ -1,14 +1,30 @@
 ---
-stand: e0f56bb
+stand: b59ba54
 datum: 2026-12-14
 ---
 
-# Bildquellen (Kandidaten)
+# Bildquellen
 
-> Recherche vom 2026-12-14 auf Wikimedia Commons. Lizenz, Urheber und Größe
-> stammen aus den Commons-Metadaten (API), die Vorschaubilder wurden angesehen.
-> **Noch nichts ist ins Repo übernommen** — Christoph wählt aus. Vor der
-> Übernahme die Lizenzangabe auf der Dateiseite noch einmal prüfen.
+> Recherche vom 2026-12-14 auf Wikimedia Commons. Lizenz, Urheber, Datum und
+> Beschreibung stammen aus den Commons-Metadaten (API); die Dateiseiten selbst
+> wurden nicht gelesen.
+
+## Übernommen (2026-12-14)
+
+Fünf Fotos liegen als JPEG unter `latex/abbildungen/fotos/`, verkleinert auf
+höchstens 2000 Pixel Kantenlänge, EXIF entfernt, Qualität 85. Angemeldet in
+`latex/bildquellen.tex`; der Bildnachweis im Buch entsteht automatisch aus den
+tatsächlich verwendeten Fotos.
+
+| Schlüssel | Commons-Datei | Lizenz | Urheber | Verwendet |
+|---|---|---|---|---|
+| `chiffrierscheibe` | `Cäsar-Scheibe.JPG` — laut Beschreibung „J.H. Steward, London, ca. 1900" | CC BY-SA 4.0 | Cherubino | Etappe 1, mit Textumlauf |
+| `enigma-draufsicht` | `Army ENIGMA - National Cryptologic Museum - DSC07782.JPG` | CC0 | Daderot | noch nicht (Besuchstag 2) |
+| `enigma-offen` | `Enigma Machine A16672 open, letter L pressed.agr.jpg` — Taste L gedrückt, Lampe D leuchtet | CC BY-SA 4.0 | ArnoldReinhold | noch nicht |
+| `enigma-walzen` | `Enigma rotors and spindle showing contacts rachet and notch.jpg` | gemeinfrei | TedColes | noch nicht |
+| `bombe` | `Bletchley Park Bombe.jpg` — Turing Bombe Rebuild Project, 2006 | CC BY-SA 4.0 | Mike Peel | noch nicht |
+
+## Kandidaten und Alternativen
 
 Adresse einer Datei: `https://commons.wikimedia.org/wiki/File:<Dateiname>`.
 

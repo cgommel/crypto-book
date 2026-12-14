@@ -1,5 +1,5 @@
 ---
-stand: 0551fb2
+stand: b59ba54
 datum: 2026-12-14
 ---
 
@@ -81,6 +81,22 @@ liegen vendored unter `latex/fonts/`.
 \begin{werkzeugcheck}{Titel}      ... \end{werkzeugcheck}     % grün
 \begin{angriff}{N}{Titel}         ... \end{angriff}           % ziegelrot, neu
 ```
+
+## Fotos
+
+```latex
+\textbild{chiffrierscheibe}{5.4cm}{Bildunterschrift}   % Außenkante, Text läuft herum
+\breitbild{enigma-draufsicht}{0.8\linewidth}{Bildunterschrift}   % zentriert, an Ort und Stelle
+```
+
+- Datei: `latex/abbildungen/fotos/<schluessel>.jpg` — **immer JPEG**, höchstens
+  2000 Pixel Kantenlänge (`magick … -resize '2000x2000>' -strip -quality 85`).
+  PNG nur für Strichgrafik.
+- Quelle anmelden in `latex/bildquellen.tex` (`\fotoquelle{…}`); ein nicht
+  angemeldetes Foto bricht den Build mit Fehler.
+- Der Bildnachweis im Anhang entsteht automatisch, mit Seitenzahl.
+- `\textbild` nur vor gewöhnlichen Absätzen mit genug Text; nie direkt vor
+  Listen, Tabellen oder Aufgabenboxen.
 
 ## Bastelbögen (Blätter zum Zerschneiden)
 

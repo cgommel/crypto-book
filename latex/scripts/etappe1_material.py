@@ -48,7 +48,8 @@ KLARTEXT = (
 )
 
 SAATWERT = 1865  # Erscheinungsjahr von "Alice im Wunderland"
-ZEILENBREITE = 27  # Zeichen pro Zeile auf dem Werkstattbogen (Platz für Handschrift)
+ZEILENBREITE = 34  # Zeichen pro Zeile auf dem Werkstattbogen
+ZAEHLZEILEN = 10   # so viele Zeilen zählt Greta von Hand (Angriff 2a)
 
 
 def schluessel_erzeugen(saat: int) -> dict[str, str]:
@@ -94,13 +95,17 @@ def tex_chiffrat(chiffrat: str) -> str:
     return "\n".join(teile) + "\n"
 
 
-def tex_zaehltabelle(zaehler: Counter[str], gesamt: int) -> str:
-    """Lösungstabelle: Geheimbuchstabe, Anzahl, Prozent (alphabetisch)."""
-    zeilen = [
-        f"{z} & {zaehler[z]} & {100 * zaehler[z] / gesamt:.1f}".replace(".", "{,}") + r" \\"
-        for z in ALPHABET
-    ]
-    return "\n".join(zeilen) + "\n"
+def tex_spitze(zaehler: Counter[str], anzahl: int = 10) -> str:
+    """Lösungstabelle: die häufigsten Geheimbuchstaben der Handzählung."""
+    spitze = zaehler.most_common(anzahl)
+    kopf = " & ".join(r"\texttt{%s}" % b for b, _ in spitze)
+    werte = " & ".join(str(n) for _, n in spitze)
+    return (
+        "\\begin{tabular}{l*{%d}{c}}\n\\toprule\n" % anzahl
+        + "Geheim & " + kopf + " \\\\\n"
+        + "Anzahl & " + werte + " \\\\\n"
+        + "\\bottomrule\n\\end{tabular}\n"
+    )
 
 
 def main() -> int:
@@ -120,7 +125,28 @@ def main() -> int:
     gesamt = sum(geheim.values())
     ZIEL.mkdir(parents=True, exist_ok=True)
     (ZIEL / "chiffrat.tex").write_text(tex_chiffrat(chiffrat), encoding="utf-8")
-    (ZIEL / "zaehltabelle.tex").write_text(tex_zaehltabelle(geheim, gesamt), encoding="utf-8")
+    # Handzählung: die ersten ZAEHLZEILEN Zeilen des Bogens. Der Lösungstext
+    # behauptet, dass dort E und N vorn stehen und Platz drei das S ist
+    # (nicht das I) — das wird hier geprüft, damit Text und Bogen nie
+    # auseinanderlaufen, wenn jemand die Zeilenbreite ändert.
+    zeilen = textwrap.wrap(chiffrat, ZEILENBREITE)
+    hand = haeufigkeit("".join(zeilen[:ZAEHLZEILEN]))
+    rueck = {g: k for k, g in tabelle.items()}
+    spitze_klar = "".join(rueck[b] for b, _ in hand.most_common(3))
+    print(f"Handzählung Zeilen 1-{ZAEHLZEILEN}: {sum(hand.values())} Buchstaben, Spitze {hand.most_common(10)}")
+    print(f"Zeilen gesamt: {len(zeilen)}; Spitze der Handzählung im Klartext: {spitze_klar}")
+    if spitze_klar != "ENS":
+        print("FEHLER: Lösungstext zu Angriff 2 passt nicht mehr zur Handzählung.")
+        return 1
+    (ZIEL / "spitze.tex").write_text(tex_spitze(hand), encoding="utf-8")
+    (ZIEL / "werte.tex").write_text(
+        "% Erzeugt von latex/scripts/etappe1_material.py — nicht von Hand ändern.\n"
+        "% \\gdef, weil die Kapitel in einer \\foreach-Schleife (Gruppe) geladen werden.\n"
+        f"\\gdef\\briefzaehlzeilen{{{ZAEHLZEILEN}}}\n"
+        f"\\gdef\\briefzaehlbuchstaben{{{sum(hand.values())}}}\n"
+        f"\\gdef\\briefbuchstaben{{{gesamt}}}\n",
+        encoding="utf-8",
+    )
     # Vollständige tabular-Umgebung: ein \input mitten in einer Tabelle
     # verträgt sich nicht mit booktabs (\bottomrule direkt danach).
     (ZIEL / "schluessel.tex").write_text(

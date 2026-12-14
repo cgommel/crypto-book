@@ -139,18 +139,18 @@
 % handgeschriebenen Klartextbuchstaben. Die Zeilen erzeugt ein Skript
 % (latex/scripts/etappeN_material.py), nie von Hand tippen.
 \newcounter{chiffzeilennr}
-\newlength{\chiffbreite}\setlength{\chiffbreite}{4.6mm}
+\newlength{\chiffbreite}\setlength{\chiffbreite}{4.1mm}
 \newcommand{\chiffzelle}[1]{%
   \parbox[t]{\chiffbreite}{\centering
-    {\ttfamily\bfseries #1}\\[5.2mm]
-    \rule{0.8\chiffbreite}{0.3pt}}%
+    {\ttfamily\bfseries #1}\\[0.8mm]
+    {\color{gray}\rule{0.8\chiffbreite}{0.3pt}}}%
 }
 \newcommand{\chiffluecke}{\hspace*{\chiffbreite}}
 \newcommand{\chiffzeile}[1]{%
   \stepcounter{chiffzeilennr}%
   \par\noindent
   \makebox[0pt][r]{\raisebox{0pt}{\scriptsize\color{gray}\arabic{chiffzeilennr}\hspace{2mm}}}%
-  \mbox{#1}\par\vspace{2.2mm}%
+  \mbox{#1}\par\vspace{1.9mm}%
 }
 
 % --- Bastelbogen: Blatt, das zerschnitten werden darf ---
@@ -209,5 +209,76 @@
     \bastel@fehler{Rückseite von "\bastel@name" ist nicht genau eine Seite}\fi
   \typeout{Bastelbogen ok: "\bastel@name" auf Blatt mit den PDF-Seiten
     \bastel@start\space und \the\numexpr\bastel@start+1\relax}%
+}
+\makeatother
+
+% --- Fotos mit Quellenregister ---
+% Jedes Foto wird einmal in bildquellen.tex angemeldet:
+%   \fotoquelle{schluessel}{Kurzbeschreibung}{Urheber}{Lizenz}{Commons-Dateiname}
+% und liegt als abbildungen/fotos/<schluessel>.jpg im Repo (immer JPEG,
+% höchstens 2000 Pixel Kantenlänge — PNG würde das PDF unnötig aufblähen).
+%
+% Im Text:
+%   \textbild{schluessel}{Breite}{Bildunterschrift}
+%       Foto an der Außenkante, der Text läuft darum herum; das Bild ragt
+%       ein Stück in den breiten Außenrand. Nur vor gewöhnlichen Absätzen
+%       verwenden, nie direkt vor Listen, Tabellen oder Aufgabenboxen, und
+%       es müssen genug Textzeilen folgen.
+%   \breitbild{schluessel}{Breite}{Bildunterschrift}
+%       Foto über die Textbreite (oder schmaler), zentriert, an Ort und Stelle.
+% Jedes verwendete Foto erscheint automatisch mit Seitenzahl im Bildnachweis
+% (\bildnachweis im Anhang). Ein nicht angemeldetes Foto ist ein Fehler.
+\makeatletter
+\newcommand{\fotoquelle}[5]{%
+  \expandafter\gdef\csname foto@#1@text\endcsname{#2}%
+  \expandafter\gdef\csname foto@#1@urheber\endcsname{#3}%
+  \expandafter\gdef\csname foto@#1@lizenz\endcsname{#4}%
+  \expandafter\gdef\csname foto@#1@datei\endcsname{#5}%
+}
+\newcommand{\foto@liste}{}
+\newcommand{\foto@anmelden}[1]{%
+  \@ifundefined{foto@#1@text}{%
+    \PackageError{fotos}{Foto "#1" fehlt in bildquellen.tex}{Erst \string\fotoquelle\space anlegen.}}{}%
+  \phantomsection\label{foto:#1}%
+  \g@addto@macro\foto@liste{\foto@eintrag{#1}}%
+}
+\newcommand{\foto@unterschrift}[1]{%
+  \par\vspace{3pt}{\sffamily\footnotesize\raggedright #1\par}}
+\newlength{\textbildueberhang}\setlength{\textbildueberhang}{1.8cm}
+\newcommand{\textbild}[3]{%
+  \begin{wrapfigure}{o}[\textbildueberhang]{#2}
+    \vspace{-0.8\baselineskip}%
+    \includegraphics[width=\linewidth]{abbildungen/fotos/#1.jpg}%
+    \foto@anmelden{#1}%
+    \foto@unterschrift{#3}%
+    \vspace{-0.5\baselineskip}%
+  \end{wrapfigure}%
+}
+\newcommand{\breitbild}[3]{%
+  \par\needspace{8\baselineskip}%
+  \begin{center}
+    \begin{minipage}{#2}
+      \includegraphics[width=\linewidth]{abbildungen/fotos/#1.jpg}%
+      \foto@anmelden{#1}%
+      \foto@unterschrift{#3}%
+    \end{minipage}
+  \end{center}
+}
+\newcommand{\foto@eintrag}[1]{%
+  \item[S.\,\pageref{foto:#1}] \csname foto@#1@text\endcsname.
+    Foto: \csname foto@#1@urheber\endcsname,
+    \csname foto@#1@lizenz\endcsname.
+    Quelle: Wikimedia Commons, Datei
+    „\csname foto@#1@datei\endcsname“. Verkleinert.}
+\newcommand{\bildnachweis}{%
+  \ifx\foto@liste\@empty\else
+    \chapter*{Bildnachweis}
+    \addcontentsline{toc}{chapter}{Bildnachweis}
+    {\small\raggedright
+    \begin{description}[leftmargin=1.6cm, style=nextline, font=\sffamily\bfseries]
+      \foto@liste
+    \end{description}}
+    Alle Zeichnungen und Diagramme: eigene Arbeit.
+  \fi
 }
 \makeatother

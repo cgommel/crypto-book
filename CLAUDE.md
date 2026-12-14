@@ -26,6 +26,11 @@ Kryptographie-Buch für Greta, Schwesterprojekt von `~/git/redundancy-book`
   Rückseite gekennzeichnet). Nie von Hand mit `\clearpage` nachbauen.
 - Anspielungen auf „Alice im Wunderland" immer wieder, aber dosiert; nur
   Carroll und Tenniel (gemeinfrei), nichts aus dem Disney-Film.
+- **Fotos:** Lehrbuch-Anmutung, nicht wissenschaftliche Arbeit — Bilder folgen
+  dem Lesefluss, gern mit umlaufendem Text (`\textbild`), gute Platzausnutzung
+  (Christoph, 2026-12-14). Immer JPEG, nie PNG für Fotos (PDF-Größe).
+- **Arbeitsblätter dicht setzen:** kein halb leeres Blatt, zusammengehörige
+  Bögen auf möglichst wenige Seiten (Christoph, 2026-12-14).
 - Nach jeder Änderung `make` laufen lassen und die betroffenen Seiten ansehen
   (`pdftoppm -r 50 -png`), nicht nur auf „Build ok" vertrauen.
 
@@ -46,6 +51,10 @@ Kryptographie-Buch für Greta, Schwesterprojekt von `~/git/redundancy-book`
 - Nicht `git checkout <datei>` zum Zurücknehmen eines Testeingriffs, wenn die
   Datei noch uncommittete Arbeit enthält — erst committen, dann testen.
 - Kein `\foreach` innerhalb von `tabular`.
+- Kapitel werden in einer `\foreach`-Schleife geladen, also in einer Gruppe:
+  Makros, die ein Kapitel für Anhang oder Lösungen definiert, brauchen `\gdef`.
+- KOMA `parskip=half` wirkt auch in selbstgebauten Zeilenrastern; dort lokal
+  `\parskip=0pt` setzen.
 - Kein `\input` in einer Tabelle direkt vor `\bottomrule` — ganze `tabular`
   ins eingebundene File legen.
 - Nur typografische Anführungszeichen „…“; ASCII-`"` löst Babel-Kürzel aus.

@@ -105,16 +105,11 @@ heraus. Auf solche Zufälle verlässt man sich nicht.)
 \subsection*{Angriff 2 — Der Brief von Alice und Bob}
 
 \begin{enumerate}[label=(\alph*), leftmargin=*]
-\item Die Zeilen 1 bis 10 enthalten 208 Buchstaben. Die zehn häufigsten:
+\item Die Zeilen 1 bis \briefzaehlzeilen{} enthalten \briefzaehlbuchstaben{}
+  Buchstaben. Die zehn häufigsten:
 
   \begin{center}
-  \begin{tabular}{l*{10}{c}}
-    \toprule
-    Geheim & \texttt{R} & \texttt{S} & \texttt{G} & \texttt{L} & \texttt{B} &
-             \texttt{K} & \texttt{P} & \texttt{E} & \texttt{M} & \texttt{D} \\
-    Anzahl & 34 & 27 & 17 & 13 & 13 & 12 & 11 & 11 & 9 & 9 \\
-    \bottomrule
-  \end{tabular}
+  \input{abbildungen/etappe1/spitze}
   \end{center}
 
   Wenn du dich um ein oder zwei Striche verzählt hast: egal. Es kommt
@@ -179,7 +174,7 @@ heraus. Auf solche Zufälle verlässt man sich nicht.)
 
 \subsection*{Python-Einheit 2 — Die Strichliste dem Computer überlassen}
 
-\paragraph{2.1.} Über den ganzen Brief (581 Buchstaben) lautet die
+\paragraph{2.1.} Über den ganzen Brief (\briefbuchstaben{} Buchstaben) lautet die
 Spitze \texttt{R} 103, \texttt{S} 57, \texttt{L} 47, \texttt{G} 46,
 \texttt{B} 36, \texttt{P} 35, \texttt{V} 33, \texttt{E} 31. Entschlüsselt
 ist das die Reihenfolge E, N, I, S, T, A, R, D und damit sehr nah am

@@ -83,6 +83,22 @@ das ist gewollt und wird in Aufgabe und Lösung thematisiert.
   Vorderseite markiert" würde zwei Seiten statt einer verschenken.
 - Enigma ist Besuchstag 2 (von Christoph bestätigt); alle späteren Tage sind im
   Inhaltsplan um eins verschoben, das Buch hat damit elf Besuchstage.
-- Fotos: Kandidaten mit Lizenz und Urheber stehen in `doku/bildquellen.md`.
-  Offen: Christophs Auswahl, dann Übernahme nach `latex/abbildungen/fotos/` und
-  Bildnachweis-Anhang.
+
+## 2026-12-14 — Fotos eingebunden, Werkstattbögen verdichtet
+
+- Fünf Fotos übernommen (JPEG, je 0,2–0,9 MB), siehe `doku/bildquellen.md`.
+  Neue Befehle `\textbild` (Textumlauf, ragt 1,8 cm in den Außenrand) und
+  `\breitbild`; Bildnachweis entsteht automatisch. In Etappe 1 steht die
+  Chiffrierscheibe von J. H. Steward neben einem neuen Absatz zu Sueton und
+  Alberti. Die vier Enigma/Bombe-Fotos warten auf Besuchstag 2.
+- Werkstattbögen zu Etappe 1: von vier Seiten auf zwei (Vorder- und Rückseite
+  eines Blatts): Brief mit 34 Zeichen pro Zeile in 22 Zeilen, danach
+  Schlüsseltabelle, Strichliste und Diagramm. Der Bastelbogen folgt ohne
+  Füllseite. Buch: 28 Seiten, PDF rund 0,4 MB.
+- Die Handzählung (Zeilen 1–10) umfasst jetzt 279 Buchstaben. Tabelle und
+  Zahlen in der Lösung kommen aus dem Generator, der auch prüft, dass E, N, S
+  die Spitze bilden.
+- **Nicht geprüft:** ob die Schreibzeilen (rund 5 mm Höhe, 4,1 mm Breite pro
+  Buchstabe) für Gretas Handschrift reichen — am Ausdruck ansehen.
+- Lizenzangaben der Fotos stammen aus der Commons-API, die Dateiseiten hat
+  niemand gelesen.
