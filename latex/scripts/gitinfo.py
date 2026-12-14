@@ -4,13 +4,20 @@ Aufruf (vom Makefile, Target `gitinfo`):  python3 latex/scripts/gitinfo.py
 
 Ein "+" hinter dem Hash heißt: Beim Bauen gab es Änderungen, die noch
 nicht committet waren — das PDF entspricht dann NICHT genau diesem Commit.
-Ohne git (z. B. Container ohne .git-Verzeichnis) stehen überall
-"unbekannt"-Werte, der Build läuft trotzdem.
+Ohne git (im Build-Container ist keines installiert) bleibt eine vorhandene
+_gitinfo.tex unangetastet: build/in-container.sh und die CI rufen dieses
+Skript vorher auf dem Host auf, der Stand wandert also als Datei in den
+Container. Fehlt auch die Datei, stehen "unbekannt"-Werte drin; der Build
+läuft trotzdem.
+
+In GitHub Actions ist HEAD bei Tags und Pull-Requests abgelöst; dann kommt
+der Name aus GITHUB_HEAD_REF (PR) bzw. GITHUB_REF_NAME (Tag, Branch).
 """
 
 from __future__ import annotations
 
 import datetime
+import os
 import subprocess
 from pathlib import Path
 
@@ -46,8 +53,15 @@ def main() -> None:
     heute = datetime.date.today().isoformat()
 
     if sha is None:
+        if ZIEL.exists():
+            # Kein git, aber ein Stand vom Host: den nicht mit "unbekannt" überschreiben.
+            print(f"Git-Stand: übernommen aus {ZIEL.name}")
+            return
         sha, branch, datum = "unbekannt", "unbekannt", heute
     else:
+        if branch == "HEAD":
+            # Abgelöster HEAD (CI bei Tag/PR): Namen aus der Actions-Umgebung holen.
+            branch = os.environ.get("GITHUB_HEAD_REF") or os.environ.get("GITHUB_REF_NAME") or branch
         if geaendert:
             sha += "+"
         datum = f"{heute} (Commit vom {commitdatum})"

@@ -1,0 +1,63 @@
+name: release
+
+# Bei einem Tag der Form v* wird das Buch gebaut und als GitHub-Release
+# veröffentlicht. Beispiel:
+#   git tag v2026.12.14
+#   git push origin v2026.12.14
+# -> erzeugt die Release "v2026.12.14" mit allen PDFs als Assets.
+# Im Impressum steht dann der Tag-Name an der Stelle des Branches.
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag-Name für die Release (nur bei manuellem Aufruf)"
+        required: true
+        type: string
+
+permissions:
+  contents: write   # nötig für softprops/action-gh-release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repo auschecken
+        uses: actions/checkout@v6
+
+      # Im Build-Image gibt es kein git: Branch und Commit fürs Impressum
+      # hier auf dem Runner festhalten, der Container übernimmt die Datei.
+      - name: Git-Stand fürs Impressum schreiben
+        run: python3 latex/scripts/gitinfo.py
+
+      - name: Buildx einrichten (für Docker-Cache)
+        uses: docker/setup-buildx-action@v4
+
+      - name: Container-Image bauen (mit Layer-Cache)
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: build/Dockerfile
+          tags: crypto-book:ci
+          load: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Alle PDFs bauen
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/work" \
+            -w /work \
+            crypto-book:ci \
+            make alles
+
+      - name: Release erstellen mit allen PDFs als Assets
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag || github.ref_name }}
+          name: ${{ github.event.inputs.tag || github.ref_name }}
+          generate_release_notes: true
+          files: pdf/*.pdf

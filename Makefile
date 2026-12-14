@@ -1,6 +1,7 @@
 # Build-Targets für das Buchprojekt.
 #
 # `make` / `make buch`   baut das Hauptbuch nach pdf/alice-und-bob-im-chiffrenland.pdf.
+# `make alles`          baut alle PDFs (CI und Release; derzeit nur das Hauptbuch).
 # `make test-code`       prüft alle Python-Snippets syntaktisch.
 # `make clean`           räumt Build-Artefakte und PDFs auf.
 # `make shell`           öffnet eine Subshell im latex/-Verzeichnis.
@@ -19,9 +20,14 @@ BUILD_DIR  := build/latex
 PDF_DIR    := pdf
 HAUPTBUCH  := alice-und-bob-im-chiffrenland
 
-.PHONY: all buch gitinfo clean shell test-code container container-clean
+.PHONY: all alles buch gitinfo clean shell test-code container container-clean
 
 all: buch
+
+# `make alles` baut jedes PDF, das CI und Release hochladen. Im Moment ist
+# das nur das Hauptbuch; Auszüge pro Besuchstag und Werkstattbögen kommen
+# hier dazu, sobald es sie gibt.
+alles: buch
 
 # --- Hauptbuch -------------------------------------------------------
 # latexmk gibt beim Cold-Start einen non-zero Exit-Code zurück, obwohl

@@ -1,5 +1,5 @@
 ---
-stand: 8fdb373
+stand: c88d73e
 datum: 2026-12-14
 ---
 
@@ -27,6 +27,28 @@ make container         # bevorzugt Apple `container`, Fallback `docker`
 ENGINE=docker make container
 make container-clean
 ```
+
+Im Image gibt es kein git. `build/in-container.sh` schreibt Branch und Commit
+deshalb vorher auf dem Host nach `latex/_gitinfo.tex`; im Container lässt
+`gitinfo.py` die vorhandene Datei stehen.
+
+## CI und Release (GitHub Actions)
+
+- `.github/workflows/build.yml`: bei jedem Push und Pull-Request baut der
+  Runner das Buch im selben Container (`make alles`) und lädt die PDFs als
+  Artefakt `pdfs` hoch. Ein fehlerhafter Bastelbogen lässt den Lauf scheitern.
+- `.github/workflows/release.yml`: ein Tag der Form `v*` erzeugt eine
+  GitHub-Release mit allen PDFs als Assets:
+
+  ```bash
+  git tag v2026.12.14 && git push origin v2026.12.14
+  ```
+
+  Im Impressum steht dann der Tag-Name an der Stelle des Branches.
+
+`make alles` ist das Sammelziel für beide Workflows; neue PDFs (Auszüge,
+Werkstattbögen) dort eintragen, dann landen sie automatisch in Artefakt und
+Release.
 
 ## Lokale Voraussetzungen (ohne Container)
 
@@ -141,5 +163,4 @@ Der Buch-Build ruft es nicht auf.
 
 ## Noch nicht übernommen
 
-- CI (`.github/workflows` des Schwesterprojekts): steht noch aus; das Remote gibt es seit 2026-12-14.
 - Auszug-Master und Make-Targets pro Besuchstag: kommen mit der ersten Etappe.
