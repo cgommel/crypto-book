@@ -21,6 +21,9 @@ Kryptographie-Buch für Greta, Schwesterprojekt von `~/git/redundancy-book`
 - Jede Chiffre wird erst gebaut (Bleistift, Python) und dann gebrochen
   (Aufgabentyp `angriff`). Das Niveau soll hoch sein; Greta ist sehr schnell.
 - **Überzeugende Arbeitsblätter** sind Christoph ausdrücklich wichtig.
+- **Alles zum Ausschneiden gehört in `\begin{bastelbogen}{Name}`** (Christoph,
+  2026-12-14: nie eine Doppelseite zerschneiden, bis ins LaTeX abgesichert,
+  Rückseite gekennzeichnet). Nie von Hand mit `\clearpage` nachbauen.
 - Anspielungen auf „Alice im Wunderland" immer wieder, aber dosiert; nur
   Carroll und Tenniel (gemeinfrei), nichts aus dem Disney-Film.
 - Nach jeder Änderung `make` laufen lassen und die betroffenen Seiten ansehen
@@ -40,6 +43,8 @@ Kryptographie-Buch für Greta, Schwesterprojekt von `~/git/redundancy-book`
 
 ## LaTeX-Fallen (schon hineingetreten)
 
+- Nicht `git checkout <datei>` zum Zurücknehmen eines Testeingriffs, wenn die
+  Datei noch uncommittete Arbeit enthält — erst committen, dann testen.
 - Kein `\foreach` innerhalb von `tabular`.
 - Kein `\input` in einer Tabelle direkt vor `\bottomrule` — ganze `tabular`
   ins eingebundene File legen.

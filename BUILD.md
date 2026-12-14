@@ -1,5 +1,5 @@
 ---
-stand: 3d43678
+stand: 0551fb2
 datum: 2026-12-14
 ---
 
@@ -81,6 +81,25 @@ liegen vendored unter `latex/fonts/`.
 \begin{werkzeugcheck}{Titel}      ... \end{werkzeugcheck}     % grün
 \begin{angriff}{N}{Titel}         ... \end{angriff}           % ziegelrot, neu
 ```
+
+## Bastelbögen (Blätter zum Zerschneiden)
+
+```latex
+\begin{bastelbogen}{Chiffrierscheibe}
+  ...  % höchstens eine Seite
+\end{bastelbogen}
+```
+
+Die Umgebung setzt den Inhalt auf eine physische Vorderseite, erzeugt die
+gekennzeichnete, sonst leere Rückseite selbst und prüft beides über den
+Shipout-Zähler (echte Blattfolge im PDF, nicht die gedruckte Seitennummer).
+Bei einem Verstoß (Inhalt länger als eine Seite, falsche Seitenlage) meldet
+LaTeX einen `Bastelbogen-Fehler`; das Makefile sucht dieses Stichwort im Log
+und lässt `make` scheitern. Im Erfolgsfall steht im Log
+`Bastelbogen ok: "…" auf Blatt mit den PDF-Seiten n und n+1`.
+
+Voraussetzung für die Garantie: Das PDF wird doppelseitig ab PDF-Seite 1
+gedruckt, ohne vorgeschaltete Einzelseite.
 
 ## Werkstattbögen neu erzeugen
 

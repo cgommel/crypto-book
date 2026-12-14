@@ -72,3 +72,14 @@ das ist gewollt und wird in Aufgabe und Lösung thematisiert.
   geschätzt.
 - Besuchstage sind im Buch bisher nur als Zeile unter der Kapitelüberschrift
   sichtbar.
+
+## 2026-12-14 — Bastelbogen abgesichert, Enigma eingeplant
+
+- Neue Umgebung `bastelbogen` (`latex/befehle.tex`): Vorderseite erzwungen,
+  Rückseite gekennzeichnet, harte Prüfung über den Shipout-Zähler, `make`
+  scheitert bei Verstoß. Gegenprobe gemacht (überlanger Bogen → rc 2).
+  Chiffrierscheibe liegt jetzt auf den PDF-Seiten 21/22. Entscheidung:
+  Bastelinhalt immer auf die Vorderseite; die Variante „Inhalt links,
+  Vorderseite markiert" würde zwei Seiten statt einer verschenken.
+- Enigma als eigener Besuchstag nach Tag 1 vorgeschlagen, siehe Inhaltsplan.
+  Von Christoph noch nicht bestätigt, dass die übrigen Tage dafür um eins rücken.

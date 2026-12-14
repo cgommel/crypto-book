@@ -152,3 +152,62 @@
   \makebox[0pt][r]{\raisebox{0pt}{\scriptsize\color{gray}\arabic{chiffzeilennr}\hspace{2mm}}}%
   \mbox{#1}\par\vspace{2.2mm}%
 }
+
+% --- Bastelbogen: Blatt, das zerschnitten werden darf ---
+% \begin{bastelbogen}{Name} ... \end{bastelbogen}
+%
+% Garantien (hart geprüft, Verstoß = Fehler mit dem Stichwort
+% "Bastelbogen-Fehler", den das Makefile im Log sucht und den Build
+% scheitern lässt):
+%   1. Der Inhalt steht auf einer PHYSISCHEN Vorderseite (rechte Seite).
+%      Gezählt wird mit dem Shipout-Zähler, also der echten Blattfolge im
+%      PDF, nicht mit der gedruckten Seitennummer (die im Vorspann römisch
+%      neu beginnt und in Auszügen versetzt sein kann).
+%   2. Der Inhalt passt auf genau eine Seite.
+%   3. Die Rückseite desselben Blatts wird von der Umgebung selbst erzeugt,
+%      ist gekennzeichnet und trägt sonst nichts.
+% Steht vor dem Bogen eine beschriebene Vorderseite, bleibt deren Rückseite
+% leer (Füllseite) — sie gehört zu einem anderen Blatt und bleibt ganz.
+\makeatletter
+\newcommand{\bastel@physischeseite}{\the\numexpr\ReadonlyShipoutCounter+1\relax}
+\newcommand{\bastel@fehler}[1]{%
+  \PackageError{bastelbogen}{Bastelbogen-Fehler: #1}{Siehe latex/befehle.tex.}}
+\newenvironment{bastelbogen}[1]{%
+  \clearpage
+  % Auf eine physische Vorderseite vorrücken; die Füllseite bleibt leer.
+  \ifodd\bastel@physischeseite\relax\else
+    \thispagestyle{empty}\null\clearpage
+  \fi
+  \xdef\bastel@start{\bastel@physischeseite}%
+  \xdef\bastel@name{#1}%
+  \ifodd\bastel@start\relax\else
+    \bastel@fehler{"#1" beginnt nicht auf einer Vorderseite}\fi
+  \ifodd\value{page}\relax\else
+    \bastel@fehler{"#1": Seitennummer \thepage\space ist gerade, das Blatt aber eine Vorderseite}\fi
+  \thispagestyle{empty}%
+  \noindent{\markerfont\Large ✂}\enspace
+  {\sffamily\small\textbf{Bastelbogen: #1.} Dieses Blatt darfst du
+   heraustrennen und zerschneiden. Auf der Rückseite steht nichts, was
+   du brauchst.}\par\medskip
+}{%
+  \clearpage
+  \ifnum\bastel@physischeseite=\numexpr\bastel@start+1\relax\else
+    \bastel@fehler{"\bastel@name" ist länger als eine Seite}\fi
+  % Rückseite desselben Blatts: gekennzeichnet, sonst leer.
+  \thispagestyle{empty}%
+  \null\vfill
+  \begin{center}
+    \color{gray}%
+    {\markerfont\Huge ✂}\par\bigskip
+    {\sffamily\Large Rückseite des Bastelbogens\par\medskip
+     \textbf{\bastel@name}\par\bigskip
+     \normalsize Diese Seite ist absichtlich frei.\par}
+  \end{center}
+  \vfill\null
+  \clearpage
+  \ifnum\bastel@physischeseite=\numexpr\bastel@start+2\relax\else
+    \bastel@fehler{Rückseite von "\bastel@name" ist nicht genau eine Seite}\fi
+  \typeout{Bastelbogen ok: "\bastel@name" auf Blatt mit den PDF-Seiten
+    \bastel@start\space und \the\numexpr\bastel@start+1\relax}%
+}
+\makeatother
