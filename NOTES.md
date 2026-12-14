@@ -132,7 +132,7 @@ ganze Buch und überzeugendere Arbeitsblätter.
 
 Eine Schicht über Präambel und Aufgaben-Umgebungen:
 
-- Hausfarbe `cTinte` (dunkles Tintenblau) für Überschriften, Fußbalken und
+- Hausfarbe `cTinte` (dunkles Tintenblau) für Überschriften, Fußlinie und
   Randstriche; `cMerk` (warmes Gelb) für Merksatz- und Tipp-Rahmen.
 - Lesetext bleibt Source Serif Regular. Kapitel- und Abschnittsüberschriften
   in Source Serif, farbig. Serifenlos sind Kästen, Etiketten, Aufgabentitel
@@ -141,7 +141,9 @@ Eine Schicht über Präambel und Aufgaben-Umgebungen:
   und verworfen; die Zeile steht auskommentiert am Ende der Datei.
 - Kapitelkopf: kurzer Balken, Etikett („Etappe 1“, am Gedankenstrich aus dem
   Titel geschnitten), Titel, darunter das Band der vier Aufgabenfarben.
-- Fußbalken über Text- und Randspalte statt Kopfzeile mit Linie.
+- Fußzeile über Text- und Randspalte statt Kopfzeile: feine Linie in der
+  Hausfarbe, darunter Kapiteltitel und Seitenzahl. Ein gefüllter dunkler
+  Balken war ausprobiert und Christoph zu schwer.
 - Zeitangaben als kleines Schild (`\dauer{10}`).
 - Kästen nur umrandet, nie gefüllt, mit eckigen Ecken (Christoph: wenig bis
   gar nicht abrunden).
@@ -159,7 +161,7 @@ und die vier Aufgabenfarben; Kopfzeile und Überschriften dort sind überholt.
 ### Bögen (`latex/werkstatt.tex`)
 
 - Umgebung `werkstattbogen`: eigener Satzspiegel (18 mm Rand), Kopf und
-  Farbbalken im Shipout-Hook, Seitenlage und Seitenzahl hart geprüft
+  Farblinie im Shipout-Hook, Seitenlage und Seitenzahl hart geprüft
   („Werkstattbogen-Fehler“ lässt `make` scheitern).
 - **Doppelseite ist Pflicht** (Christoph): Brief und Strichliste müssen
   aufgeschlagen nebeneinander liegen, sonst wird das Zählen zur Qual.
@@ -176,9 +178,9 @@ und die vier Aufgabenfarben; Kopfzeile und Überschriften dort sind überholt.
   Häufigkeitsliste hat eine Quelle (`\deutschsortiert` aus
   `etappe1_material.py`), Kapitel und Bogen nutzen sie.
 - `bastelbogen` steht jetzt in derselben Datei und nutzt denselben Rahmen
-  (Fußbalken „Vorderseite“/„Rückseite“). Scheiben 12 % größer.
-- Fußbalken der Bögen abgedunkelt, weil Weiß auf Pastellgrün/-orange nicht
-  lesbar war.
+  (Fußzeile „Vorderseite“/„Rückseite“). Scheiben 12 % größer.
+- Fuß der Bögen wie im Buch: feine Linie in der Farbe des Bogens, Text
+  darunter abgedunkelt (Pastelltöne allein sind als Schrift zu blass).
 
 ### Hineingetreten
 

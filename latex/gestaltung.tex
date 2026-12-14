@@ -4,10 +4,10 @@
 % Eine Schicht über Präambel und Aufgaben-Umgebungen. Die Haltung ist die
 % eines guten Arbeitsblatts, auf ein Buch übertragen (NOTES.md, 2026-12-14):
 %
-%   - eine Hausfarbe (Tinte) für alles Tragende: Überschriften, Fußbalken,
+%   - eine Hausfarbe (Tinte) für alles Tragende: Überschriften, Fußlinie,
 %     Randstriche; dazu die vier Aufgabenfarben als wiederkehrendes Band
 %   - Überschriften in der Serifenschrift, farbig
-%   - Farbbalken im Fuß statt Kopfzeile mit Linie
+%   - feine Farblinie im Fuß statt Kopfzeile mit Linie
 %   - Kästen nur umrandet, nie gefüllt; Randstrich statt Farbfläche
 %   - alles, was man abhaken kann, bekommt ein Kästchen
 %
@@ -75,7 +75,7 @@
 % dann nicht noch einmal davor. Im Anhang (A, B, …) dient der Buchstabe
 % als Etikett.
 \renewcommand*{\chapterformat}{}
-% Im Fußbalken steht der Kapiteltitel ohne Nummer („Etappe 1 — …“ trägt sie schon).
+% In der Fußzeile steht der Kapiteltitel ohne Nummer („Etappe 1 — …“ trägt sie schon).
 \renewcommand*{\chaptermarkformat}{}
 \newcommand*{\appendixmore}{%
   \renewcommand*{\chapterformat}{Anhang \thechapter}}
@@ -112,22 +112,25 @@
 % --- Listen: kleines Quadrat in der Hausfarbe statt Punkt ---
 \setlist[itemize,1]{label={\textcolor{cTinte!70}{\rule[0.28ex]{0.85ex}{0.85ex}}}}
 
-% --- Fußbalken statt Kopfzeile ---
-% Der Balken reicht über Textspalte und Randspalte. Außen die Seitenzahl,
+% --- Fußzeile statt Kopfzeile ---
+% Die Linie reicht über Textspalte und Randspalte. Außen die Seitenzahl,
 % innen der Kapiteltitel. Gilt auch für Kapitelanfänge (Stil plain).
 \KOMAoptions{headsepline=false, footwidth=textwithmarginpar}
 \clearpairofpagestyles
-\setkomafont{pageheadfoot}{\normalfont\sffamily\bfseries\footnotesize}
+\setkomafont{pageheadfoot}{\normalfont\sffamily\footnotesize}
 \setkomafont{pagenumber}{\normalfont\sffamily\bfseries\footnotesize}
+% Leichte Fußzeile: feine Linie in der Hausfarbe, darunter Kapiteltitel
+% (Light) und Seitenzahl (Semibold). Ein gefüllter dunkler Balken war zu
+% schwer für die Seite (Christoph, 2026-12-14).
 \newcommand{\fussbalken}{%
-  \begingroup\setlength{\fboxsep}{0pt}%
-  \colorbox{cTinte}{\parbox[c][5.2mm][c]{\dimexpr\textwidth+\marginparsep+\marginparwidth\relax}{%
-    \color{white}%
+  \begingroup\color{cTinte}%
+  \parbox[t]{\dimexpr\textwidth+\marginparsep+\marginparwidth\relax}{%
+    \rule{\linewidth}{0.35mm}\par\vspace{1.2mm}%
     \ifodd\value{page}%
-      \hspace*{3mm}\headmark\hfill\pagemark\hspace*{3mm}%
+      \headmark\hfill\pagemark
     \else
-      \hspace*{3mm}\pagemark\hfill\headmark\hspace*{3mm}%
-    \fi}}%
+      \pagemark\hfill\headmark
+    \fi}%
   \endgroup}
 \cfoot*{\fussbalken}
 

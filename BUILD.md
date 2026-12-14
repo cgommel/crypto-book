@@ -1,5 +1,5 @@
 ---
-stand: efb78af
+stand: bce1b3e
 datum: 2026-12-14
 ---
 
@@ -78,7 +78,7 @@ liegen vendored unter `latex/fonts/`.
 │   ├── praeambel.tex          Pakete, Geometrie, Schriften, Kopfzeile
 │   ├── farben.tex             CMYK-Farbset für die vier Aufgabentypen
 │   ├── befehle.tex            Aufgaben-Umgebungen, Code-Snippet-Wrapper
-│   ├── gestaltung.tex         Buchweite Gestaltung: Überschriften, Fußbalken, Kästen, Titelseite
+│   ├── gestaltung.tex         Buchweite Gestaltung: Überschriften, Fußzeile, Kästen, Titelseite
 │   ├── werkstatt.tex          Werkstattbögen als eigenständige Blätter (Umgebung, Bausteine)
 │   ├── glossar.tex            Glossar-Einträge
 │   ├── kapitel/etappeN.tex    Etappen
@@ -157,7 +157,7 @@ gedruckt, ohne vorgeschaltete Einzelseite.
 
 `\begin{werkstattbogen}[seiten=2, beginn=links]{Farbe}{Kopfzeile}{Fußzeile}`
 (`latex/werkstatt.tex`) setzt einen Bogen mit eigenem Satzspiegel (18 mm Rand),
-eigenem Kopf und Farbbalken im Fuß.
+eigenem Kopf und Farblinie im Fuß.
 
 - Voreinstellung ist die **Doppelseite**: Beginn auf einer linken Seite, zwei
   Seiten. Beide Hälften liegen aufgeschlagen nebeneinander. Das ist Pflicht
