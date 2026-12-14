@@ -1,15 +1,17 @@
 ---
-stand: f853f52
+stand: e6aa24e
 datum: 2026-12-14
 ---
 
-# Kryptographie-Buch für Greta (Arbeitstitel)
+# Alice und Bob im Chiffrenland
 
 Schwesterbuch zu [„Das Geheimnis der Redundanz"](../redundancy-book). Greta
 kommt alle zwei Wochen einen ganzen Tag ins Büro ihres Onkels und lernt
 Kryptographie — von der Häufigkeitsanalyse über AES, RSA und elliptische Kurven
 bis zum Entwurf eines Schließsystems für ihre Schule. Jede Chiffre wird erst
-gebaut (Bleistift, dann Python) und danach von ihr selbst gebrochen.
+gebaut (Bleistift, dann Python) und danach von ihr selbst gebrochen. Alice und
+Bob, die zwei Dauerfiguren der Kryptographie, nehmen sie mit in den
+Kaninchenbau; das Buch spielt immer wieder auf „Alice im Wunderland" an.
 
 **Status:** Gerüst. Es gibt noch keine Etappe; `make` baut ein PDF mit
 Titelseite und leerem Inhaltsverzeichnis.
@@ -17,7 +19,7 @@ Titelseite und leerem Inhaltsverzeichnis.
 ## Bauen
 
 ```bash
-make            # Hauptbuch nach pdf/buch.pdf
+make            # Hauptbuch nach pdf/alice-und-bob-im-chiffrenland.pdf
 make container  # reproduzierbarer Container-Build
 ```
 

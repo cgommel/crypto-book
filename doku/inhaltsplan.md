@@ -1,5 +1,5 @@
 ---
-stand: f853f52
+stand: e6aa24e
 datum: 2026-12-14
 ---
 
@@ -14,6 +14,25 @@ datum: 2026-12-14
 Greta **baut** jede Chiffre erst (Bleistift, dann Python) und **bricht** sie
 danach selbst (Aufgabentyp „Angriff"). Am Ende steht kein Algorithmus, sondern
 ein Systementwurf: das Schließsystem ihrer Schule.
+
+## Rahmen: Alice und Bob im Chiffrenland
+
+Titel festgelegt am 2026-12-14. Alice und Bob nehmen Greta mit in den
+Kaninchenbau der Kryptographie. Christoph: **immer wieder die Anspielung auf
+das Original** („Alice im Wunderland", gemeinfrei).
+
+Anknüpfungspunkte:
+
+- Lewis Carroll war Mathematiker und hat selbst Chiffren entworfen; seine
+  „Alphabet Cipher" (1868) ist eine Vigenère-Variante → Besuchstag 1.
+- Der kleine goldene Schlüssel und die verschlossene Tür aus dem ersten Kapitel
+  → Bogen bis zum Schließsystem.
+- Eve (lauscht) und Mallory (fälscht) aus den Lehrbüchern als Gegenspieler in
+  Wunderland-Rollen.
+- „Kaninchenbau" als Bild für das Immer-tiefer-Graben.
+
+Dosierung (Vorschlag, noch nicht bestätigt): sparsam, etwa eine kurze Szene zu
+Beginn jedes Besuchstags; der direkte Ton an Greta bleibt.
 
 ## Rhythmus
 

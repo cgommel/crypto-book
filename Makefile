@@ -1,6 +1,6 @@
 # Build-Targets für das Buchprojekt.
 #
-# `make` / `make buch`   baut das Hauptbuch nach pdf/buch.pdf.
+# `make` / `make buch`   baut das Hauptbuch nach pdf/alice-und-bob-im-chiffrenland.pdf.
 # `make test-code`       prüft alle Python-Snippets syntaktisch.
 # `make clean`           räumt Build-Artefakte und PDFs auf.
 # `make shell`           öffnet eine Subshell im latex/-Verzeichnis.
@@ -17,7 +17,7 @@ LATEX_DIR  := latex
 CODE_DIR   := $(LATEX_DIR)/code
 BUILD_DIR  := build/latex
 PDF_DIR    := pdf
-HAUPTBUCH  := buch
+HAUPTBUCH  := alice-und-bob-im-chiffrenland
 
 .PHONY: all buch clean shell test-code container container-clean
 

@@ -20,11 +20,11 @@ Noch kein Kapiteltext — Christoph: „Noch nichts schreiben", „ganz langsam 
 - Greta ist inzwischen in der 11. Klasse.
 - Dateinamen `etappeN.tex`, ein Kapitel pro Etappe; wie Besuchstage im Buch
   sichtbar werden (z. B. als Teil), ist noch nicht entschieden.
-- Verzeichnis heißt `crypto-book`, Master `buch.tex`, bis der Titel feststeht.
 
 ### Offene Punkte
 
-- **Titel** des Buchs (Vorschläge liegen bei Christoph).
+- **Untertitel** des Buchs (Titelseite hat derzeit keinen).
+- Dosierung der Wunderland-Rahmengeschichte (Vorschlag in `doku/inhaltsplan.md`).
 - **Termin** von Gretas erstem Besuchstag.
 - **Remote:** Repo `crypto-book` in Gitea (`gitea.gommel.net`, Account `cgommel`)
   muss Christoph anlegen; danach `origin` setzen und pushen.
@@ -34,3 +34,10 @@ Noch kein Kapiteltext — Christoph: „Noch nichts schreiben", „ganz langsam 
 - Kompletter AES-128-Block von Hand: Werkstattbogen mit Zwischenständen jeder Runde.
 - Mängelliste des Schwesterbuchs (`redundancy-book/doku/MAENGEL.md`) betrifft
   das gemeinsame Layout — offene Layout-Punkte dort gelten hier mit.
+
+## 2026-12-14 — Titel
+
+**Alice und Bob im Chiffrenland.** Verworfen: alle „Geheimnis"-Titel in
+Anlehnung ans Schwesterbuch, „Alice, Bob und Greta" (gut, aber überholt),
+„Alice und Bob im Wunderland der Chiffren" (trifft es, zu sperrig). Das Repo
+bleibt `crypto-book`; der Master heißt jetzt `latex/alice-und-bob-im-chiffrenland.tex`.

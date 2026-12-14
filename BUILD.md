@@ -1,5 +1,5 @@
 ---
-stand: f853f52
+stand: e6aa24e
 datum: 2026-12-14
 ---
 
@@ -12,7 +12,7 @@ stammt aus dem Schwesterprojekt `redundancy-book`.
 ## Schnellstart
 
 ```bash
-make             # Hauptbuch nach pdf/buch.pdf
+make             # Hauptbuch nach pdf/alice-und-bob-im-chiffrenland.pdf
 make test-code   # prüft die Python-Snippets syntaktisch
 make clean       # entfernt build/latex/ und pdf/
 ```
@@ -47,7 +47,8 @@ liegen vendored unter `latex/fonts/`.
 .
 ├── Makefile
 ├── latex/
-│   ├── buch.tex               Hauptbuch-Master (Titelseite, \maxetappe)
+│   ├── alice-und-bob-im-chiffrenland.tex
+│   │                          Hauptbuch-Master (Titelseite, \maxetappe)
 │   ├── buch-rumpf.tex         Body fürs Hauptbuch (Schleife über die Etappen)
 │   ├── auszug-rumpf.tex       Body für Auszüge (\auszugvon .. \auszugbis)
 │   ├── praeambel.tex          Pakete, Geometrie, Schriften, Kopfzeile
@@ -68,7 +69,7 @@ liegen vendored unter `latex/fonts/`.
 ## Eine Etappe hinzufügen
 
 1. `latex/kapitel/etappeN.tex` und `latex/loesungen/etappeN.tex` anlegen.
-2. In `latex/buch.tex` `\maxetappe` hochziehen.
+2. In `latex/alice-und-bob-im-chiffrenland.tex` `\maxetappe` hochziehen.
 
 ## Aufgaben-Umgebungen
 
