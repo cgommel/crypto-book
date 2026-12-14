@@ -1,0 +1,37 @@
+% =============================================================
+% Hauptbuch — alle Etappen, mit Titelseite.
+%
+% Output: pdf/buch.pdf
+%
+% Der Dateiname bleibt neutral, bis der Buchtitel feststeht.
+% =============================================================
+
+\documentclass[
+  11pt,
+  a4paper,
+  twoside,
+  parskip=half,
+  numbers=noenddot,
+  open=right,
+]{scrbook}
+
+% Beim Erweitern um neue Etappen: hier hochziehen.
+\def\maxetappe{0}
+
+% Titelseite — Titel ist noch ein Arbeitstitel.
+\def\hauptbuchtitelseite{%
+  \begin{titlepage}
+    \centering
+    \vspace*{5cm}
+    {\Huge\bfseries Kryptographie\par}
+    \vspace{1.2cm}
+    {\Large\itshape Arbeitstitel — das Schwesterbuch zum „Geheimnis der Redundanz“\par}
+    \vfill
+    {\large Christoph Gommel\par}
+    \vspace{0.4cm}
+    {\large \today\par}
+    \vspace*{1.5cm}
+  \end{titlepage}%
+}
+
+\input{buch-rumpf}

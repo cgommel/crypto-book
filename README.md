@@ -1,0 +1,42 @@
+---
+stand: 0000000
+datum: 2026-12-14
+---
+
+# Kryptographie-Buch für Greta (Arbeitstitel)
+
+Schwesterbuch zu [„Das Geheimnis der Redundanz"](../redundancy-book). Greta
+kommt alle zwei Wochen einen ganzen Tag ins Büro ihres Onkels und lernt
+Kryptographie — von der Häufigkeitsanalyse über AES, RSA und elliptische Kurven
+bis zum Entwurf eines Schließsystems für ihre Schule. Jede Chiffre wird erst
+gebaut (Bleistift, dann Python) und danach von ihr selbst gebrochen.
+
+**Status:** Gerüst. Es gibt noch keine Etappe; `make` baut ein PDF mit
+Titelseite und leerem Inhaltsverzeichnis.
+
+## Bauen
+
+```bash
+make            # Hauptbuch nach pdf/buch.pdf
+make container  # reproduzierbarer Container-Build
+```
+
+Details in [BUILD.md](BUILD.md).
+
+## Wo steht was
+
+| Pfad | Inhalt |
+|---|---|
+| [NOTES.md](NOTES.md) | Arbeitsstand, offene Punkte, Wiedereinstieg |
+| [doku/inhaltsplan.md](doku/inhaltsplan.md) | Roter Faden über alle Besuchstage |
+| [doku/zielpublikum.md](doku/zielpublikum.md) | Was Greta mitbringt, wohin es gehen soll |
+| [doku/schreibstil.md](doku/schreibstil.md) | Tonalität und Konventionen |
+| [doku/feedback-greta.md](doku/feedback-greta.md) | Rückmeldungen je Besuchstag |
+| [doku/LAYOUT_BRIEFING.md](doku/LAYOUT_BRIEFING.md) | Layout-Entscheidungen (aus dem Schwesterbuch) |
+| `latex/` | Quellen: Präambel, Aufgaben-Umgebungen, Etappen, Lösungen, Code |
+| `knowledge/` | Fremdliteratur (Standards, Datenblätter) |
+
+## Lizenz
+
+Wie das Schwesterbuch: Buchtext CC BY-SA 4.0 ([LICENSE](LICENSE)),
+Python-Snippets MIT ([latex/code/LICENSE](latex/code/LICENSE)), Schriften OFL-1.1.

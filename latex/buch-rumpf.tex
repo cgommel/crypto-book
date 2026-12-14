@@ -1,0 +1,68 @@
+% =============================================================
+% Gemeinsamer Buch-Rumpf für das Hauptbuch.
+%
+% Der Master (buch.tex) setzt die zwei Steuer-Makros …
+%
+%   \def\maxetappe{N}              % wieviele Etappen ins Buch? (0 = noch keine)
+%   \def\hauptbuchtitelseite{...}  % Titelseite-Block
+%
+% … und greift danach per \input{buch-rumpf} auf diesen Body zu.
+% Übernommen aus dem Schwesterprojekt redundancy-book; neu ist, dass
+% der Rumpf auch mit \maxetappe=0 und ohne Vorwort baut (Gerüst-Zustand).
+% =============================================================
+
+\input{praeambel}
+\input{farben}
+\input{befehle}
+\input{glossar}
+
+\providecommand{\maxetappe}{0}
+\providecommand{\hauptbuchtitelseite}{}
+
+\begin{document}
+
+\frontmatter
+\hauptbuchtitelseite
+\pagestyle{plain}
+
+\IfFileExists{vorwort.tex}{\include{vorwort}}{}
+\tableofcontents
+
+\mainmatter
+\pagestyle{scrheadings}
+
+\ifnum\maxetappe>0
+  % Etappen 1 .. \maxetappe der Reihe nach einbinden.
+  \foreach \etappennr in {1,...,\maxetappe}{%
+    \include{kapitel/etappe\etappennr}%
+  }
+
+  \appendix
+
+  % Etappen-spezifische Anhänge (Tabellen, Werkstattbögen), falls vorhanden.
+  \foreach \etappennr in {1,...,\maxetappe}{%
+    \IfFileExists{anhang/etappe\etappennr.tex}{%
+      \input{anhang/etappe\etappennr}%
+    }{}%
+  }
+
+  % Lösungen zu allen enthaltenen Etappen, gesammelt im Anhang.
+  \chapter{Lösungen}
+
+  \begin{quote}
+  Erst nach eigenem Versuch ansehen — der Aha-Moment beim Selber-Lösen
+  ist wichtiger als die fertige Lösung am Ende.
+  \end{quote}
+
+  \foreach \etappennr in {1,...,\maxetappe}{%
+    \IfFileExists{loesungen/etappe\etappennr.tex}{%
+      \input{loesungen/etappe\etappennr}%
+    }{}%
+  }
+
+  \glsaddall
+  \printglossary[title=Glossar, toctitle=Glossar]
+  \printindex
+\fi
+
+\end{document}

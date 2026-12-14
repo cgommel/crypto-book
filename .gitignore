@@ -1,0 +1,49 @@
+# Build-Artefakte
+build/latex/
+pdf/
+*.aux
+*.log
+*.out
+*.toc
+*.idx
+*.ilg
+*.ind
+*.glo
+*.gls
+*.glg
+body.tex
+main.tex
+main.pdf
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+
+# Python (Bytecache aus test-code, lokale Tests in latex/code/)
+__pycache__/
+*.pyc
+*.pyo
+
+# Snippet-Cache (von \pythoncodeteil zur Build-Zeit erzeugt)
+latex/.snippets/
+
+# minted-Cache (entsteht im Container neben den Sources, statt im out_dir)
+latex/_minted-*/
+
+# OS-Krimskrams
+.DS_Store
+Thumbs.db
+*.swp
+*.bak
+
+# Editor
+.vscode/
+.idea/
+*.iml
+
+# Claude-Code-spezifische Workspace-Settings
+.claude/
+
+# Test-PNG-Outputs aus latex/code/tagN/-Skripten
+latex/code/*/*.png
+# Auto-generierte TikZ-Snippets (kanonische Kopie liegt in latex/abbildungen/)
+latex/code/*/fehler_demo_diagramm.tex

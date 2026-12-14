@@ -1,0 +1,44 @@
+% =============================================================
+% Auszug-Helper — rendert die Etappen \auszugvon .. \auszugbis samt
+% Anhängen und Lösungen als schlankes PDF für einen Besuchstag.
+%
+% Ein Besuchstag umfasst mehrere Etappen (anders als im Schwesterbuch,
+% wo ein Auszug genau eine Etappe war). Kein Vorwort, kein
+% Inhaltsverzeichnis, kein Glossar.
+% =============================================================
+
+\input{praeambel}
+\input{farben}
+\input{befehle}
+\input{glossar}
+
+\providecommand{\auszugvon}{1}
+\providecommand{\auszugbis}{1}
+
+\begin{document}
+
+\pagestyle{scrheadings}
+
+% Kapitel-Counter so setzen, dass die erste Etappe ihre echte Nummer bekommt.
+\setcounter{chapter}{\numexpr\auszugvon-1\relax}
+
+\foreach \etappennr in {\auszugvon,...,\auszugbis}{%
+  \input{kapitel/etappe\etappennr}%
+}
+
+\appendix
+
+\foreach \etappennr in {\auszugvon,...,\auszugbis}{%
+  \IfFileExists{anhang/etappe\etappennr.tex}{%
+    \input{anhang/etappe\etappennr}%
+  }{}%
+}
+
+\chapter*{Lösungen}
+\foreach \etappennr in {\auszugvon,...,\auszugbis}{%
+  \IfFileExists{loesungen/etappe\etappennr.tex}{%
+    \input{loesungen/etappe\etappennr}%
+  }{}%
+}
+
+\end{document}

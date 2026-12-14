@@ -1,0 +1,59 @@
+# Build-Targets für das Buchprojekt.
+#
+# `make` / `make buch`   baut das Hauptbuch nach pdf/buch.pdf.
+# `make test-code`       prüft alle Python-Snippets syntaktisch.
+# `make clean`           räumt Build-Artefakte und PDFs auf.
+# `make shell`           öffnet eine Subshell im latex/-Verzeichnis.
+# `make container`       baut das Buch im Container (siehe BUILD.md).
+#
+# LaTeX-Zwischendateien landen unter build/latex/, fertige PDFs werden
+# nach pdf/ kopiert. Beide sind gitignored.
+#
+# Auszüge pro Besuchstag und Werkstattbögen bekommen eigene Targets,
+# sobald es die ersten Etappen gibt (Muster: Schwesterprojekt
+# redundancy-book).
+
+LATEX_DIR  := latex
+CODE_DIR   := $(LATEX_DIR)/code
+BUILD_DIR  := build/latex
+PDF_DIR    := pdf
+HAUPTBUCH  := buch
+
+.PHONY: all buch clean shell test-code container container-clean
+
+all: buch
+
+# --- Hauptbuch -------------------------------------------------------
+# latexmk gibt beim Cold-Start einen non-zero Exit-Code zurück, obwohl
+# das PDF erfolgreich gebaut wird (Glossar braucht zwei Durchläufe,
+# hyperref-Warnings beim ersten Durchlauf). Wir tolerieren das mit dem
+# vorangestellten "-" und prüfen am Ende explizit auf das PDF.
+buch: test-code
+	mkdir -p $(BUILD_DIR)/kapitel $(PDF_DIR) $(LATEX_DIR)/.snippets
+	-cd $(LATEX_DIR) && latexmk -f $(HAUPTBUCH).tex
+	@cp $(BUILD_DIR)/$(HAUPTBUCH).pdf $(PDF_DIR)/
+	@test -f $(PDF_DIR)/$(HAUPTBUCH).pdf && echo "OK $(PDF_DIR)/$(HAUPTBUCH).pdf"
+
+# --- Code-Sanity ----------------------------------------------------
+# Syntaxprüfung aller Python-Snippets vor dem LaTeX-Build.
+# -B unterdrückt das Schreiben von .pyc-Dateien.
+test-code:
+	@find $(CODE_DIR) -name "*.py" -type f -print0 \
+	    | xargs -0 -I {} python3 -B -m py_compile {}
+	@echo "OK Alle Python-Snippets syntaktisch sauber"
+
+clean:
+	cd $(LATEX_DIR) && latexmk -C
+	rm -rf $(BUILD_DIR) $(PDF_DIR) $(LATEX_DIR)/.snippets
+
+shell:
+	cd $(LATEX_DIR) && exec $$SHELL
+
+# --- Container-Build -------------------------------------------------
+# Engine-Auto-Detection: bevorzugt Apple `container`, Fallback Docker.
+# Erzwungene Engine: `ENGINE=docker make container`.
+container:
+	./build/in-container.sh
+
+container-clean:
+	./build/in-container.sh clean
