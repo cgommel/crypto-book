@@ -231,55 +231,59 @@ ein Kasten kurz nach dem Bild wird eingerückt, wenn man den Umfluss nicht mit
 
 Offen: Seite 4 der Einführung trägt nur ein paar Zeilen.
 
-## 2026-12-14 — Etappe 2 vorbereitet (noch kein Kapiteltext)
+## 2026-12-14 — Etappe 2 „Wer bist du?“ (erster Entwurf)
 
 Branch `feature/etappe2`. Besuchstag 1, Mittag: dem Computer „Deutsch“
-beibringen. Vorhanden sind der Code (`latex/code/etappe2/deutsch.py`) und das
-Prüfskript (`latex/scripts/etappe2_material.py`, schreibt
-`latex/abbildungen/etappe2/werte.tex`); Kapitel, Lösungen und Werkstattbogen
-fehlen noch, `\maxetappe` steht weiter auf 1.
+beibringen. Geschrieben sind Kapitel, Lösungen, Werkstattbogen (Doppelseite
+plus Notizblatt), drei Glossar-Einträge; `\maxetappe` steht auf 2, das Buch
+hat 50 Seiten.
+
+**Ablauf:** Wiedereinstieg (das Auge hat in Etappe 1 die richtige Zeile
+erkannt) → „Such das E“ in Python, scheitert ausgerechnet am Zettel aus
+Etappe 1 (E und R stehen dort 4:4, bei Gleichstand gewinnt der alphabetisch
+erste Geheimbuchstabe) → Deutschpunkte von Hand an drei Verdächtigen →
+`deutschpunkte` und `caesar_brechen` → Angriff auf den eigenen Brecher: sechs
+Zettel (drei knackt er nicht), Trefferquote messen, Brecher hereinlegen →
+Schnellspur: warum Deutschpunkte und quadratischer Abstand dasselbe wählen.
+
+**Quelle aller Texte und Zahlen:** `latex/scripts/etappe2_material.py`
+(schreibt `latex/abbildungen/etappe2/werte.tex` und `treffer.tex`). Das Skript
+lädt Gretas Code aus `latex/code/etappe2/brecher.py` (alles vor der Region
+`messen`), damit Buch und Code nicht auseinanderlaufen.
 
 ### Die Kennzahl: Deutschpunkte
 
 Jeder Buchstabe bringt so viele Punkte, wie er im Deutschen Prozent hat;
 Summe geteilt durch die Länge. Deutsch landet bei 7,6, Buchstabensalat bei 3,8
-(der Brief aus Etappe 1: 7,6). Gewählt, weil man sie mit Bleistift und der
-Tabelle aus Etappe 1 ausrechnen kann.
+(der Brief aus Etappe 1: 7,6). Gewählt, weil man sie mit Bleistift und einer
+gerundeten Tabelle ausrechnen kann.
 
-Nachgerechnet (3000 Zufallsausschnitte je Länge aus der Prosa des
-Einführungskapitels, `latex/scripts/daten/deutsch_prosa.txt`):
+Trefferquoten (3000 Zufallsausschnitte je Länge aus `prosa.txt`, das ist der
+Text des Einführungskapitels, 5912 Buchstaben): „Such das E“ / Deutschpunkte
+bei 5 Buchstaben 23 / 51 %, bei 10: 38 / 76 %, bei 20: 56 / 96 %, bei 30:
+64 / 99 %, bei 100: 95 / 100 %.
 
-| Buchstaben | „Häufigster ist das E“ | Deutschpunkte |
-|---|---|---|
-| 5 | 22 % | 54 % |
-| 10 | 37 % | 76 % |
-| 20 | 55 % | 95 % |
-| 30 | 66 % | 99 % |
-| 100 | 95 % | 100 % |
+Die Deutschpunkte wählen immer denselben Schlüssel wie der quadratische
+Abstand zur deutschen Verteilung (im Skript geprüft; Begründung in
+Bleistift-Übung 2). Chi-Quadrat verworfen: bei 10 Buchstaben etwas besser,
+ab 20 etwas schlechter, von Hand unangenehm.
 
-Die Deutschpunkte wählen in jedem der 24 000 Versuche denselben Schlüssel wie
-der quadratische Abstand zur deutschen Verteilung: Die Summe der quadrierten
-Anteile ändert sich beim Verschieben nicht, übrig bleibt genau die
-Punktesumme. Chi-Quadrat ist bei sehr kurzen Texten etwas besser (84 % bei
-10 Buchstaben), ab 20 etwas schlechter, und von Hand unangenehm — verworfen.
+### Hineingetreten
 
-Texte, an denen der Brecher scheitert (für den Angriff): „KOPF AB“ (wird zu
-NRSI DE), „TRINK MICH“, „JABBERWOCKY“. Es klappt bei „WER BIST DU“ und
-„ZU SPAET ZU SPAET“, obwohl dort die E-Methode danebenliegt.
+- `latexmk` merkt nicht, wenn sich nur eine Python-Datei unter `latex/code/`
+  ändert: Die Schnipsel entstehen erst während des Laufs. Nach Code-Änderungen
+  die Kapiteldatei anfassen (`touch`) oder `make clean`.
+- Docstring-Zeilen im Code höchstens etwa 60 Zeichen, sonst bricht minted sie
+  im Kasten um.
 
-### Gliederung (Vorschlag, wartet auf Christophs OK)
+### Offen
 
-1. Wiedereinstieg: In Angriff 1 hat das Auge die richtige Zeile gefunden. Der
-   Computer kann nicht lesen.
-2. Erste Idee „der häufigste Buchstabe ist das E“ in Python; Greta lässt sie
-   an kurzen Texten scheitern.
-3. Bleistift: Deutschpunkte für zwei kurze Texte von Hand, einmal Deutsch,
-   einmal Salat.
-4. Python: `deutschpunkte`, dann `caesar_brechen`.
-5. Angriff: den Brecher vermessen (Trefferquote über die Textlänge, Diagramm
-   selbst erzeugen) und ihn mit eigenen Sätzen hereinlegen.
-6. Grenze: Warum das bei der Buchstabenersetzung nicht reicht (26! Schlüssel
-   lassen sich nicht durchprobieren) — Brücke zu Etappe 3.
-
-Offen: Figur für die Etappe (Raupe mit „Wer bist du?“ liegt nahe, ist im
-Inhaltsplan aber für Teil II vorgesehen); Werkstattbogen für Schritt 3.
+- Niemand hat die Etappe bisher durchgearbeitet; die Zeiten (120 Minuten)
+  sind geschätzt.
+- Figur der Etappe ist die Raupe („Wer bist du?“), nur im Titel und im
+  Auftakt. Im Inhaltsplan ist sie für Teil II vorgesehen; das verträgt sich,
+  sollte aber beim Schreiben von Teil II wieder aufgegriffen werden.
+- Das Einführungskapitel ist zugleich Messkorpus: Wer es stark umschreibt,
+  muss `prosa.txt` nicht nachziehen, die Zahlen bleiben dann aber an den
+  alten Text gebunden.
+- Etappe 3 (Vigenère, Carrolls Chiffre, Rätsel zum Mitnehmen) fehlt.

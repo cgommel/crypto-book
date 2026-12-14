@@ -1,0 +1,246 @@
+\section{Etappe 2 — Wer bist du?}
+
+\loesungzu{cPython}{Python-Einheit 1}{Such das E}
+
+\paragraph{1.1.} Die Funktion nimmt an, dass der häufigste
+Geheimbuchstabe ein verkleidetes E ist. Der Schlüssel ist dann die
+Strecke, die das E gerückt ist: Platz des häufigsten Buchstabens minus
+Platz des E. Steht der häufigste Buchstabe im Alphabet \emph{vor} dem E,
+wird die Differenz negativ; das \texttt{\% 26} macht daraus wieder
+einen Schlüssel zwischen 0 und 25.
+
+\paragraph{1.2.} \texttt{\altfalschschluessel{} \altfalschtext}. Der
+Brecher scheitert an dem Zettel, den du von Hand in ein paar Minuten
+gebrochen hast.
+
+\paragraph{1.3.} Im Klartext stehen vier E und vier R. Aus dem E wurde
+ein P, aus dem R ein C. Die Schleife geht das Alphabet von A nach Z
+durch und tauscht nur, wenn ein Buchstabe \emph{echt} häufiger ist als
+der bisherige Spitzenreiter. Bei Gleichstand bleibt also derjenige
+stehen, der im Alphabet weiter vorn kommt, und das ist das C. Die
+Funktion hält das verkleidete R für das E und landet beim Schlüssel
+\altfalschschluessel. Das Ergebnis hängt an einem einzigen Buchstaben
+und, schlimmer, an der Reihenfolge des Alphabets.
+
+\paragraph{1.4.} Bei 20 Buchstaben trifft „Such das E“ in gut der
+Hälfte der Fälle. Wenn bei dir drei von drei geklappt haben, hattest du
+Glück oder sehr E-reiche Sätze. Wie oft es wirklich klappt, misst du in
+Angriff~1.
+
+\loesungzu{cBleistift}{Bleistift-Übung 1}{Drei Verdächtige}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*]
+\item Verdächtiger A, \texttt{\bleitextA}:\\
+  $\bleieinzelnA = \bleisummeA$, geteilt durch \bleianzahl{} sind das
+  \bleischnittA{} Punkte.
+
+  Verdächtiger B, \texttt{\bleitextB}:\\
+  $\bleieinzelnB = \bleisummeB$, also \bleischnittB{} Punkte.
+
+  Verdächtiger C, \texttt{\bleitextC}:\\
+  $\bleieinzelnC = \bleisummeC$, also \bleischnittC{} Punkte.
+
+\item B gewinnt, mit mehr als zwei Punkten Vorsprung. Die beiden
+  falschen Zeilen liegen dicht beieinander und weit dahinter. Die Zahl
+  sieht dasselbe wie du. Der Schlüssel war \bleischluessel.
+
+\item Im Geheimtext \texttt{\bleigeheim} kommen C, N und R je zweimal
+  vor, alle anderen seltener. „Such das E“ nimmt bei Gleichstand den
+  ersten im Alphabet, das C, und erklärt ihn zum E. In Zeile~A steht
+  deshalb an beiden Stellen des C ein E. Drei Buchstaben lagen
+  gleichauf, und die Methode hat gewürfelt.
+
+\item Kommt jeder Buchstabe gleich oft vor, dann bringt ein Buchstabe im
+  Durchschnitt den Mittelwert der Tabelle: $101 : 26 \approx 3{,}9$
+  Punkte. Mit den genauen Prozentwerten ist die Summe 100, und es
+  kommen $100 : 26 \approx \punktesalat$ Punkte heraus. Das ist die
+  untere Messlatte: Buchstabensalat.
+
+\item Ein durchschnittlicher deutscher Text aus 100 Buchstaben enthält
+  17 E, und jedes bringt 17 Punkte, zusammen $17 \cdot 17 = 289$. Die
+  10 N bringen $10 \cdot 10 = 100$, die 8 I bringen 64 und so weiter.
+  Jeder Prozentwert wird also mit sich selbst multipliziert:
+  \[
+    \text{Punkte} \;=\; \frac{17^2 + 10^2 + 8^2 + \dots}{100}
+  \]
+  Mit den genauen Werten kommt \punktedeutsch{} heraus. Das ist die
+  obere Messlatte: Deutsch. Sie liegt doppelt so hoch wie der Salat.
+\end{enumerate}
+
+\loesungzu{cPython}{Python-Einheit 2}{Deutschpunkte in Python}
+
+\paragraph{2.1.} \texttt{WER BIST DU} bekommt \punktewerbistdu{} Punkte,
+\texttt{PXK UBLM WN} nur \punktepxk. Die Frage der Raupe liegt etwas
+unter der Messlatte für Deutsch, weil sie kurz ist und mit W, B und U
+drei eher seltene Buchstaben enthält. Der Geheimtext liegt sogar
+unter dem Salat: Er besteht fast nur aus seltenen Buchstaben.
+
+\paragraph{2.2.} Genau gerechnet bekommt A \bleischnittA, B
+\bleischnittB{} und C ebenfalls \bleischnittA{} Punkte. Das Runden
+verschiebt die Werte um höchstens ein Zehntel. Bei einem Vorsprung von
+über zwei Punkten spielt das keine Rolle. Knapp wird es erst, wenn zwei
+Zeilen fast gleichauf liegen.
+
+\paragraph{2.3.}
+\begin{minted}{python}
+print(sum(p * p for p in DEUTSCH.values()) / 100)
+\end{minted}
+Es kommen \punktedeutsch{} Punkte heraus. Der Brief von Alice und Bob
+trifft diesen Wert fast genau. Das ist kein Zufall: Er wurde so
+geschrieben, dass seine Buchstaben nah am deutschen Durchschnitt liegen.
+
+\paragraph{2.4.} \texttt{11 WIR SIND HIER ALLE VERRUECKT}. Die
+Deutschpunkte lassen sich von einem Gleichstand zwischen E und R nicht
+beirren, weil sie alle Buchstaben ansehen.
+
+\paragraph{2.5.}
+\begin{minted}{python}
+def rangliste(geheimtext):
+    def punkte_fuer(schluessel):
+        return deutschpunkte(caesar(geheimtext, -schluessel))
+
+    for schluessel in sorted(range(26), key=punkte_fuer, reverse=True):
+        print(schluessel, round(punkte_fuer(schluessel), 1),
+              caesar(geheimtext, -schluessel))
+\end{minted}
+Platz 1 hat \punktealtrichtig{} Punkte, Platz 2 (Schlüssel \altzweitk,
+\texttt{\altzweittext}) hat \altzweitpunkte. Die Zeile, auf die „Such
+das E“ hereingefallen ist, steht mit \punktealtfalsch{} Punkten auf
+Platz~3. Ein knapper Punkt Vorsprung: Das reicht, aber üppig ist es
+nicht. Der Zettel hat nur 24 Buchstaben.
+
+\loesungzu{cAngriff}{Angriff 1}{Wie gut ist der Brecher wirklich?}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*]
+\item Der Brecher knackt drei von sechs:
+
+  \begin{center}\small
+  \begin{tabular}{@{}rlll@{}}
+  \toprule
+  & Brecher sagt & & richtig wäre \\
+  \midrule
+  I   & \zettelratI   & \texttt{\zetteltextI}   & stimmt \\
+  II  & \zettelratII  & \texttt{\zetteltextII}  & Schlüssel \zettelkII \\
+  III & \zettelratIII & \texttt{WARUM IST EIN RABE …} & stimmt \\
+  IV  & \zettelratIV  & \texttt{\zetteltextIV}  & Schlüssel \zettelkIV \\
+  V   & \zettelratV   & \texttt{\zetteltextV}   & stimmt \\
+  VI  & \zettelratVI  & \texttt{\zetteltextVI}  & Schlüssel \zettelkVI \\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+
+  Zettel~III ist das Rätsel des Hutmachers: Warum ist ein Rabe wie ein
+  Schreibtisch? Eine Antwort hat er im Buch nicht.
+
+\item II ist \texttt{\zettelklarII} und steht in der Rangliste auf
+  Platz~\zettelplatzII. IV ist \texttt{\zettelklarIV} auf
+  Platz~\zettelplatzIV. VI ist \texttt{\zettelklarVI} auf
+  Platz~\zettelplatzVI, nur ein Zehntel hinter dem falschen Sieger.
+  Die richtige Zeile ist also nie weit weg. Der Brecher irrt sich,
+  aber er irrt sich nicht beliebig.
+
+\item Die drei Klartexte sind kurz, und es fehlen ihnen genau die
+  Buchstaben, die Punkte bringen. \texttt{\zettelklarII} enthält ein
+  einziges E und kein N, S oder R, dafür K, O, P und F. Die falschen
+  Sieger haben durch Zufall mehr häufige Buchstaben abbekommen:
+  \texttt{\zetteltextII} hat zwei E, dazu S, T und A. Bei zwölf
+  Buchstaben genügt das.
+
+\item Bei 3000 Versuchen pro Länge kommt heraus:
+
+  \begin{center}\small
+  \input{abbildungen/etappe2/treffer}
+  \end{center}
+
+  Deine Zahlen weichen um ein bis zwei Prozentpunkte ab, siehe (e).
+
+  \begin{center}
+  \begin{tikzpicture}[x=1.15cm, y=0.042cm]
+    \foreach \y in {0, 25, 50, 75, 100} {
+      \draw[gray!45, thin] (0.5, \y) -- (8.5, \y);
+      \node[font=\sffamily\scriptsize, anchor=east] at (0.45, \y) {\y\,\%};
+    }
+    \foreach \n [count=\i] in {5, 10, 15, 20, 30, 40, 60, 100} {
+      \node[font=\sffamily\scriptsize, anchor=north] at (\i, -3) {\n};
+    }
+    \draw[thin] (0.5, 0) -- (8.5, 0);
+    \node[font=\sffamily\scriptsize, anchor=north] at (4.5, -14) {Buchstaben im Zettel};
+    % Kurven aus den gemessenen Werten; x ist die laufende Nummer der Länge.
+    \draw[cBleistift, line width=0.5mm] plot[mark=*, mark size=1.4pt] coordinates \trefferekurve;
+    \draw[cAngriff, line width=0.5mm] plot[mark=square*, mark size=1.4pt] coordinates \trefferpunktekurve;
+    \node[font=\sffamily\scriptsize, cAngriff!70!black, anchor=south west] at (4.2, 101) {Deutschpunkte};
+    \node[font=\sffamily\scriptsize, cBleistift!60!black, anchor=north west] at (5.2, 62) {„Such das E“};
+  \end{tikzpicture}
+  \end{center}
+
+\item Ab 20 Buchstaben liegt \texttt{caesar\_brechen} in etwa 19 von 20
+  Fällen richtig, ab 30 fast immer. „Such das E“ braucht für dieselbe
+  Sicherheit rund 100 Buchstaben, also das Fünffache an Text. Das ist
+  der Lohn dafür, alle 26 Zahlen der Strichliste zu benutzen statt
+  einer.
+
+  Die Schwankung: Bei 1000 Versuchen wackelt eine Trefferquote um die
+  50\,\% von Lauf zu Lauf um etwa anderthalb Prozentpunkte, eine nahe
+  100\,\% deutlich weniger. Wer es genauer wissen will, muss mehr
+  Versuche machen; für die halbe Schwankung braucht man viermal so
+  viele.
+
+\item Ein Beispiel mit \hereinanzahl{} Buchstaben:
+  \texttt{\hereinsatz}. Der Satz kommt auf \hereinpunkte{}
+  Deutschpunkte, das ist Salat-Niveau, und der Brecher macht daraus
+  \texttt{\hereinfalsch}. Das Rezept: viele A, O, K, M und P, kein E.
+  Je länger der Satz werden soll, desto mühsamer wird es, und genau
+  das ist die gute Nachricht für die Angreiferin.
+\end{enumerate}
+
+\loesungzu{cBleistift}{Bleistift-Übung 2}{Warum so etwas Einfaches funktioniert}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*]
+\item Ohne Quadrat heben sich zu große und zu kleine Anteile auf. Die
+  Anteile ergeben zusammen immer 100, die deutschen auch; die Summe der
+  bloßen Unterschiede wäre für \emph{jeden} Text null.
+
+\item $(a - d)^2 = a^2 - 2ad + d^2$. Damit ist
+  \[
+    A \;=\; \underbrace{(a_{\mathrm A}^2 + \dots + a_{\mathrm Z}^2)}_{\text{nur der Text}}
+    \;-\; 2\,\underbrace{(a_{\mathrm A} d_{\mathrm A} + \dots + a_{\mathrm Z} d_{\mathrm Z})}_{\text{Text mal Deutsch}}
+    \;+\; \underbrace{(d_{\mathrm A}^2 + \dots + d_{\mathrm Z}^2)}_{\text{nur Deutsch}}
+  \]
+
+\item Die dritte. Sie enthält nur die deutsche Tabelle.
+
+\item Die erste. Rückt man alle Buchstaben weiter, dann wandern die
+  Anteile mit: Was vorher der Anteil des E war, ist jetzt der Anteil
+  des F. Es sind dieselben 26 Zahlen in anderer Reihenfolge, und die
+  Summe ihrer Quadrate ändert sich nicht.
+
+\item Übrig bleibt nur der mittlere Teil. $A$ ist genau dann am
+  kleinsten, wenn $a_{\mathrm A} d_{\mathrm A} + \dots + a_{\mathrm Z}
+  d_{\mathrm Z}$ am größten ist. Und das sind, bis auf den Faktor 100,
+  die Deutschpunkte: Jeder Buchstabe trägt seinen deutschen Prozentwert
+  bei, so oft er vorkommt.
+
+  Die „geratene“ Kennzahl und der sorgfältig gemessene Abstand wählen
+  also immer denselben Schlüssel. Das gilt aber nur, solange man
+  Verschiebungen desselben Textes vergleicht. Für zwei verschiedene
+  Texte ist die erste Teilsumme nicht gleich, und dann sagen die beiden
+  Kennzahlen Verschiedenes.
+\end{enumerate}
+
+\loesungzu{cBleistift}{Drei Fragen zum Mitnehmen}{Hinweise}
+
+\begin{enumerate}
+\item Ja. Mit einer halb richtigen Tabelle kommt der Brief im Mittel
+  auf etwa \punktehalb{} Punkte, mit der ganz richtigen auf
+  \punktebrief. Die Punkte steigen also, wenn die Tabelle besser wird.
+  Ein Programm kann deshalb mit einer zufälligen Tabelle anfangen,
+  immer wieder zwei Einträge vertauschen und den Tausch behalten, wenn
+  die Punkte steigen. Die einfachen Deutschpunkte sind dafür allerdings
+  zu grob; man zählt dann Buchstabenpaare statt einzelner Buchstaben.
+\item Die Tabelle austauschen. Und für die Sprache: beide Tabellen
+  anlegen, mit beiden brechen und schauen, welche die höhere
+  Punktzahl erreicht, jeweils gemessen an ihrer eigenen Messlatte.
+\item Einer, in dem alle 26 Buchstaben gleich oft vorkommen, egal was
+  im Klartext steht. Darauf arbeiten Alice und Bob ab heute Nachmittag
+  hin.
+\end{enumerate}

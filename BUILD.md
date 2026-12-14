@@ -1,5 +1,5 @@
 ---
-stand: bce1b3e
+stand: a54c761
 datum: 2026-12-14
 ---
 
@@ -177,6 +177,7 @@ leeres Diagramm, Vergleichsprofil, Rechenkästchen) stehen im Kopf der Datei.
 
 ```bash
 python3 latex/scripts/etappe1_material.py   # prüft die Statistik, schreibt abbildungen/etappe1/
+python3 latex/scripts/etappe2_material.py   # prüft Kennzahl und Trefferquoten, schreibt abbildungen/etappe2/
 cp latex/abbildungen/etappe1/chiffrat.txt latex/code/etappe1/
 ```
 
