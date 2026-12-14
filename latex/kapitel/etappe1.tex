@@ -1,0 +1,418 @@
+\chapter{Etappe 1 — Der Sturz in den Kaninchenbau}
+
+\begin{quote}
+\emph{Besuchstag 1, Vormittag.} Alice und Bob schicken sich Zettel, und
+jemand liest mit. Heute lernst du die zwei ältesten Arten kennen, einen
+Text zu verkleiden — und du brichst beide. Die zweite hat mehr
+Schlüssel, als das Universum Sekunden alt ist. Du brauchst trotzdem nur
+einen Bleistift.
+\end{quote}
+
+\section*{Lernziele für heute}
+
+Am Ende von Etappe 1 kannst du \dots
+
+\begin{itemize}
+\item die Wörter \textbf{Klartext}, \textbf{Geheimtext} und
+  \textbf{Schlüssel} sauber auseinanderhalten
+\item mit der Cäsar-Chiffre ver- und entschlüsseln, von Hand und in Python
+\item eine Cäsar-Chiffre ohne Schlüssel brechen
+\item ausrechnen, wie viele Schlüssel ein Verfahren hat, und erklären,
+  warum diese Zahl allein nichts über die Sicherheit sagt
+\item einen Text, in dem jeder Buchstabe durch einen anderen ersetzt
+  wurde, mit einer \textbf{Häufigkeitsanalyse} entziffern
+\item das Prinzip von Kerckhoffs in einem Satz sagen
+\end{itemize}
+
+Material: Bleistift, Radiergummi, Schere, eine Musterbeutelklammer (oder
+eine Reißzwecke und ein Stück Korken), die Werkstattbögen aus dem Anhang
+zu dieser Etappe, ein Laptop mit Thonny.
+
+% =============================================================
+\section{Jemand liest mit \normalfont(\textit{≈ 10 min})}
+% =============================================================
+
+Alice sitzt am einen Ende des Chiffrenlands, Bob am anderen. Alice will
+Bob etwas mitteilen, das nur ihn etwas angeht. Sie schreibt es auf einen
+Zettel und gibt ihn dem Weißen Kaninchen mit, das ohnehin ständig
+irgendwohin rennt.
+
+Das Problem ist die \textbf{Grinsekatze}. Sie sitzt auf einem Ast über
+dem Weg, ist meistens unsichtbar und liest jeden Zettel, der unter ihr
+vorbeigetragen wird. Aufhalten kann man sie nicht. Verjagen auch nicht:
+Sie verschwindet einfach und ist trotzdem noch da.
+
+Alice und Bob bleibt also nur eines. Der Zettel muss so aussehen, dass
+die Katze ihn lesen kann, \emph{ohne ihn zu verstehen}. Dafür gibt es
+drei Wörter, die du ab jetzt ständig brauchst:
+
+\begin{itemize}
+\item Der \textbf{Klartext} ist das, was Alice eigentlich sagen will.
+\item Der \textbf{Geheimtext} ist das, was auf dem Zettel steht.
+\item Der \textbf{Schlüssel} ist das, was Alice und Bob wissen und die
+  Katze nicht.
+\end{itemize}
+
+Aus Klartext und Schlüssel wird Geheimtext: Das heißt
+\emph{verschlüsseln}. Aus Geheimtext und Schlüssel wird wieder Klartext:
+Das heißt \emph{entschlüsseln}. Und wenn die Katze es ohne Schlüssel
+schafft, heißt das \emph{brechen}. Das Verfahren selbst nennt man eine
+\textbf{Chiffre}.
+
+Wir schreiben Klartexte und Geheimtexte in diesem Kapitel in
+Großbuchstaben und ohne Satzzeichen. Umlaute werden aufgelöst: Ä wird
+zu AE, Ö zu OE, Ü zu UE und ß zu SS. Dann kommen wir mit 26 Buchstaben aus.
+
+% =============================================================
+\section{Die Teegesellschaft: Cäsars Verschiebung \normalfont(\textit{≈ 30 min})}
+% =============================================================
+
+Beim Hutmacher und beim Märzhasen ist immer Teezeit. Der Tisch ist
+riesig und rundherum gedeckt, und weil niemand je abwäscht, ruft der
+Hutmacher von Zeit zu Zeit: „Ich möchte eine saubere Tasse. Rücken wir
+alle einen Platz weiter!“ Dann steht jeder auf und setzt sich einen
+Stuhl weiter.
+
+Stell dir vor, an diesem Tisch sitzen nicht Hutmacher und Hase, sondern
+die 26 Buchstaben des Alphabets, schön der Reihe nach, im Kreis. Nach
+dem Z kommt wieder das A. Jetzt rücken alle drei Plätze weiter. Wo
+vorher das A saß, sitzt nun \dots\ nein, andersherum gedacht ist es
+einfacher: Das A setzt sich auf den Platz vom D, das B auf den Platz
+vom E, und das X, das Y und das Z landen am Tischanfang auf A, B und C.
+
+Genau so hat Julius Cäsar vor gut zweitausend Jahren seine Briefe
+verschlüsselt, angeblich immer mit drei Plätzen. Die Chiffre trägt bis
+heute seinen Namen.
+
+\begin{center}
+\ttfamily
+\begin{tabular}{@{}l@{\quad}*{26}{c@{\hspace{2.6pt}}}@{}}
+\rmfamily Klartext   & A&B&C&D&E&F&G&H&I&J&K&L&M&N&O&P&Q&R&S&T&U&V&W&X&Y&Z \\
+\rmfamily Geheimtext & D&E&F&G&H&I&J&K&L&M&N&O&P&Q&R&S&T&U&V&W&X&Y&Z&A&B&C \\
+\end{tabular}
+\end{center}
+
+Der \textbf{Schlüssel} ist die Zahl der Plätze, hier also 3.
+
+\begin{werkzeugcheck}{Chiffrierscheibe basteln}
+Im Anhang zu dieser Etappe findest du zwei Scheiben mit dem Alphabet,
+eine große und eine kleine. Schneide beide aus, lege die kleine auf die
+große und stecke die Musterbeutelklammer durch beide Mittelpunkte.
+
+Die äußere Scheibe ist der Klartext, die innere der Geheimtext. Für den
+Schlüssel 3 drehst du die innere Scheibe so, dass ihr D unter dem
+äußeren A steht. Jetzt kannst du jeden Buchstaben einfach ablesen: von
+außen nach innen zum Verschlüsseln, von innen nach außen zum
+Entschlüsseln.
+\end{werkzeugcheck}
+
+\begin{bleistiftuebung}{1}{Rücken wir alle weiter}
+\begin{enumerate}[label=(\alph*), leftmargin=*]
+\item Verschlüssele mit dem Schlüssel 7:
+  \texttt{ZU SPAET ZU SPAET}
+\item Die Raupe hat dir einen Zettel hinterlassen. Du weißt, dass sie
+  den Schlüssel 19 benutzt. Was will sie von dir?\\
+  \texttt{PXK UBLM WN}
+\item Du kennst die Modulo-Rechnung. Nummeriere die Buchstaben:
+  A~=~0, B~=~1, \dots, Z~=~25. Schreibe eine Formel auf, die aus der
+  Nummer $p$ eines Klartextbuchstabens und dem Schlüssel $k$ die Nummer
+  $c$ des Geheimtextbuchstabens macht. Und eine zweite für den Rückweg.
+
+  \begin{quote}
+  Tipp: Was soll mit dem Y passieren, wenn $k = 3$ ist? $24 + 3 = 27$,
+  aber einen Buchstaben Nummer 27 gibt es nicht.
+  \end{quote}
+\item Welchen Schlüssel muss Bob auf der Scheibe einstellen, um einen
+  Text, den Alice mit dem Schlüssel 7 verschlüsselt hat, durch
+  \emph{nochmaliges Verschlüsseln} wieder lesbar zu machen?
+\item Gibt es einen Schlüssel, bei dem Verschlüsseln und Entschlüsseln
+  \emph{dasselbe} sind? Was ist an ihm praktisch, was unpraktisch?
+\end{enumerate}
+\end{bleistiftuebung}
+
+\begin{pythoneinheit}{1}{Die Teegesellschaft in Python}
+Lege in Thonny eine neue Datei \texttt{caesar.py} an und tippe ab:
+
+\pythoncodeteil{etappe1/caesar.py}{verschieben}
+
+\paragraph{Aufgabe 1.1.} Führe das Programm aus. In welcher Zeile
+steckt deine Formel aus Bleistift-Übung 1\,(c)?
+
+\paragraph{Aufgabe 1.2.} Das Entschlüsseln erledigt dieselbe Funktion
+mit dem Schlüssel $-3$. Probiere aus, was Python bei
+\texttt{(1 - 3) \% 26} ausrechnet. Warum ist das hier ein Glücksfall?
+(In manchen anderen Programmiersprachen käme $-2$ heraus.)
+
+\paragraph{Aufgabe 1.3.} Prüfe mit dem Programm deine Ergebnisse aus
+Bleistift-Übung 1\,(a) und (b).
+\end{pythoneinheit}
+
+% =============================================================
+\section{Die Katze probiert einfach alles \normalfont(\textit{≈ 20 min})}
+% =============================================================
+
+Jetzt wechselst du die Seite. Du sitzt auf dem Ast.
+
+\begin{angriff}{1}{Cäsar ohne Schlüssel}
+Unter dir wird dieser Zettel vorbeigetragen:
+
+\begin{center}
+\texttt{HTC DTYO STPC LWWP GPCCFPNVE}
+\end{center}
+
+Du weißt, dass es eine Cäsar-Chiffre ist. Den Schlüssel kennst du nicht.
+
+\begin{enumerate}[label=(\alph*), leftmargin=*]
+\item Wie viele verschiedene Schlüssel gibt es überhaupt? Wie viele
+  davon sind sinnvoll?
+\item Brich den Zettel von Hand mit der Chiffrierscheibe. Du musst
+  nicht bei jedem Versuch den ganzen Text entschlüsseln — wie viele
+  Buchstaben reichen dir, um einen falschen Schlüssel zu verwerfen?
+\item Lass es danach den Computer machen. Ergänze \texttt{caesar.py}:
+
+\pythoncodeteil{etappe1/caesar.py}{alle_schluessel}
+
+\item Das Programm druckt 26 Zeilen, und \emph{du} erkennst die
+  richtige. Woran eigentlich? Schreibe in zwei Sätzen auf, was dein
+  Kopf da tut. Wir bringen es dem Computer in Etappe 2 bei.
+\end{enumerate}
+\end{angriff}
+
+Der Angriff, den du gerade gefahren hast, hat einen Namen:
+\textbf{vollständige Schlüsselsuche}, auf Englisch \emph{brute force},
+rohe Gewalt. Er funktioniert bei \emph{jeder} Chiffre. Die einzige
+Frage ist, wie lange er dauert. Bei Cäsar: Sekunden.
+
+% =============================================================
+\section{Was geheim sein darf — und was nicht \normalfont(\textit{≈ 20 min})}
+% =============================================================
+
+Vielleicht denkst du: Der Fehler von Alice und Bob war, dass die Katze
+\emph{wusste}, dass sie Cäsar benutzen. Hätten sie das Verfahren geheim
+gehalten, wäre nichts passiert.
+
+Das ist die naheliegendste Idee der Kryptographie, und sie ist falsch.
+Der Niederländer Auguste Kerckhoffs hat 1883 aufgeschrieben, warum. Ein
+Verfahren benutzen viele Leute über viele Jahre. Es steckt in Geräten,
+in Handbüchern, in den Köpfen von Funkern. Irgendwann fällt ein Gerät
+dem Gegner in die Hände, oder jemand plaudert. Ein Verfahren kann man
+dann nicht einfach austauschen. Einen Schlüssel schon.
+
+\begin{quote}
+\textbf{Das Prinzip von Kerckhoffs:} Eine Chiffre muss auch dann sicher
+sein, wenn der Gegner alles über sie weiß — außer dem Schlüssel.
+\end{quote}
+
+Für uns heißt das: Die Grinsekatze kennt immer das Verfahren. Sie hat
+dieses Buch gelesen. Das Einzige, was sie nicht hat, ist der Schlüssel.
+Also muss es \emph{viele} Schlüssel geben, so viele, dass Durchprobieren
+aussichtslos ist. Die Menge aller möglichen Schlüssel heißt
+\textbf{Schlüsselraum}.
+
+Cäsar hat 25 brauchbare Schlüssel. Das ist kein Raum, das ist eine
+Besenkammer. Bauen wir etwas Größeres.
+
+\subsection*{Die Verkleidung}
+
+Bei Cäsar rücken alle Buchstaben gemeinsam weiter. Wer weiß, wohin das
+A gewandert ist, kennt auch alle anderen. Geben wir das auf: Jeder
+Buchstabe bekommt eine \emph{eigene} Verkleidung, ganz ohne Ordnung. Das
+A wird vielleicht zum P, das B zum M, das C zum H. Die einzige Regel:
+Zwei verschiedene Buchstaben dürfen nicht dieselbe Verkleidung tragen,
+sonst könnte Bob sie nicht mehr auseinanderhalten.
+
+Der Schlüssel ist jetzt keine Zahl mehr, sondern eine ganze Tabelle mit
+26 Einträgen. Dieses Verfahren heißt \textbf{Buchstabenersetzung} oder
+vornehmer \emph{monoalphabetische Substitution}.
+
+\begin{bleistiftuebung}{2}{Wie groß ist der Schlüsselraum?}
+\begin{enumerate}[label=(\alph*), leftmargin=*]
+\item Du füllst die Tabelle von links nach rechts aus. Wie viele
+  Möglichkeiten hast du für die Verkleidung des A? Wie viele bleiben
+  danach für das B? Für das C? Wie viele Tabellen gibt es insgesamt?
+  Schreibe das Ergebnis als Produkt auf; ausrechnen muss du es noch nicht.
+\item Rechne das Produkt in Thonny aus:
+  \texttt{import math} und dann \texttt{math.factorial(26)}. Wie viele
+  Stellen hat die Zahl?
+\item Die Grinsekatze besorgt sich einen Rechner, der in jeder Sekunde
+  eine Milliarde Tabellen durchprobiert. Wie viele Jahre braucht sie
+  für alle? Vergleiche mit dem Alter des Universums, etwa
+  13{,}8~Milliarden Jahre.
+\item Zurück zu Cäsar. Alice hat eine Idee: Sie verschlüsselt zweimal
+  hintereinander, erst mit dem Schlüssel 5, dann mit dem Schlüssel 11.
+  „Jetzt hat die Katze $25 \cdot 25 = 625$ Möglichkeiten!“ Hat sie recht?
+
+  \begin{quote}
+  Tipp: Nimm deine Formel aus Bleistift-Übung 1\,(c) und wende sie
+  zweimal an.
+  \end{quote}
+\end{enumerate}
+\end{bleistiftuebung}
+
+Mit der Buchstabenersetzung scheint die Sache erledigt. Kein Rechner
+der Welt probiert diesen Schlüsselraum durch. Tatsächlich hat man sich
+viele hundert Jahre lang auf solche Chiffren verlassen.
+
+Bis im 9.~Jahrhundert in Bagdad ein Gelehrter namens al-Kindī eine
+Handschrift verfasste, in der er zeigt, dass man gar nicht
+durchprobieren muss.
+
+% =============================================================
+\section{Die Sprache verrät sich selbst \normalfont(\textit{≈ 50 min})}
+% =============================================================
+
+Alice und Bob haben dir einen Brief geschrieben. Er ist mit einer
+Buchstabenersetzung verschlüsselt, und sie haben dir den Schlüssel
+\emph{nicht} gegeben. Der Brief steht auf dem Werkstattbogen im Anhang
+zu dieser Etappe. Die Wortlücken haben sie stehen lassen; sie waren in
+gnädiger Stimmung.
+
+Was du weißt: Der Brief ist auf Deutsch. Und im Deutschen sind die
+Buchstaben sehr ungleich verteilt. Die Verkleidung ändert, wie ein
+Buchstabe \emph{aussieht}. Sie ändert nicht, wie \emph{oft} er vorkommt.
+
+\begin{center}
+\begin{tikzpicture}[x=0.50cm, y=0.22cm]
+  % Deutsche Buchstabenhäufigkeit in Prozent, nach Häufigkeit sortiert.
+  \foreach \b/\w [count=\i] in {E/17.40, N/9.78, I/7.55, S/7.27, R/7.00,
+      A/6.51, T/6.15, D/5.08, H/4.76, U/4.35, L/3.44, C/3.06, G/3.01,
+      M/2.53, O/2.51, B/1.89, W/1.89, F/1.66, K/1.21, Z/1.13, P/0.79,
+      V/0.67, J/0.27, Y/0.04, X/0.03, Q/0.02} {
+    \fill[cAngriff!55] (\i-0.38, 0) rectangle (\i+0.38, \w);
+    \node[font=\ttfamily\small, anchor=north] at (\i, -0.3) {\b};
+  }
+  \draw[thin] (0.3, 0) -- (26.7, 0);
+  \foreach \y in {5, 10, 15} {
+    \draw[thin, gray!60] (0.3, \y) -- (26.7, \y);
+    \node[font=\footnotesize, anchor=east] at (0.3, \y) {\y\,\%};
+  }
+\end{tikzpicture}
+
+\small Buchstabenhäufigkeit in deutschen Texten (Umlaute aufgelöst).
+\end{center}
+
+Fast jeder sechste Buchstabe ist ein E. Die fünf häufigsten Buchstaben
+E, N, I, S und R machen zusammen fast die Hälfte jedes deutschen Textes aus.
+
+Dazu kommen ein paar Eigenheiten der Sprache, die du als Werkzeug
+benutzen kannst:
+
+\begin{itemize}
+\item Die häufigsten \textbf{Buchstabenpaare} sind EN, ER, CH, DE, EI,
+  TE, IN, ND.
+\item Das C steht fast nie allein: Es folgt ein H oder ein K. Nach dem
+  Q kommt immer ein U.
+\item Häufige \textbf{Doppelbuchstaben} sind SS, NN, LL, EE, MM, TT.
+\item Die häufigsten \textbf{kurzen Wörter} sind DER, DIE, UND, IN, DEN,
+  ZU, DAS, ES, EIN, IST, DU, WIR.
+\end{itemize}
+
+\begin{angriff}{2}{Der Brief von Alice und Bob}
+Arbeite auf dem Werkstattbogen. Schreibe mit Bleistift, du wirst radieren.
+
+\begin{enumerate}[label=(\alph*), leftmargin=*]
+\item \textbf{Zählen.} Führe für die ersten zehn Zeilen des Briefs eine
+  Strichliste: ein Strich für jeden Buchstaben. Trage die Anzahl ein und
+  zeichne die Balken ins leere Diagramm. Vergleiche mit dem Diagramm oben.
+
+\item \textbf{Die ersten Verdächtigen.} Welcher Geheimbuchstabe ist
+  vermutlich das E? Welcher das N? Trage deine Vermutungen in die
+  Schlüsseltabelle auf dem Bogen ein und schreibe die
+  Klartextbuchstaben überall im Brief unter die Geheimbuchstaben.
+
+  \begin{quote}
+  Sei beim E mutig und ab dem dritten Platz vorsichtig. I, S, R, A und
+  T liegen so dicht beieinander, dass in einem kurzen Text die
+  Reihenfolge durcheinandergerät.
+  \end{quote}
+
+\item \textbf{Kurze Wörter.} Suche Wörter mit zwei und drei Buchstaben,
+  in denen schon ein E oder ein N steht. Was könnte \texttt{\_E\_} am
+  Wortanfang eines Satzes sein, was \texttt{\_N\_}? Welches Wort mit
+  zwei Buchstaben kommt auffällig oft vor?
+
+\item \textbf{Paare.} Welches Buchstabenpaar kommt oft vor und enthält
+  noch kein E und kein N? Denk an das C.
+
+\item \textbf{Ziehen lassen.} Ab jetzt hilft dir der Text selbst. Wo
+  ein Wort fast vollständig dasteht, rate den Rest und prüfe, ob die
+  neue Zuordnung an anderen Stellen Unsinn erzeugt. Wenn ja: radieren,
+  anders versuchen.
+
+\item \textbf{Fertig?} Wie lautet der Brief? Welche Buchstaben des
+  Alphabets kommen gar nicht vor, und was bedeutet das für deine
+  Schlüsseltabelle?
+\end{enumerate}
+\end{angriff}
+
+\begin{pythoneinheit}{2}{Die Strichliste dem Computer überlassen}
+Du hast zehn Zeilen von Hand gezählt. Den Rest zählt Python. Der Brief
+liegt als Datei \texttt{chiffrat.txt} bei; speichere sie im selben
+Ordner wie dein Programm \texttt{zaehlen.py}:
+
+\pythoncodeteil{etappe1/zaehlen.py}{zaehlen}
+
+\paragraph{Aufgabe 2.1.} Vergleiche die Rangliste des ganzen Briefs mit
+deiner Strichliste über zehn Zeilen. Stehen dieselben Buchstaben vorn?
+Was sagt dir das darüber, wie lang ein Text sein muss, damit die
+Häufigkeitsanalyse trägt?
+
+\paragraph{Aufgabe 2.2.} Schreibe eine Funktion
+\texttt{paare\_zaehlen(text)}, die alle Paare benachbarter Buchstaben
+zählt (ohne über Wortlücken hinweg) und die zehn häufigsten ausgibt.
+
+\begin{quote}
+Tipp: Ein Dictionary, dessen Schlüssel Strings aus zwei Buchstaben
+sind. \texttt{text.split()} zerlegt den Brief in Wörter.
+\end{quote}
+
+\paragraph{Aufgabe 2.3 (Schnellspur).} Schreibe eine Funktion
+\texttt{ersetzen(text, tabelle)}, die einen Geheimtext mit einer
+\emph{unvollständigen} Schlüsseltabelle entschlüsselt und für jeden
+noch unbekannten Buchstaben einen Punkt ausgibt. Damit kannst du den
+nächsten Brief am Bildschirm brechen statt auf Papier.
+\end{pythoneinheit}
+
+% =============================================================
+\section{Reflexion und Brücke zu Etappe 2 \normalfont(\textit{≈ 10 min})}
+% =============================================================
+
+\subsection*{Was du heute gelernt hast}
+
+\begin{itemize}
+\item Eine Chiffre macht aus \textbf{Klartext} und \textbf{Schlüssel}
+  einen \textbf{Geheimtext}.
+\item Das Verfahren ist öffentlich, nur der Schlüssel ist geheim
+  (\textbf{Kerckhoffs}).
+\item Ein \textbf{kleiner Schlüsselraum} ist tödlich: Cäsar fällt durch
+  Durchprobieren.
+\item Ein \textbf{großer Schlüsselraum} ist nötig, aber er reicht nicht.
+  Die Buchstabenersetzung hat $26!$ Schlüssel und fällt trotzdem, weil
+  sie die \textbf{Statistik der Sprache} unverändert durchlässt.
+\item Zweimal Cäsar ist einmal Cäsar. Mehr vom Selben macht eine
+  Chiffre nicht automatisch stärker.
+\end{itemize}
+
+\subsection*{Drei Fragen zum Mitnehmen}
+
+\begin{enumerate}
+\item Alice und Bob hätten die Wortlücken weglassen können. Wie viel
+  schwerer wäre der Brief dadurch geworden? Welche deiner Werkzeuge
+  hätten weiter funktioniert, welche nicht?
+\item Der Angriff hat funktioniert, weil das E immer dieselbe
+  Verkleidung trug. Wie müsste eine Chiffre aussehen, bei der das E
+  mal so und mal anders verkleidet ist — und Bob trotzdem weiß, was
+  gemeint ist?
+\item Du hast in Angriff 1 mit dem Auge erkannt, welche der 26 Zeilen
+  Deutsch ist. Wie könnte ein Programm das erkennen, ohne ein
+  Wörterbuch zu haben?
+\end{enumerate}
+
+\subsection*{Vorschau Etappe 2}
+
+Nach der Mittagspause bringst du dem Computer bei, was dein Kopf heute
+getan hat: Er soll von allein merken, welche Entschlüsselung nach
+Deutsch aussieht. Dafür brauchst du eine Zahl, die misst, wie „deutsch“
+ein Text ist. Am Nachmittag wartet dann die Antwort auf Frage~2 — eine
+Chiffre, die dreihundert Jahre lang als unbrechbar galt und an der auch
+der Autor von \emph{Alice im Wunderland} herumgebastelt hat.

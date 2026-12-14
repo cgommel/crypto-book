@@ -1,5 +1,5 @@
 ---
-stand: e6aa24e
+stand: 3d43678
 datum: 2026-12-14
 ---
 
@@ -59,7 +59,9 @@ liegen vendored unter `latex/fonts/`.
 │   ├── loesungen/etappeN.tex  Lösungen pro Etappe
 │   ├── anhang/etappeN.tex     optionale Anhänge (Tabellen, Werkstattbögen)
 │   ├── code/etappeN/*.py      lauffähige Python-Snippets mit Region-Markern
-│   ├── scripts/extract_region.py
+│   ├── scripts/extract_region.py     schneidet Code-Regionen zur Build-Zeit aus
+│   ├── scripts/etappeN_material.py   erzeugt Werkstattbogen-Bausteine (von Hand aufrufen)
+│   ├── abbildungen/etappeN/          erzeugte TeX-Bausteine, eingecheckt
 │   └── fonts/
 ├── build/                     Dockerfile, in-container.sh
 ├── doku/                      redaktionelle Dokumentation
@@ -79,6 +81,16 @@ liegen vendored unter `latex/fonts/`.
 \begin{werkzeugcheck}{Titel}      ... \end{werkzeugcheck}     % grün
 \begin{angriff}{N}{Titel}         ... \end{angriff}           % ziegelrot, neu
 ```
+
+## Werkstattbögen neu erzeugen
+
+```bash
+python3 latex/scripts/etappe1_material.py   # prüft die Statistik, schreibt abbildungen/etappe1/
+cp latex/abbildungen/etappe1/chiffrat.txt latex/code/etappe1/
+```
+
+Das Skript ist die einzige Quelle für Klartext, Schlüssel und Geheimtext.
+Der Buch-Build ruft es nicht auf.
 
 ## Noch nicht übernommen
 

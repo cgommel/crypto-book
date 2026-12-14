@@ -132,3 +132,23 @@
   \inputminted{python}{\@snippetfile}%
 }
 \makeatother
+
+% --- Werkstattbogen: Geheimtext mit Schreibzeile darunter ---
+% \chiffzeile{...} setzt eine nummerierte Zeile aus \chiffzelle{X} und
+% \chiffluecke{}. Unter jedem Geheimbuchstaben bleibt Platz für den
+% handgeschriebenen Klartextbuchstaben. Die Zeilen erzeugt ein Skript
+% (latex/scripts/etappeN_material.py), nie von Hand tippen.
+\newcounter{chiffzeilennr}
+\newlength{\chiffbreite}\setlength{\chiffbreite}{4.6mm}
+\newcommand{\chiffzelle}[1]{%
+  \parbox[t]{\chiffbreite}{\centering
+    {\ttfamily\bfseries #1}\\[5.2mm]
+    \rule{0.8\chiffbreite}{0.3pt}}%
+}
+\newcommand{\chiffluecke}{\hspace*{\chiffbreite}}
+\newcommand{\chiffzeile}[1]{%
+  \stepcounter{chiffzeilennr}%
+  \par\noindent
+  \makebox[0pt][r]{\raisebox{0pt}{\scriptsize\color{gray}\arabic{chiffzeilennr}\hspace{2mm}}}%
+  \mbox{#1}\par\vspace{2.2mm}%
+}

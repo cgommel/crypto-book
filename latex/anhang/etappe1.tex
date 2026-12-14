@@ -1,0 +1,139 @@
+% =============================================================
+% Anhang zu Etappe 1 — Werkstattbögen:
+%   1. Der Brief von Alice und Bob (Geheimtext mit Schreibzeilen)
+%   2. Strichliste, leeres Häufigkeitsdiagramm, Schlüsseltabelle
+%   3. Chiffrierscheibe zum Ausschneiden
+%
+% Der Geheimtext kommt aus latex/scripts/etappe1_material.py und wird
+% über abbildungen/etappe1/chiffrat.tex eingebunden.
+% =============================================================
+
+\chapter*{Werkstattbögen zu Etappe 1}
+\addcontentsline{toc}{chapter}{Werkstattbögen zu Etappe 1}
+
+\section*{Der Brief von Alice und Bob}
+
+Unter jedem Geheimbuchstaben ist Platz für den Klartextbuchstaben. Die
+grauen Zahlen am Rand sind Zeilennummern. Schreibe mit Bleistift.
+
+\medskip
+\setcounter{chiffzeilennr}{0}
+\input{abbildungen/etappe1/chiffrat}
+
+\clearpage
+\section*{Strichliste}
+
+Zähle die Zeilen 1 bis 10 des Briefs.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.55}
+\begin{tabular}{|c|p{3.6cm}|c|c|c|p{3.6cm}|c|}
+  \cline{1-3}\cline{5-7}
+  & \small Striche & \small Anzahl & & & \small Striche & \small Anzahl \\
+  \cline{1-3}\cline{5-7}
+  \ttfamily\bfseries A & & \hspace{1cm} & & \ttfamily\bfseries N & & \hspace{1cm} \\
+  \cline{1-3}\cline{5-7}
+  \ttfamily\bfseries B & & \hspace{1cm} & & \ttfamily\bfseries O & & \hspace{1cm} \\
+  \cline{1-3}\cline{5-7}
+  \ttfamily\bfseries C & & \hspace{1cm} & & \ttfamily\bfseries P & & \hspace{1cm} \\
+  \cline{1-3}\cline{5-7}
+  \ttfamily\bfseries D & & \hspace{1cm} & & \ttfamily\bfseries Q & & \hspace{1cm} \\
+  \cline{1-3}\cline{5-7}
+  \ttfamily\bfseries E & & \hspace{1cm} & & \ttfamily\bfseries R & & \hspace{1cm} \\
+  \cline{1-3}\cline{5-7}
+  \ttfamily\bfseries F & & \hspace{1cm} & & \ttfamily\bfseries S & & \hspace{1cm} \\
+  \cline{1-3}\cline{5-7}
+  \ttfamily\bfseries G & & \hspace{1cm} & & \ttfamily\bfseries T & & \hspace{1cm} \\
+  \cline{1-3}\cline{5-7}
+  \ttfamily\bfseries H & & \hspace{1cm} & & \ttfamily\bfseries U & & \hspace{1cm} \\
+  \cline{1-3}\cline{5-7}
+  \ttfamily\bfseries I & & \hspace{1cm} & & \ttfamily\bfseries V & & \hspace{1cm} \\
+  \cline{1-3}\cline{5-7}
+  \ttfamily\bfseries J & & \hspace{1cm} & & \ttfamily\bfseries W & & \hspace{1cm} \\
+  \cline{1-3}\cline{5-7}
+  \ttfamily\bfseries K & & \hspace{1cm} & & \ttfamily\bfseries X & & \hspace{1cm} \\
+  \cline{1-3}\cline{5-7}
+  \ttfamily\bfseries L & & \hspace{1cm} & & \ttfamily\bfseries Y & & \hspace{1cm} \\
+  \cline{1-3}\cline{5-7}
+  \ttfamily\bfseries M & & \hspace{1cm} & & \ttfamily\bfseries Z & & \hspace{1cm} \\
+  \cline{1-3}\cline{5-7}
+\end{tabular}
+\end{center}
+
+\section*{Dein Häufigkeitsdiagramm}
+
+Ein Kästchen in der Höhe steht für einen Strich.
+
+\begin{center}
+\begin{tikzpicture}[x=0.50cm, y=0.20cm]
+  \draw[step=1, gray!35, very thin] (0.5, 0) grid (26.5, 36);
+  \foreach \y in {5, 10, ..., 35} {
+    \draw[gray!80, thin] (0.5, \y) -- (26.5, \y);
+    \node[font=\footnotesize, anchor=east] at (0.5, \y) {\y};
+  }
+  \draw (0.5, 0) -- (26.5, 0);
+  \foreach \b [count=\i] in {A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z} {
+    \node[font=\ttfamily\small, anchor=north] at (\i, -0.3) {\b};
+  }
+\end{tikzpicture}
+\end{center}
+
+\section*{Schlüsseltabelle}
+
+Oben der Geheimbuchstabe, darunter der Klartextbuchstabe, sobald du ihn
+kennst.
+
+\begin{center}
+\setlength{\tabcolsep}{0pt}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|l|*{26}{>{\centering\arraybackslash}p{4.4mm}|}}
+  \hline
+  \small Geheim\; & \ttfamily A&\ttfamily B&\ttfamily C&\ttfamily D&\ttfamily E&\ttfamily F&\ttfamily G&\ttfamily H&\ttfamily I&\ttfamily J&\ttfamily K&\ttfamily L&\ttfamily M&\ttfamily N&\ttfamily O&\ttfamily P&\ttfamily Q&\ttfamily R&\ttfamily S&\ttfamily T&\ttfamily U&\ttfamily V&\ttfamily W&\ttfamily X&\ttfamily Y&\ttfamily Z \\
+  \hline
+  \small Klar & &&&&&&&&&&&&&&&&&&&&&&&&& \\
+  \hline
+\end{tabular}
+\end{center}
+
+\clearpage
+\section*{Chiffrierscheibe}
+
+Schneide beide Scheiben aus, lege die kleine auf die große und
+verbinde sie in der Mitte mit einer Musterbeutelklammer. Außen steht
+der Klartext, innen der Geheimtext. Die Rückseite dieses Blatts ist
+absichtlich leer.
+
+\begin{center}
+% Äußere Scheibe (Klartext)
+\begin{tikzpicture}
+  \draw[thick] (0,0) circle (5.0cm);
+  \draw (0,0) circle (3.9cm);
+  \foreach \b [count=\i from 0] in {A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z} {
+    \pgfmathsetmacro{\winkel}{90 - \i*360/26}
+    \node[font=\ttfamily\bfseries\Large, rotate=\winkel-90] at (\winkel:4.45cm) {\b};
+    \draw (\winkel+180/26:3.9cm) -- (\winkel+180/26:5.0cm);
+  }
+  \draw (-0.15,0) -- (0.15,0) (0,-0.15) -- (0,0.15);
+  \node[font=\small, gray] at (0,-1.2) {Klartext (außen)};
+\end{tikzpicture}
+
+\bigskip
+
+% Innere Scheibe (Geheimtext)
+\begin{tikzpicture}
+  \draw[thick] (0,0) circle (3.85cm);
+  \draw (0,0) circle (2.8cm);
+  \foreach \b [count=\i from 0] in {A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z} {
+    \pgfmathsetmacro{\winkel}{90 - \i*360/26}
+    \node[font=\ttfamily\bfseries\large, rotate=\winkel-90, color=cAngriff!80!black] at (\winkel:3.32cm) {\b};
+    \draw (\winkel+180/26:2.8cm) -- (\winkel+180/26:3.85cm);
+  }
+  \draw (-0.15,0) -- (0.15,0) (0,-0.15) -- (0,0.15);
+  \node[font=\small, gray] at (0,-1.2) {Geheimtext (innen)};
+\end{tikzpicture}
+\end{center}
+
+\clearpage
+\thispagestyle{empty}
+\mbox{}
+\clearpage

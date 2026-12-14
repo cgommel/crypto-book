@@ -1,5 +1,5 @@
 ---
-stand: e6aa24e
+stand: 3d43678
 datum: 2026-12-14
 ---
 
@@ -13,8 +13,8 @@ gebaut (Bleistift, dann Python) und danach von ihr selbst gebrochen. Alice und
 Bob, die zwei Dauerfiguren der Kryptographie, nehmen sie mit in den
 Kaninchenbau; das Buch spielt immer wieder auf „Alice im Wunderland" an.
 
-**Status:** Gerüst. Es gibt noch keine Etappe; `make` baut ein PDF mit
-Titelseite und leerem Inhaltsverzeichnis.
+**Status:** Vorwort und Etappe 1 (Cäsar, Buchstabenersetzung,
+Häufigkeitsanalyse) als erster Entwurf, noch nicht an Greta getestet.
 
 ## Bauen
 

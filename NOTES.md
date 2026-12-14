@@ -41,3 +41,34 @@ Noch kein Kapiteltext — Christoph: „Noch nichts schreiben", „ganz langsam 
 Anlehnung ans Schwesterbuch, „Alice, Bob und Greta" (gut, aber überholt),
 „Alice und Bob im Wunderland der Chiffren" (trifft es, zu sperrig). Das Repo
 bleibt `crypto-book`; der Master heißt jetzt `latex/alice-und-bob-im-chiffrenland.tex`.
+
+## 2026-12-14 — Erster Entwurf: Vorwort und Etappe 1
+
+**Geschrieben:** `latex/vorwort.tex` (Kaninchenbau-Parallele, Alice und Bob,
+Aufbau, vier Aufgabentypen) und Etappe 1 „Der Sturz in den Kaninchenbau"
+(Besuchstag 1, Vormittag) mit Lösungen, Glossar-Einträgen und Werkstattbögen
+(Brief mit Schreibzeilen, Strichliste, leeres Diagramm, Schlüsseltabelle,
+Chiffrierscheibe). Buch hat damit 28 Seiten.
+
+**Inhalt Etappe 1:** Klartext/Geheimtext/Schlüssel → Cäsar als Teegesellschaft
+→ Python → Angriff 1 (Durchprobieren) → Kerckhoffs, Schlüsselraum, 26! →
+Angriff 2 (Brief von Alice und Bob per Häufigkeitsanalyse) → Zählen in Python.
+
+**Der Brief:** 581 Buchstaben, Wortlücken erhalten, mittlere Abweichung vom
+deutschen Durchschnitt 0,43 Prozentpunkte, Rangfolge E N I S T A R D
+(Deutsch: E N I S R A T D). In den Zeilen 1–10 (208 Buchstaben), die Greta
+von Hand zählt, stehen E und N klar vorn; Platz 3 ist das S, nicht das I —
+das ist gewollt und wird in Aufgabe und Lösung thematisiert.
+
+**Noch nicht gemacht:**
+
+- Etappe 2 (dem Computer „Deutsch" beibringen: Kennzahl für Sprachähnlichkeit,
+  automatischer Cäsar-Brecher) und Etappe 3 (Vigenère, Carrolls Alphabet
+  Cipher, Kasiski/Koinzidenzindex, Rätsel zum Mitnehmen).
+- Schnellspur-Text ohne Wortlücken.
+- Auszug-PDF pro Besuchstag und Werkstattbögen als eigene PDFs zum Drucken
+  (Chiffrierscheibe aus dem gebundenen Buch auszuschneiden ist unpraktisch).
+- Kein Mensch hat den Brief bisher von Hand gebrochen; die 50 Minuten sind
+  geschätzt.
+- Besuchstage sind im Buch bisher nur als Zeile unter der Kapitelüberschrift
+  sichtbar.
