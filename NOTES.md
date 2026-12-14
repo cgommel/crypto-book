@@ -30,7 +30,7 @@ Noch kein Kapiteltext — Christoph: „Noch nichts schreiben", „ganz langsam 
   muss Christoph anlegen; danach `origin` setzen und pushen.
 - **CI** aus dem Schwesterprojekt übernehmen, sobald das Remote steht
   (dort GitHub Actions; für Gitea prüfen).
-- **Mode-5-Zähler** für Besuchstag 4 finden (reines AES-CBC).
+- **Mode-5-Zähler** für Besuchstag 5 (Betriebsarten) finden (reines AES-CBC).
 - Kompletter AES-128-Block von Hand: Werkstattbogen mit Zwischenständen jeder Runde.
 - Mängelliste des Schwesterbuchs (`redundancy-book/doku/MAENGEL.md`) betrifft
   das gemeinsame Layout — offene Layout-Punkte dort gelten hier mit.
@@ -81,5 +81,7 @@ das ist gewollt und wird in Aufgabe und Lösung thematisiert.
   Chiffrierscheibe liegt jetzt auf den PDF-Seiten 21/22. Entscheidung:
   Bastelinhalt immer auf die Vorderseite; die Variante „Inhalt links,
   Vorderseite markiert" würde zwei Seiten statt einer verschenken.
-- Enigma als eigener Besuchstag nach Tag 1 vorgeschlagen, siehe Inhaltsplan.
-  Von Christoph noch nicht bestätigt, dass die übrigen Tage dafür um eins rücken.
+- Enigma ist Besuchstag 2 (von Christoph bestätigt); alle späteren Tage sind im
+  Inhaltsplan um eins verschoben, das Buch hat damit elf Besuchstage.
+- Fotos erwünscht (Enigma, historische Chiffrierscheibe): frei lizenzierte
+  Bilder suchen, Bildnachweis-Anhang anlegen. Noch offen.

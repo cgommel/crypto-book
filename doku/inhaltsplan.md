@@ -1,5 +1,5 @@
 ---
-stand: 0551fb2
+stand: 5b80bbf
 datum: 2026-12-14
 ---
 
@@ -39,16 +39,16 @@ erst der Disney-Film erfunden hat (z. B. der sprechende Türknauf).
 | Figur | Rolle im Chiffrenland | Passt zu |
 |---|---|---|
 | Weißes Kaninchen | Bote mit der Uhr, „zu spät!": Zeitstempel, Ablaufdatum, Wiedereinspielen | Tag 1 (Einstieg), Teil III |
-| Grinsekatze | Eve, die Lauscherin: unsichtbar, sieht alles. Das Grinsen bleibt, wenn die Katze weg ist | ECB-Bild an Tag 4 |
-| Hutmacher und Märzhase | Teegesellschaft, alle rücken einen Platz weiter: Verschiebechiffre, Schieberegister | Tag 1, Tag 2 |
-| Spielkarten | Kartenstapel mischen: RC4 von Hand. Gärtner, die Rosen umfärben: Nachrichten fälschen | Tag 2, Tag 5 |
+| Grinsekatze | Eve, die Lauscherin: unsichtbar, sieht alles. Das Grinsen bleibt, wenn die Katze weg ist | ECB-Bild an Tag 5 |
+| Hutmacher und Märzhase | Teegesellschaft, alle rücken einen Platz weiter: Verschiebechiffre, Schieberegister | Tag 1, Tag 3 |
+| Spielkarten | Kartenstapel mischen: RC4 von Hand. Gärtner, die Rosen umfärben: Nachrichten fälschen | Tag 3, Tag 6 |
 | Raupe | „Wer bist du?": Ausweisen, Challenge-Response. Pilz mit zwei Seiten: Schlüsselpaar | Teil II |
-| Herzkönigin | Mallory, die aktive Angreiferin: „Kopf ab!" | ab Tag 4 |
-| Herzbube und der Prozess | Der unsignierte Brief als Beweisstück: Signatur | Tag 7 |
-| Goggelmoggel (Humpty Dumpty) | Lässt sich nicht wieder zusammensetzen: Einwegfunktion | Tag 5 |
-| Zwiddeldum und Zwiddeldei | Zwei, die gleich aussehen: Kollision | Tag 5 |
+| Herzkönigin | Mallory, die aktive Angreiferin: „Kopf ab!" | ab Tag 5 |
+| Herzbube und der Prozess | Der unsignierte Brief als Beweisstück: Signatur | Tag 8 |
+| Goggelmoggel (Humpty Dumpty) | Lässt sich nicht wieder zusammensetzen: Einwegfunktion | Tag 6 |
+| Zwiddeldum und Zwiddeldei | Zwei, die gleich aussehen: Kollision | Tag 6 |
 | Rote Königin | Rennen, um auf der Stelle zu bleiben: Wettlauf der Schlüssellängen | Ausblick |
-| Haselmaus | Schläft fast immer: Batteriezähler, Offline-Schloss | Tag 3, Teil III |
+| Haselmaus | Schläft fast immer: Batteriezähler, Offline-Schloss | Tag 4, Teil III |
 
 Vorschlag: Kernbesetzung Kaninchen, Grinsekatze, Herzkönigin, Raupe; die
 übrigen als einmalige Gastauftritte.
@@ -68,30 +68,37 @@ Beginn jedes Besuchstags; der direkte Ton an Greta bleibt.
 | Tag | Thema | Was Greta am Ende geschafft hat |
 |---|---|---|
 | 1 | Cäsar, Buchstabenersetzung, Vigenère, Häufigkeitsanalyse, Kerckhoffs | Einen Text statistisch geknackt, einen Vigenère-Text ohne Schlüssel |
-| 2 | One-Time-Pad, perfekte Sicherheit, Stromchiffren: Schieberegister, RC4 | Zwei Bilder mit demselben Pad getrennt; Schieberegister aus dem Ausgang rekonstruiert; RC4-Schieflage gemessen |
-| 3 | Blockchiffren, Mini-AES von Hand, AES-128 in Python in Etappen | Eigenes AES besteht die Testvektoren; erster Block eines Zählertelegramms entschlüsselt |
-| 4 | Betriebsarten ECB, CBC, Zählermodus | Ganzes Telegramm entschlüsselt; Padding-Oracle-Angriff gefahren |
-| 5 | Hashfunktionen, Geburtstagsparadoxon, MAC, authentifizierte Verschlüsselung | Kollision auf gekürztem Hash; CRC-„gesicherte" Nachricht gefälscht; XEEny-Telegramm mit Schlüsselableitung und MAC |
+| 2 | Enigma: Aufbau, Papiermodell, Nachbau in Python, Bruch | Ein Wort auf der Papier-Enigma; eigene Enigma in Python; Walzenstellung ohne Schlüssel gefunden |
+| 3 | One-Time-Pad, perfekte Sicherheit, Stromchiffren: Schieberegister, RC4 | Zwei Bilder mit demselben Pad getrennt; Schieberegister aus dem Ausgang rekonstruiert; RC4-Schieflage gemessen |
+| 4 | Blockchiffren, Mini-AES von Hand, AES-128 in Python in Etappen | Eigenes AES besteht die Testvektoren; erster Block eines Zählertelegramms entschlüsselt |
+| 5 | Betriebsarten ECB, CBC, Zählermodus | Ganzes Telegramm entschlüsselt; Padding-Oracle-Angriff gefahren |
+| 6 | Hashfunktionen, Geburtstagsparadoxon, MAC, authentifizierte Verschlüsselung | Kollision auf gekürztem Hash; CRC-„gesicherte" Nachricht gefälscht; XEEny-Telegramm mit Schlüsselableitung und MAC |
 
-### Enigma (Wunsch von Christoph, 2026-12-14; Einordnung ist Vorschlag)
+### Besuchstag 2: Enigma (Christoph, 2026-12-14, bestätigt)
 
 Christoph möchte die Enigma erklärt haben: das Militär als ständiger Treiber
 der Kryptographie, wie man dem Mechanismus auf die Spur kam und ihn brach.
 Dazu: Enigma in Python nachbauen als Fleißübung, „eine Aufgabe für mehr als
 einen Tag".
 
-Vorschlag: **eigener Besuchstag direkt nach Tag 1** (die Enigma ist die
-mechanisierte Fortsetzung von Vigenère: bei jedem Buchstaben ein anderes
-Alphabet); die folgenden Tage rücken um eins.
+Eigener Besuchstag direkt nach Tag 1 (die Enigma ist die mechanisierte
+Fortsetzung von Vigenère: bei jedem Buchstaben ein anderes Alphabet). Alle
+Tagesnummern in diesem Dokument sind bereits entsprechend verschoben.
 
 | Etappe | Inhalt |
 |---|---|
 | Vormittag | Militär und Chiffren (Funk macht Mithören mühelos, daher Maschinen). Aufbau: Walzen, Umkehrwalze, Steckerbrett. Papier-Enigma als **Bastelbogen** (Walzenstreifen), ein Wort von Hand. Schlüsselraum ausrechnen |
 | Mittag | Enigma in Python als Klassen (Walze, Umkehrwalze, Steckerbrett, Maschine), geprüft gegen bekannte Testnachrichten. Der Bau läuft als Fleißübung über die zwei Wochen weiter |
-| Nachmittag | Angriff: Kein Buchstabe wird zu sich selbst → vermutetes Wort im Text verorten. Walzenstellung ohne Steckerbrett per Kennzahl aus Etappe 2 durchsuchen. Geschichte: Rejewski 1932 (doppelt gesendeter Spruchschlüssel, Permutationen), Bletchley Park, Turings Bombe |
+| Nachmittag | Angriff: Kein Buchstabe wird zu sich selbst → vermutetes Wort im Text verorten. Walzenstellung ohne Steckerbrett per Kennzahl aus Etappe 2 (Besuchstag 1) durchsuchen. Geschichte: Rejewski 1932 (doppelt gesendeter Spruchschlüssel, Permutationen), Bletchley Park, Turings Bombe |
 
 Lehre des Tages: riesiger Schlüsselraum, gebrochen durch eine Bauart-Schwäche
 (Umkehrwalze) und durch Bedienfehler — Kerckhoffs in der Praxis.
+
+Fotos: frei lizenzierte Enigma-Bilder (Wikimedia Commons, CC BY-SA passt zur
+Buchlizenz) mit Bildnachweis im Anhang; Bilder liegen im Repo. Für Etappe 1
+eine historische Chiffrierscheibe — nicht aus Rom (die gibt es nicht; Cäsar
+ist nur bei Sueton überliefert), sondern Alberti (um 1467) oder später.
+Noch nicht gesucht.
 
 ### Festlegungen zu Teil I
 
@@ -111,39 +118,19 @@ Lehre des Tages: riesiger Schlüsselraum, gebrochen durch eine Bauart-Schwäche
   erzeugen → vier Rundenschritte einzeln → Schlüsselexpansion → zusammenstecken →
   Entschlüsselung. Jede Stufe gegen die im Standard abgedruckten Zwischenstände.
 - **Zählertelegramme als roter Faden** der AES-Tage (nicht als eigener Block):
-  Tag 3 morgens live mit dem RTL-Stick einfangen, abends erster Block; Tag 4
-  ganzes Telegramm mit CBC; Tag 5 der XEEny. Dabei erklären, **warum AES dort
+  Tag 4 morgens live mit dem RTL-Stick einfangen, abends erster Block; Tag 5
+  ganzes Telegramm mit CBC; Tag 6 der XEEny. Dabei erklären, **warum AES dort
   sinnvoll ist** (Batterie, Minirechner, Zähler sendet nur, Privatsphäre) und
   wo die Schwäche liegt (ein Schlüssel fürs ganze Leben, Schlüsselverteilung).
-- **Offen:** Für Tag 4 wird ein Zähler gebraucht, der Mode 5 (reines CBC) sendet.
+- **Offen:** Für Tag 5 wird ein Zähler gebraucht, der Mode 5 (reines CBC) sendet.
 
 ## Teil II — Asymmetrisch
 
 | Tag | Thema | Was Greta am Ende geschafft hat |
 |---|---|---|
-| 6 | Zahlentheorie: Euklid, Fermat, schnelles Potenzieren, Diffie-Hellman | Schlüsseltausch von Hand; kleines Diffie-Hellman gebrochen |
-| 7 | RSA: Verschlüsseln an einen Empfänger, Signatur | RSA von Hand; klassische Fehler ausgenutzt |
-| 8 | Elliptische Kurven | Punktaddition auf einer Minikurve; privater Schlüssel aus doppelt benutztem Zufallswert |
-
-### Enigma (Wunsch von Christoph, 2026-12-14; Einordnung ist Vorschlag)
-
-Christoph möchte die Enigma erklärt haben: das Militär als ständiger Treiber
-der Kryptographie, wie man dem Mechanismus auf die Spur kam und ihn brach.
-Dazu: Enigma in Python nachbauen als Fleißübung, „eine Aufgabe für mehr als
-einen Tag".
-
-Vorschlag: **eigener Besuchstag direkt nach Tag 1** (die Enigma ist die
-mechanisierte Fortsetzung von Vigenère: bei jedem Buchstaben ein anderes
-Alphabet); die folgenden Tage rücken um eins.
-
-| Etappe | Inhalt |
-|---|---|
-| Vormittag | Militär und Chiffren (Funk macht Mithören mühelos, daher Maschinen). Aufbau: Walzen, Umkehrwalze, Steckerbrett. Papier-Enigma als **Bastelbogen** (Walzenstreifen), ein Wort von Hand. Schlüsselraum ausrechnen |
-| Mittag | Enigma in Python als Klassen (Walze, Umkehrwalze, Steckerbrett, Maschine), geprüft gegen bekannte Testnachrichten. Der Bau läuft als Fleißübung über die zwei Wochen weiter |
-| Nachmittag | Angriff: Kein Buchstabe wird zu sich selbst → vermutetes Wort im Text verorten. Walzenstellung ohne Steckerbrett per Kennzahl aus Etappe 2 durchsuchen. Geschichte: Rejewski 1932 (doppelt gesendeter Spruchschlüssel, Permutationen), Bletchley Park, Turings Bombe |
-
-Lehre des Tages: riesiger Schlüsselraum, gebrochen durch eine Bauart-Schwäche
-(Umkehrwalze) und durch Bedienfehler — Kerckhoffs in der Praxis.
+| 7 | Zahlentheorie: Euklid, Fermat, schnelles Potenzieren, Diffie-Hellman | Schlüsseltausch von Hand; kleines Diffie-Hellman gebrochen |
+| 8 | RSA: Verschlüsseln an einen Empfänger, Signatur | RSA von Hand; klassische Fehler ausgenutzt |
+| 9 | Elliptische Kurven | Punktaddition auf einer Minikurve; privater Schlüssel aus doppelt benutztem Zufallswert |
 
 ### Festlegungen zu Teil II
 
@@ -161,8 +148,8 @@ Lehre des Tages: riesiger Schlüsselraum, gebrochen durch eine Bauart-Schwäche
 
 | Tag | Thema | Was Greta am Ende geschafft hat |
 |---|---|---|
-| 9 | Geteilte Geheimnisse (das ist Reed-Solomon), Zertifikate, TLS | Geheimnis auf fünf Zettel verteilt; echten TLS-Handshake mitgelesen |
-| 10 | Abschluss: Schließsystem der Schule | Entwurf mit Angriffsliste |
+| 10 | Geteilte Geheimnisse (das ist Reed-Solomon), Zertifikate, TLS | Geheimnis auf fünf Zettel verteilt; echten TLS-Handshake mitgelesen |
+| 11 | Abschluss: Schließsystem der Schule | Entwurf mit Angriffsliste |
 
 Bausteine für den Abschluss: Schlüsselableitung pro Schloss, Berechtigungen als
 signierte Tickets mit Ablaufdatum, Sperrlisten, verlorene Karten, Schlösser
