@@ -26,8 +26,6 @@ Noch kein Kapiteltext — Christoph: „Noch nichts schreiben", „ganz langsam 
 - **Untertitel** des Buchs (Titelseite hat derzeit keinen).
 - Dosierung der Wunderland-Rahmengeschichte (Vorschlag in `doku/inhaltsplan.md`).
 - **Termin** von Gretas erstem Besuchstag.
-- **CI** aus dem Schwesterprojekt übernehmen (GitHub Actions; das Remote
-  steht seit 2026-12-14).
 - **Mode-5-Zähler** für Besuchstag 5 (Betriebsarten) finden (reines AES-CBC).
 - Kompletter AES-128-Block von Hand: Werkstattbogen mit Zwischenständen jeder Runde.
 - Mängelliste des Schwesterbuchs (`redundancy-book/doku/MAENGEL.md`) betrifft
