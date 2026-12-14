@@ -1,6 +1,7 @@
 # Build-Targets für das Buchprojekt.
 #
-# `make` / `make buch`   baut das Hauptbuch nach pdf/buch.pdf.
+# `make` / `make buch`   baut das Hauptbuch nach pdf/alice-und-bob-im-chiffrenland.pdf.
+# `make alles`          baut alle PDFs (CI und Release; derzeit nur das Hauptbuch).
 # `make test-code`       prüft alle Python-Snippets syntaktisch.
 # `make clean`           räumt Build-Artefakte und PDFs auf.
 # `make shell`           öffnet eine Subshell im latex/-Verzeichnis.
@@ -17,21 +18,36 @@ LATEX_DIR  := latex
 CODE_DIR   := $(LATEX_DIR)/code
 BUILD_DIR  := build/latex
 PDF_DIR    := pdf
-HAUPTBUCH  := buch
+HAUPTBUCH  := alice-und-bob-im-chiffrenland
 
-.PHONY: all buch clean shell test-code container container-clean
+.PHONY: all alles buch gitinfo clean shell test-code container container-clean
 
 all: buch
+
+# `make alles` baut jedes PDF, das CI und Release hochladen. Im Moment ist
+# das nur das Hauptbuch; Auszüge pro Besuchstag und Werkstattbögen kommen
+# hier dazu, sobald es sie gibt.
+alles: buch
 
 # --- Hauptbuch -------------------------------------------------------
 # latexmk gibt beim Cold-Start einen non-zero Exit-Code zurück, obwohl
 # das PDF erfolgreich gebaut wird (Glossar braucht zwei Durchläufe,
 # hyperref-Warnings beim ersten Durchlauf). Wir tolerieren das mit dem
 # vorangestellten "-" und prüfen am Ende explizit auf das PDF.
-buch: test-code
+# Git-Stand fürs Impressum: schreibt latex/_gitinfo.tex (gitignored) mit
+# Branch, Kurz-Hash und Datum. Details in latex/scripts/gitinfo.py.
+gitinfo:
+	@python3 $(LATEX_DIR)/scripts/gitinfo.py
+
+buch: test-code gitinfo
 	mkdir -p $(BUILD_DIR)/kapitel $(PDF_DIR) $(LATEX_DIR)/.snippets
 	-cd $(LATEX_DIR) && latexmk -f $(HAUPTBUCH).tex
 	@cp $(BUILD_DIR)/$(HAUPTBUCH).pdf $(PDF_DIR)/
+	@# Bastelbögen: latexmk -f baut trotz Fehler weiter, deshalb hier hart prüfen.
+	@if grep -q "Bastelbogen-Fehler" $(BUILD_DIR)/$(HAUPTBUCH).log; then \
+	    grep "Bastelbogen-Fehler" $(BUILD_DIR)/$(HAUPTBUCH).log; \
+	    echo "FEHLER: Ein Bastelbogen würde beim Ausschneiden Inhalt zerstören."; exit 1; fi
+	@grep "Bastelbogen ok" $(BUILD_DIR)/$(HAUPTBUCH).log || true
 	@test -f $(PDF_DIR)/$(HAUPTBUCH).pdf && echo "OK $(PDF_DIR)/$(HAUPTBUCH).pdf"
 
 # --- Code-Sanity ----------------------------------------------------

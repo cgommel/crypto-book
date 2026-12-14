@@ -1,9 +1,7 @@
 % =============================================================
 % Hauptbuch — alle Etappen, mit Titelseite.
 %
-% Output: pdf/buch.pdf
-%
-% Der Dateiname bleibt neutral, bis der Buchtitel feststeht.
+% Output: pdf/alice-und-bob-im-chiffrenland.pdf
 % =============================================================
 
 \documentclass[
@@ -16,22 +14,22 @@
 ]{scrbook}
 
 % Beim Erweitern um neue Etappen: hier hochziehen.
-\def\maxetappe{0}
+\def\maxetappe{1}
 
-% Titelseite — Titel ist noch ein Arbeitstitel.
+% Titelseite — der Untertitel ist noch offen.
 \def\hauptbuchtitelseite{%
   \begin{titlepage}
     \centering
     \vspace*{5cm}
-    {\Huge\bfseries Kryptographie\par}
-    \vspace{1.2cm}
-    {\Large\itshape Arbeitstitel — das Schwesterbuch zum „Geheimnis der Redundanz“\par}
+    {\Huge\bfseries Alice und Bob im Chiffrenland\par}
     \vfill
     {\large Christoph Gommel\par}
     \vspace{0.4cm}
     {\large \today\par}
     \vspace*{1.5cm}
   \end{titlepage}%
+  % Rückseite des Titelblatts: Lizenz, KI-Hinweis, Repo, Git-Stand.
+  \input{impressum}%
 }
 
 \input{buch-rumpf}

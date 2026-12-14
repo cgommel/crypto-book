@@ -1,5 +1,5 @@
 ---
-stand: f853f52
+stand: c88d73e
 datum: 2026-12-14
 ---
 
@@ -12,7 +12,7 @@ stammt aus dem Schwesterprojekt `redundancy-book`.
 ## Schnellstart
 
 ```bash
-make             # Hauptbuch nach pdf/buch.pdf
+make             # Hauptbuch nach pdf/alice-und-bob-im-chiffrenland.pdf
 make test-code   # prüft die Python-Snippets syntaktisch
 make clean       # entfernt build/latex/ und pdf/
 ```
@@ -27,6 +27,28 @@ make container         # bevorzugt Apple `container`, Fallback `docker`
 ENGINE=docker make container
 make container-clean
 ```
+
+Im Image gibt es kein git. `build/in-container.sh` schreibt Branch und Commit
+deshalb vorher auf dem Host nach `latex/_gitinfo.tex`; im Container lässt
+`gitinfo.py` die vorhandene Datei stehen.
+
+## CI und Release (GitHub Actions)
+
+- `.github/workflows/build.yml`: bei jedem Push und Pull-Request baut der
+  Runner das Buch im selben Container (`make alles`) und lädt die PDFs als
+  Artefakt `pdfs` hoch. Ein fehlerhafter Bastelbogen lässt den Lauf scheitern.
+- `.github/workflows/release.yml`: ein Tag der Form `v*` erzeugt eine
+  GitHub-Release mit allen PDFs als Assets:
+
+  ```bash
+  git tag v2026.12.14 && git push origin v2026.12.14
+  ```
+
+  Im Impressum steht dann der Tag-Name an der Stelle des Branches.
+
+`make alles` ist das Sammelziel für beide Workflows; neue PDFs (Auszüge,
+Werkstattbögen) dort eintragen, dann landen sie automatisch in Artefakt und
+Release.
 
 ## Lokale Voraussetzungen (ohne Container)
 
@@ -47,9 +69,12 @@ liegen vendored unter `latex/fonts/`.
 .
 ├── Makefile
 ├── latex/
-│   ├── buch.tex               Hauptbuch-Master (Titelseite, \maxetappe)
+│   ├── alice-und-bob-im-chiffrenland.tex
+│   │                          Hauptbuch-Master (Titelseite, \maxetappe)
 │   ├── buch-rumpf.tex         Body fürs Hauptbuch (Schleife über die Etappen)
 │   ├── auszug-rumpf.tex       Body für Auszüge (\auszugvon .. \auszugbis)
+│   ├── impressum.tex          Rückseite des Titelblatts (Lizenz, KI-Hinweis, Git-Stand)
+│   ├── bildquellen.tex        Quellenregister der Fotos
 │   ├── praeambel.tex          Pakete, Geometrie, Schriften, Kopfzeile
 │   ├── farben.tex             CMYK-Farbset für die vier Aufgabentypen
 │   ├── befehle.tex            Aufgaben-Umgebungen, Code-Snippet-Wrapper
@@ -58,7 +83,9 @@ liegen vendored unter `latex/fonts/`.
 │   ├── loesungen/etappeN.tex  Lösungen pro Etappe
 │   ├── anhang/etappeN.tex     optionale Anhänge (Tabellen, Werkstattbögen)
 │   ├── code/etappeN/*.py      lauffähige Python-Snippets mit Region-Markern
-│   ├── scripts/extract_region.py
+│   ├── scripts/extract_region.py     schneidet Code-Regionen zur Build-Zeit aus
+│   ├── scripts/etappeN_material.py   erzeugt Werkstattbogen-Bausteine (von Hand aufrufen)
+│   ├── abbildungen/etappeN/          erzeugte TeX-Bausteine, eingecheckt
 │   └── fonts/
 ├── build/                     Dockerfile, in-container.sh
 ├── doku/                      redaktionelle Dokumentation
@@ -68,7 +95,7 @@ liegen vendored unter `latex/fonts/`.
 ## Eine Etappe hinzufügen
 
 1. `latex/kapitel/etappeN.tex` und `latex/loesungen/etappeN.tex` anlegen.
-2. In `latex/buch.tex` `\maxetappe` hochziehen.
+2. In `latex/alice-und-bob-im-chiffrenland.tex` `\maxetappe` hochziehen.
 
 ## Aufgaben-Umgebungen
 
@@ -79,7 +106,61 @@ liegen vendored unter `latex/fonts/`.
 \begin{angriff}{N}{Titel}         ... \end{angriff}           % ziegelrot, neu
 ```
 
+## Impressum und Git-Stand
+
+Die Rückseite des Titelblatts (`latex/impressum.tex`) nennt Lizenz,
+KI-Unterstützung, Repo-Adresse sowie Branch und Commit. `make` schreibt dafür
+vor jedem Build `latex/_gitinfo.tex` (`latex/scripts/gitinfo.py`, gitignored).
+Ein `+` hinter dem Hash heißt: Beim Bauen gab es uncommittete Änderungen. Für
+ein PDF, das weitergegeben wird, erst committen, dann bauen.
+
+Die Repo-Adresse steht an genau einer Stelle: `\buchrepo` in `impressum.tex`.
+
+## Fotos
+
+```latex
+\textbild{chiffrierscheibe}{5.4cm}{Bildunterschrift}   % Außenkante, Text läuft herum
+\breitbild{enigma-draufsicht}{0.8\linewidth}{Bildunterschrift}   % zentriert, an Ort und Stelle
+```
+
+- Datei: `latex/abbildungen/fotos/<schluessel>.jpg` — **immer JPEG**, höchstens
+  2000 Pixel Kantenlänge (`magick … -resize '2000x2000>' -strip -quality 85`).
+  PNG nur für Strichgrafik.
+- Quelle anmelden in `latex/bildquellen.tex` (`\fotoquelle{…}`); ein nicht
+  angemeldetes Foto bricht den Build mit Fehler.
+- Der Bildnachweis im Anhang entsteht automatisch, mit Seitenzahl.
+- `\textbild` nur vor gewöhnlichen Absätzen mit genug Text; nie direkt vor
+  Listen, Tabellen oder Aufgabenboxen.
+
+## Bastelbögen (Blätter zum Zerschneiden)
+
+```latex
+\begin{bastelbogen}{Chiffrierscheibe}
+  ...  % höchstens eine Seite
+\end{bastelbogen}
+```
+
+Die Umgebung setzt den Inhalt auf eine physische Vorderseite, erzeugt die
+gekennzeichnete, sonst leere Rückseite selbst und prüft beides über den
+Shipout-Zähler (echte Blattfolge im PDF, nicht die gedruckte Seitennummer).
+Bei einem Verstoß (Inhalt länger als eine Seite, falsche Seitenlage) meldet
+LaTeX einen `Bastelbogen-Fehler`; das Makefile sucht dieses Stichwort im Log
+und lässt `make` scheitern. Im Erfolgsfall steht im Log
+`Bastelbogen ok: "…" auf Blatt mit den PDF-Seiten n und n+1`.
+
+Voraussetzung für die Garantie: Das PDF wird doppelseitig ab PDF-Seite 1
+gedruckt, ohne vorgeschaltete Einzelseite.
+
+## Werkstattbögen neu erzeugen
+
+```bash
+python3 latex/scripts/etappe1_material.py   # prüft die Statistik, schreibt abbildungen/etappe1/
+cp latex/abbildungen/etappe1/chiffrat.txt latex/code/etappe1/
+```
+
+Das Skript ist die einzige Quelle für Klartext, Schlüssel und Geheimtext.
+Der Buch-Build ruft es nicht auf.
+
 ## Noch nicht übernommen
 
-- CI (`.github/workflows` des Schwesterprojekts): kommt, sobald das Remote steht.
 - Auszug-Master und Make-Targets pro Besuchstag: kommen mit der ersten Etappe.

@@ -1,0 +1,236 @@
+\section{Etappe 1 — Der Sturz in den Kaninchenbau}
+
+\subsection*{Bleistift-Übung 1 — Rücken wir alle weiter}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*]
+\item \texttt{ZU SPAET ZU SPAET} wird mit dem Schlüssel 7 zu
+  \texttt{GB ZWHLA GB ZWHLA}. Das Weiße Kaninchen wäre zufrieden.
+
+\item \texttt{PXK UBLM WN} wird mit dem Schlüssel 19 zu
+  \texttt{WER BIST DU}. Das ist die Frage, mit der die Raupe im
+  Original jedes Gespräch eröffnet. Sie wird uns viel später noch
+  einmal beschäftigen: Woran erkennt man eigentlich, mit wem man spricht?
+
+\item Verschlüsseln: $c = (p + k) \bmod 26$.
+  Entschlüsseln: $p = (c - k) \bmod 26$.
+
+  Das Modulo sorgt dafür, dass der Tisch rund ist. Für das Y mit
+  $k = 3$: $(24 + 3) \bmod 26 = 1$, also B.
+
+\item Mit dem Schlüssel $26 - 7 = 19$. Wer erst 7 und dann 19 Plätze
+  weiterrückt, ist 26 Plätze gerückt und sitzt wieder auf seinem Stuhl.
+  Entschlüsseln mit $k$ ist also dasselbe wie Verschlüsseln mit
+  $26 - k$. Deshalb konntest du in (b) die Scheibe auch „falsch herum“
+  benutzen.
+
+\item Ja, zwei sogar. Der Schlüssel 0 tut gar nichts, das zählt nicht.
+  Der Schlüssel 13 ist der interessante: $13 + 13 = 26$. Praktisch ist,
+  dass man nur \emph{eine} Operation braucht. Unpraktisch ist, dass
+  jeder das weiß. Unter dem Namen ROT13 wird dieser Schlüssel
+  tatsächlich benutzt, aber nur, um Witzpointen und Rätsellösungen vor
+  dem versehentlichen Mitlesen zu verstecken — nicht, um irgendetwas zu
+  schützen.
+\end{enumerate}
+
+\subsection*{Python-Einheit 1 — Die Teegesellschaft in Python}
+
+\paragraph{1.1.} Die Formel steht in der Zeile
+\texttt{ergebnis += ALPHABET[(platz + schluessel) \% 26]}.
+
+\paragraph{1.2.} Python rechnet \texttt{(1 - 3) \% 26} zu \texttt{24}.
+Das Ergebnis von \texttt{\%} hat in Python immer das Vorzeichen des
+Teilers, liegt hier also zwischen 0 und 25 und ist damit immer ein
+gültiger Platz im Alphabet. In C oder Java ergäbe \texttt{-2 \% 26} den
+Wert $-2$, und \texttt{ALPHABET[-2]} wäre dort ein Fehler. (In Python
+übrigens nicht einmal das: \texttt{ALPHABET[-2]} ist das Y, weil
+negative Indizes von hinten zählen. Es käme zufällig das Richtige
+heraus. Auf solche Zufälle verlässt man sich nicht.)
+
+\subsection*{Angriff 1 — Cäsar ohne Schlüssel}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*]
+\item 26, wenn man den Schlüssel 0 mitzählt. Sinnvoll sind 25.
+
+\item Der Klartext lautet \texttt{WIR SIND HIER ALLE VERRUECKT}, der
+  Schlüssel war 11. Um einen falschen Schlüssel zu verwerfen, reichen
+  fast immer die ersten drei oder vier Buchstaben: \texttt{GSB},
+  \texttt{FRA}, \texttt{EQZ} sind keine deutschen Wortanfänge. Nur bei
+  wenigen Schlüsseln musst du weiterlesen.
+
+\item Die Zeile mit der 11 ist die richtige.
+
+\item Dein Kopf sucht nach \emph{Wörtern, die er kennt}, und er merkt
+  schon vorher, dass Buchstabenfolgen wie \texttt{XJS TJOE} „nicht
+  deutsch aussehen“: zu viele seltene Buchstaben, unmögliche
+  Nachbarschaften. Dieses zweite Gefühl lässt sich in eine Zahl fassen.
+  Das ist das Thema von Etappe 2.
+\end{enumerate}
+
+\subsection*{Bleistift-Übung 2 — Wie groß ist der Schlüsselraum?}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*]
+\item Für das A gibt es 26 Verkleidungen, für das B noch 25, für das C
+  noch 24, und so weiter bis zum Z, für das genau eine übrig bleibt.
+  Insgesamt:
+  \[
+    26 \cdot 25 \cdot 24 \cdots 2 \cdot 1 = 26!
+  \]
+  (gesprochen: „26 Fakultät“). Streng genommen sind ein paar unsinnige
+  Tabellen dabei, etwa die, in der jeder Buchstabe sich selbst
+  bedeutet. Das ändert an der Größenordnung nichts.
+
+\item $26! = 403\,291\,461\,126\,605\,635\,584\,000\,000$. Das sind 27
+  Stellen, also rund $4 \cdot 10^{26}$.
+
+\item $4{,}03 \cdot 10^{26}$ Tabellen bei $10^9$ pro Sekunde sind
+  $4{,}03 \cdot 10^{17}$ Sekunden. Ein Jahr hat etwa $3{,}16 \cdot
+  10^{7}$ Sekunden. Das ergibt rund \textbf{12{,}8 Milliarden Jahre} —
+  fast genau das Alter des Universums. Im Mittel wäre die Katze nach
+  der halben Zeit fertig. Das tröstet sie nicht.
+
+\item Nein. Zweimal anwenden:
+  \[
+    c = \bigl((p + 5) \bmod 26 + 11\bigr) \bmod 26 = (p + 16) \bmod 26 .
+  \]
+  Erst 5 und dann 11 Plätze rücken ist dasselbe wie einmal 16 Plätze
+  rücken. Es bleibt bei 25 Schlüsseln, und die Katze merkt nicht
+  einmal, dass Alice sich doppelte Mühe gemacht hat.
+
+  Dahinter steckt etwas Allgemeines, das dir wieder begegnen wird: Wenn
+  zwei Verschlüsselungen hintereinander wieder eine Verschlüsselung
+  \emph{derselben Art} ergeben, bringt das Stapeln nichts. Gute
+  Chiffren sind so gebaut, dass genau das nicht passiert.
+\end{enumerate}
+
+\subsection*{Angriff 2 — Der Brief von Alice und Bob}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*]
+\item Die Zeilen 1 bis \briefzaehlzeilen{} enthalten \briefzaehlbuchstaben{}
+  Buchstaben. Die zehn häufigsten:
+
+  \begin{center}
+  \input{abbildungen/etappe1/spitze}
+  \end{center}
+
+  Wenn du dich um ein oder zwei Striche verzählt hast: egal. Es kommt
+  auf die Reihenfolge an der Spitze an.
+
+\item \texttt{R} ist mit großem Abstand das E, \texttt{S} das N. Danach
+  wird es eng, und das Diagramm lügt bereits ein wenig: Auf Platz drei
+  steht \texttt{G}, und das ist nicht das I, sondern das S. Deshalb die
+  Warnung in der Aufgabe.
+
+\item Das häufigste Wort mit zwei Buchstaben ist \texttt{EK}, es kommt
+  viermal vor und enthält weder E noch N. In einem Brief, der mit einer
+  Anrede beginnt, ist das ein starker Hinweis auf \texttt{DU}.
+
+  Damit kennst du D und U, und \texttt{KSE} wird zu \texttt{UND} —
+  passt. \texttt{RG} steht dreimal da und beginnt mit E: \texttt{ES}.
+  \texttt{ERV} ist \texttt{DE\_} und kommt zweimal vor: \texttt{DER},
+  und \texttt{ELR} ist dann \texttt{DIE}.
+
+\item Das Paar \texttt{HD} kommt im ganzen Brief fünfzehnmal vor und
+  enthält keinen der bisher gefundenen Buchstaben. Das ist \texttt{CH}.
+  Die Gegenprobe: \texttt{GHD} steht mehrfach am Wortanfang, und
+  \texttt{SCH} ist genau das, was man im Deutschen dort erwartet.
+
+\item Ab hier fällt der Brief schnell. \texttt{DIESEN},
+  \texttt{BIST DU SCHON}, \texttt{NICHT}, \texttt{SPRACHE} stehen fast
+  vollständig da und liefern die restlichen Buchstaben.
+
+\item Der Brief lautet:
+
+  \begin{quote}\ttfamily\small\raggedright
+  LIEBE GRETA WENN DU DIESEN BRIEF LESEN KANNST BIST DU SCHON MITTEN IM
+  KANINCHENBAU ANGEKOMMEN WIR HABEN UNS GROSSE MUEHE GEGEBEN JEDEN
+  BUCHSTABEN ZU VERKLEIDEN UND TROTZDEM HAST DU UNS ERWISCHT DAS LIEGT
+  NICHT AN UNSEREM SCHLUESSEL DENN DAVON GIBT ES MEHR ALS STERNE AM
+  HIMMEL STEHEN ES LIEGT AN DER SPRACHE SELBST EIN BUCHSTABE KOMMT IM
+  DEUTSCHEN VIEL OEFTER VOR ALS ALLE ANDEREN UND DARAN AENDERT KEINE
+  VERKLEIDUNG ETWAS EINE GUTE CHIFFRE MUSS DESHALB DIE SPUREN DER
+  SPRACHE VERWISCHEN WIE DAS GEHT ZEIGEN WIR DIR IN DEN NAECHSTEN
+  WOCHEN ES WIRD SCHWIERIG WERDEN ABER DU WIRST STAUNEN WIE WEIT MAN
+  MIT EINEM BLEISTIFT KOMMT PASS AUF DIE GRINSEKATZE AUF SIE HOERT
+  IMMER MIT DEINE ALICE UND DEIN BOB
+  \end{quote}
+
+  Der vollständige Schlüssel, oben der Klartextbuchstabe, unten seine
+  Verkleidung:
+
+  \begin{center}
+  \ttfamily\small
+  \setlength{\tabcolsep}{2.3pt}
+  \input{abbildungen/etappe1/schluessel}
+  \end{center}
+
+  Die Klartextbuchstaben Q, X und Y kommen im Brief nicht vor. Ihre
+  Verkleidungen \texttt{J}, \texttt{N} und \texttt{F} kannst du deshalb
+  aus dem Brief \emph{nicht} herausfinden; du weißt nur, dass diese
+  drei Geheimbuchstaben übrig sind. Für das Lesen des Briefs ist das
+  egal. Für die Katze heißt es: Sie hat den Brief gebrochen, aber noch
+  nicht den ganzen Schlüssel. Erst der nächste Brief mit einem Y darin
+  würde die Lücke schließen.
+\end{enumerate}
+
+\subsection*{Python-Einheit 2 — Die Strichliste dem Computer überlassen}
+
+\paragraph{2.1.} Über den ganzen Brief (\briefbuchstaben{} Buchstaben) lautet die
+Spitze \texttt{R} 103, \texttt{S} 57, \texttt{L} 47, \texttt{G} 46,
+\texttt{B} 36, \texttt{P} 35, \texttt{V} 33, \texttt{E} 31. Entschlüsselt
+ist das die Reihenfolge E, N, I, S, T, A, R, D und damit sehr nah am
+deutschen Durchschnitt E, N, I, S, R, A, T, D. In deinen zehn Zeilen
+standen E und N richtig, dahinter war die Reihenfolge durcheinander.
+
+Faustregel: Für die ersten zwei, drei Buchstaben reichen 200 Zeichen.
+Für eine verlässliche Rangfolge braucht man eher tausend. Kurze
+Geheimtexte sind schwerer zu brechen als lange — das ist ein Grund,
+warum man Schlüssel nicht ewig benutzt.
+
+\paragraph{2.2.} Eine mögliche Lösung:
+
+\begin{minted}{python}
+def paare_zaehlen(text):
+    anzahl = {}
+    for wort in text.split():
+        for i in range(len(wort) - 1):
+            paar = wort[i:i + 2]
+            anzahl[paar] = anzahl.get(paar, 0) + 1
+    sortiert = sorted(anzahl, key=lambda p: anzahl[p], reverse=True)
+    for paar in sortiert[:10]:
+        print(paar, anzahl[paar])
+\end{minted}
+
+Für den Brief stehen vorn: \texttt{RS} (24), \texttt{RV} (16),
+\texttt{HD} (15), \texttt{ER} (14). Entschlüsselt: EN, ER, CH, DE —
+genau die vier häufigsten Paare des Deutschen.
+
+\paragraph{2.3.} Eine mögliche Lösung:
+
+\begin{minted}{python}
+def ersetzen(text, tabelle):
+    ergebnis = ""
+    for zeichen in text:
+        if zeichen == " ":
+            ergebnis += " "
+        else:
+            ergebnis += tabelle.get(zeichen, ".")
+    return ergebnis
+
+tabelle = {"R": "E", "S": "N", "E": "D", "K": "U"}
+print(ersetzen(brief, tabelle))
+\end{minted}
+
+\subsection*{Zu den drei Fragen zum Mitnehmen}
+
+\begin{enumerate}
+\item Ohne Wortlücken fallen die kurzen Wörter als Werkzeug weg, und
+  damit der schnellste Einstieg. Die Strichliste, die Paare und die
+  Doppelbuchstaben funktionieren unverändert. Der Brief wäre mühsamer,
+  aber nicht sicher. Früher hat man Geheimtexte deshalb in
+  Fünfergruppen geschrieben — die Lücken sagen dann nichts mehr.
+\item Das ist die Idee hinter der Chiffre vom Nachmittag. Halte deine
+  eigene Antwort fest, bevor du Etappe 3 aufschlägst.
+\item Zum Beispiel so: Buchstaben zählen und nachsehen, ob die Rangfolge
+  zu der des Deutschen passt. Wie man „passt“ in eine einzige Zahl
+  gießt, zeigt Etappe 2.
+\end{enumerate}

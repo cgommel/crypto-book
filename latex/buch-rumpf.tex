@@ -1,7 +1,7 @@
 % =============================================================
 % Gemeinsamer Buch-Rumpf für das Hauptbuch.
 %
-% Der Master (buch.tex) setzt die zwei Steuer-Makros …
+% Der Master (alice-und-bob-im-chiffrenland.tex) setzt die zwei Steuer-Makros …
 %
 %   \def\maxetappe{N}              % wieviele Etappen ins Buch? (0 = noch keine)
 %   \def\hauptbuchtitelseite{...}  % Titelseite-Block
@@ -15,6 +15,7 @@
 \input{farben}
 \input{befehle}
 \input{glossar}
+\input{bildquellen}
 
 \providecommand{\maxetappe}{0}
 \providecommand{\hauptbuchtitelseite}{}
@@ -59,6 +60,8 @@
       \input{loesungen/etappe\etappennr}%
     }{}%
   }
+
+  \bildnachweis
 
   \glsaddall
   \printglossary[title=Glossar, toctitle=Glossar]

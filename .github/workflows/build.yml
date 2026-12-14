@@ -1,0 +1,51 @@
+name: build
+
+# Bei jedem Push und PR: das Buch im Container bauen und das PDF als
+# Build-Artefakt hochladen. Der Build scheitert auch, wenn ein Bastelbogen
+# eine Doppelseite zerschneiden würde (Prüfung im Makefile).
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["**"]
+
+jobs:
+  build-book:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repo auschecken
+        uses: actions/checkout@v6
+
+      # Im Build-Image gibt es kein git: Branch und Commit fürs Impressum
+      # hier auf dem Runner festhalten, der Container übernimmt die Datei.
+      - name: Git-Stand fürs Impressum schreiben
+        run: python3 latex/scripts/gitinfo.py
+
+      - name: Buildx einrichten (für Docker-Cache)
+        uses: docker/setup-buildx-action@v4
+
+      - name: Container-Image bauen (mit Layer-Cache)
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: build/Dockerfile
+          tags: crypto-book:ci
+          load: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Alle PDFs bauen
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/work" \
+            -w /work \
+            crypto-book:ci \
+            make alles
+
+      - name: PDFs als Artefakte hochladen
+        uses: actions/upload-artifact@v7
+        with:
+          name: pdfs
+          path: pdf/*.pdf
+          if-no-files-found: error

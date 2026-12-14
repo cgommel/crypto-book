@@ -42,6 +42,11 @@ echo "── Image bauen (Cache greift, falls Dockerfile unverändert)"
 # --- Container starten und make-Target ausführen ---
 # Repo wird unter /work gemountet. Default-Target ist `make`
 # (aus dem CMD im Dockerfile); abweichende Argumente werden weitergegeben.
+# Im Image gibt es kein git. Branch und Commit fürs Impressum deshalb hier
+# auf dem Host nach latex/_gitinfo.tex schreiben; der Container übernimmt
+# die Datei unverändert.
+python3 "$REPO_ROOT/latex/scripts/gitinfo.py"
+
 echo "── Buch bauen"
 exec "$ENGINE" run --rm \
     -v "$REPO_ROOT:/work" \

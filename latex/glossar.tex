@@ -4,6 +4,52 @@
 % Eingebunden in der Präambel (vor \begin{document}). Im Text
 % verwendet via \gls{schluessel} an der ersten Erwähnung.
 % Schlüssel sind kurz und sprechend; Anzeigename steht in `name=`.
-%
-% Noch leer — Einträge entstehen zusammen mit den Etappen.
 % =============================================================
+
+\newglossaryentry{klartext}{
+  name=Klartext,
+  description={Die Nachricht, wie sie eigentlich gemeint ist, vor dem
+    Verschlüsseln}}
+
+\newglossaryentry{geheimtext}{
+  name=Geheimtext,
+  description={Das Ergebnis des Verschlüsselns; das, was ein Lauscher
+    zu sehen bekommt. Auch \emph{Chiffrat}}}
+
+\newglossaryentry{schluessel}{
+  name=Schlüssel,
+  description={Das Geheimnis, das Sender und Empfänger teilen und das
+    der Gegner nicht kennt}}
+
+\newglossaryentry{chiffre}{
+  name=Chiffre,
+  description={Ein Verfahren zum Ver- und Entschlüsseln}}
+
+\newglossaryentry{caesar}{
+  name=Cäsar-Chiffre,
+  description={Jeder Buchstabe wird im Alphabet um dieselbe Zahl von
+    Plätzen verschoben; 25 brauchbare Schlüssel}}
+
+\newglossaryentry{substitution}{
+  name=Buchstabenersetzung,
+  description={Jeder Buchstabe wird durch einen festen anderen
+    ersetzt (monoalphabetische Substitution); \(26!\) Schlüssel}}
+
+\newglossaryentry{schluesselraum}{
+  name=Schlüsselraum,
+  description={Die Menge aller möglichen Schlüssel eines Verfahrens}}
+
+\newglossaryentry{bruteforce}{
+  name=Vollständige Schlüsselsuche,
+  description={Angriff durch Ausprobieren aller Schlüssel (engl.\
+    \emph{brute force}). Funktioniert immer; die Frage ist nur, wie lange}}
+
+\newglossaryentry{kerckhoffs}{
+  name=Prinzip von Kerckhoffs,
+  description={Eine Chiffre muss sicher sein, auch wenn der Gegner
+    alles über sie weiß außer dem Schlüssel}}
+
+\newglossaryentry{haeufigkeitsanalyse}{
+  name=Häufigkeitsanalyse,
+  description={Angriff, der ausnutzt, dass die Buchstaben einer Sprache
+    unterschiedlich oft vorkommen}}

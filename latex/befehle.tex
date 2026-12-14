@@ -132,3 +132,153 @@
   \inputminted{python}{\@snippetfile}%
 }
 \makeatother
+
+% --- Werkstattbogen: Geheimtext mit Schreibzeile darunter ---
+% \chiffzeile{...} setzt eine nummerierte Zeile aus \chiffzelle{X} und
+% \chiffluecke{}. Unter jedem Geheimbuchstaben bleibt Platz für den
+% handgeschriebenen Klartextbuchstaben. Die Zeilen erzeugt ein Skript
+% (latex/scripts/etappeN_material.py), nie von Hand tippen.
+\newcounter{chiffzeilennr}
+\newlength{\chiffbreite}\setlength{\chiffbreite}{4.1mm}
+\newcommand{\chiffzelle}[1]{%
+  \parbox[t]{\chiffbreite}{\centering
+    {\ttfamily\bfseries #1}\\[0.8mm]
+    {\color{gray}\rule{0.8\chiffbreite}{0.3pt}}}%
+}
+\newcommand{\chiffluecke}{\hspace*{\chiffbreite}}
+\newcommand{\chiffzeile}[1]{%
+  \stepcounter{chiffzeilennr}%
+  \par\noindent
+  \makebox[0pt][r]{\raisebox{0pt}{\scriptsize\color{gray}\arabic{chiffzeilennr}\hspace{2mm}}}%
+  \mbox{#1}\par\vspace{1.9mm}%
+}
+
+% --- Bastelbogen: Blatt, das zerschnitten werden darf ---
+% \begin{bastelbogen}{Name} ... \end{bastelbogen}
+%
+% Garantien (hart geprüft, Verstoß = Fehler mit dem Stichwort
+% "Bastelbogen-Fehler", den das Makefile im Log sucht und den Build
+% scheitern lässt):
+%   1. Der Inhalt steht auf einer PHYSISCHEN Vorderseite (rechte Seite).
+%      Gezählt wird mit dem Shipout-Zähler, also der echten Blattfolge im
+%      PDF, nicht mit der gedruckten Seitennummer (die im Vorspann römisch
+%      neu beginnt und in Auszügen versetzt sein kann).
+%   2. Der Inhalt passt auf genau eine Seite.
+%   3. Die Rückseite desselben Blatts wird von der Umgebung selbst erzeugt,
+%      ist gekennzeichnet und trägt sonst nichts.
+% Steht vor dem Bogen eine beschriebene Vorderseite, bleibt deren Rückseite
+% leer (Füllseite) — sie gehört zu einem anderen Blatt und bleibt ganz.
+\makeatletter
+\newcommand{\bastel@physischeseite}{\the\numexpr\ReadonlyShipoutCounter+1\relax}
+\newcommand{\bastel@fehler}[1]{%
+  \PackageError{bastelbogen}{Bastelbogen-Fehler: #1}{Siehe latex/befehle.tex.}}
+\newenvironment{bastelbogen}[1]{%
+  \clearpage
+  % Auf eine physische Vorderseite vorrücken; die Füllseite bleibt leer.
+  \ifodd\bastel@physischeseite\relax\else
+    \thispagestyle{empty}\null\clearpage
+  \fi
+  \xdef\bastel@start{\bastel@physischeseite}%
+  \xdef\bastel@name{#1}%
+  \ifodd\bastel@start\relax\else
+    \bastel@fehler{"#1" beginnt nicht auf einer Vorderseite}\fi
+  \ifodd\value{page}\relax\else
+    \bastel@fehler{"#1": Seitennummer \thepage\space ist gerade, das Blatt aber eine Vorderseite}\fi
+  \thispagestyle{empty}%
+  \noindent{\markerfont\Large ✂}\enspace
+  {\sffamily\small\textbf{Bastelbogen: #1.} Dieses Blatt darfst du
+   heraustrennen und zerschneiden. Auf der Rückseite steht nichts, was
+   du brauchst.}\par\medskip
+}{%
+  \clearpage
+  \ifnum\bastel@physischeseite=\numexpr\bastel@start+1\relax\else
+    \bastel@fehler{"\bastel@name" ist länger als eine Seite}\fi
+  % Rückseite desselben Blatts: gekennzeichnet, sonst leer.
+  \thispagestyle{empty}%
+  \null\vfill
+  \begin{center}
+    \color{gray}%
+    {\markerfont\Huge ✂}\par\bigskip
+    {\sffamily\Large Rückseite des Bastelbogens\par\medskip
+     \textbf{\bastel@name}\par\bigskip
+     \normalsize Diese Seite ist absichtlich frei.\par}
+  \end{center}
+  \vfill\null
+  \clearpage
+  \ifnum\bastel@physischeseite=\numexpr\bastel@start+2\relax\else
+    \bastel@fehler{Rückseite von "\bastel@name" ist nicht genau eine Seite}\fi
+  \typeout{Bastelbogen ok: "\bastel@name" auf Blatt mit den PDF-Seiten
+    \bastel@start\space und \the\numexpr\bastel@start+1\relax}%
+}
+\makeatother
+
+% --- Fotos mit Quellenregister ---
+% Jedes Foto wird einmal in bildquellen.tex angemeldet:
+%   \fotoquelle{schluessel}{Kurzbeschreibung}{Urheber}{Lizenz}{Commons-Dateiname}
+% und liegt als abbildungen/fotos/<schluessel>.jpg im Repo (immer JPEG,
+% höchstens 2000 Pixel Kantenlänge — PNG würde das PDF unnötig aufblähen).
+%
+% Im Text:
+%   \textbild{schluessel}{Breite}{Bildunterschrift}
+%       Foto an der Außenkante, der Text läuft darum herum; das Bild ragt
+%       ein Stück in den breiten Außenrand. Nur vor gewöhnlichen Absätzen
+%       verwenden, nie direkt vor Listen, Tabellen oder Aufgabenboxen, und
+%       es müssen genug Textzeilen folgen.
+%   \breitbild{schluessel}{Breite}{Bildunterschrift}
+%       Foto über die Textbreite (oder schmaler), zentriert, an Ort und Stelle.
+% Jedes verwendete Foto erscheint automatisch mit Seitenzahl im Bildnachweis
+% (\bildnachweis im Anhang). Ein nicht angemeldetes Foto ist ein Fehler.
+\makeatletter
+\newcommand{\fotoquelle}[5]{%
+  \expandafter\gdef\csname foto@#1@text\endcsname{#2}%
+  \expandafter\gdef\csname foto@#1@urheber\endcsname{#3}%
+  \expandafter\gdef\csname foto@#1@lizenz\endcsname{#4}%
+  \expandafter\gdef\csname foto@#1@datei\endcsname{#5}%
+}
+\newcommand{\foto@liste}{}
+\newcommand{\foto@anmelden}[1]{%
+  \@ifundefined{foto@#1@text}{%
+    \PackageError{fotos}{Foto "#1" fehlt in bildquellen.tex}{Erst \string\fotoquelle\space anlegen.}}{}%
+  \phantomsection\label{foto:#1}%
+  \g@addto@macro\foto@liste{\foto@eintrag{#1}}%
+}
+\newcommand{\foto@unterschrift}[1]{%
+  \par\vspace{3pt}{\sffamily\footnotesize\raggedright #1\par}}
+\newlength{\textbildueberhang}\setlength{\textbildueberhang}{1.8cm}
+\newcommand{\textbild}[3]{%
+  \begin{wrapfigure}{o}[\textbildueberhang]{#2}
+    \vspace{-0.8\baselineskip}%
+    \includegraphics[width=\linewidth]{abbildungen/fotos/#1.jpg}%
+    \foto@anmelden{#1}%
+    \foto@unterschrift{#3}%
+    \vspace{-0.5\baselineskip}%
+  \end{wrapfigure}%
+}
+\newcommand{\breitbild}[3]{%
+  \par\needspace{8\baselineskip}%
+  \begin{center}
+    \begin{minipage}{#2}
+      \includegraphics[width=\linewidth]{abbildungen/fotos/#1.jpg}%
+      \foto@anmelden{#1}%
+      \foto@unterschrift{#3}%
+    \end{minipage}
+  \end{center}
+}
+\newcommand{\foto@eintrag}[1]{%
+  \item[S.\,\pageref{foto:#1}] \csname foto@#1@text\endcsname.
+    Foto: \csname foto@#1@urheber\endcsname,
+    \csname foto@#1@lizenz\endcsname.
+    Quelle: Wikimedia Commons, Datei
+    „\csname foto@#1@datei\endcsname“. Verkleinert.}
+\newcommand{\bildnachweis}{%
+  \ifx\foto@liste\@empty\else
+    \chapter*{Bildnachweis}
+    \addcontentsline{toc}{chapter}{Bildnachweis}
+    {\small\raggedright
+    \begin{description}[leftmargin=1.6cm, style=nextline, font=\sffamily\bfseries]
+      \foto@liste
+    \end{description}}
+    Alle Zeichnungen und Diagramme: eigene Arbeit.
+  \fi
+}
+\makeatother

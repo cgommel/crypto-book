@@ -23,6 +23,9 @@ __pycache__/
 *.pyc
 *.pyo
 
+# Git-Stand fürs Impressum (schreibt das Makefile vor jedem Build)
+latex/_gitinfo.tex
+
 # Snippet-Cache (von \pythoncodeteil zur Build-Zeit erzeugt)
 latex/.snippets/
 
