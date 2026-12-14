@@ -19,6 +19,8 @@
 %   \material{Text}              Materialzeile mit Etikett
 %   merksatz{Titel}              gelb umrandeter Kasten für Regeln
 %   tipp                         kleiner gelb umrandeter Hinweis
+%   steckbrief[Optionen]{Name}{Rolle}{Fachname}  Figur des Chiffrenlands;
+%                                mit Bild: Option sidebyside, \tcblower, \steckbild{schluessel}
 %   \loesungzu{Farbe}{Art}{Titel}  Überschrift im Lösungsteil mit Farbmarke
 %   \vierfarbband{Breite}        das Band der vier Aufgabenfarben
 %   \abhakkaestchen              leeres Kästchen zum Abhaken
@@ -175,6 +177,22 @@
 \newcommand{\material}[1]{%
   \par\smallskip\noindent{\color{cTinte}\etikett{Material}}\enspace
   {\sffamily\small #1}\par\medskip}
+
+% --- Steckbrief einer Figur ---
+% Kopfzeile: Name in der Serifenschrift, rechts die Rolle als Etikett,
+% darunter klein der Name, den die Figur im Fach trägt. Mit Bild rechts:
+%   \begin{steckbrief}[sidebyside, righthand width=3.6cm, lower separated=false]{…}{…}{…}
+%     Text \tcblower \steckbild{schluessel}
+%   \end{steckbrief}
+% \steckbild meldet das Bild wie \textbild im Bildnachweis an.
+\newtcolorbox{steckbrief}[4][]{buchkasten, colframe=cTinte!45, boxrule=0.3mm,
+  fontupper=\small,
+  before upper={\setlength{\parskip}{0pt}{\rmfamily\bfseries\large\color{cTinte}#2}\hfill
+    {\color{cTinte!70}\etikett{#3}}\par\vspace{0.3mm}%
+    {\sffamily\footnotesize\color{black!65}#4}\par\vspace{1.5mm}\noindent\ignorespaces},
+  before skip=0.6em, after skip=0.6em, #1}
+\newcommand{\steckbild}[1]{%
+  \includegraphics[width=\linewidth]{abbildungen/fotos/#1.jpg}\foto@anmelden{#1}}
 
 % --- Aufgabentitel: Farbe der Aufgabenart, abgedunkelt ---
 \newcommand{\aufgabentitel}[2]{{\sffamily\bfseries\color{#1!60!black}#2\par}\vspace{0.2em}}

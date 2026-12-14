@@ -34,6 +34,9 @@
 \mainmatter
 \pagestyle{scrheadings}
 
+% Einführung: Kaninchenbau, Alice und Bob, die Besetzung.
+\IfFileExists{einfuehrung.tex}{\include{einfuehrung}}{}
+
 \ifnum\maxetappe>0
   % Etappen 1 .. \maxetappe der Reihe nach einbinden.
   \foreach \etappennr in {1,...,\maxetappe}{%

@@ -13,7 +13,7 @@ gebaut (Bleistift, dann Python) und danach von ihr selbst gebrochen. Alice und
 Bob, die zwei Dauerfiguren der Kryptographie, nehmen sie mit in den
 Kaninchenbau; das Buch spielt immer wieder auf „Alice im Wunderland" an.
 
-**Status:** Vorwort und Etappe 1 (Cäsar, Buchstabenersetzung,
+**Status:** Vorwort, Einführung und Etappe 1 (Cäsar, Buchstabenersetzung,
 Häufigkeitsanalyse) als erster Entwurf, noch nicht an Greta getestet.
 
 ## Bauen

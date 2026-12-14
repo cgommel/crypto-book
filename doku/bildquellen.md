@@ -1,5 +1,5 @@
 ---
-stand: b59ba54
+stand: 3832f4e
 datum: 2026-12-14
 ---
 
@@ -22,7 +22,15 @@ tatsächlich verwendeten Fotos.
 | `enigma-draufsicht` | `Army ENIGMA - National Cryptologic Museum - DSC07782.JPG` | CC0 | Daderot | noch nicht (Besuchstag 2) |
 | `enigma-offen` | `Enigma Machine A16672 open, letter L pressed.agr.jpg` — Taste L gedrückt, Lampe D leuchtet | CC BY-SA 4.0 | ArnoldReinhold | noch nicht |
 | `enigma-walzen` | `Enigma rotors and spindle showing contacts rachet and notch.jpg` | gemeinfrei | TedColes | noch nicht |
+| `tenniel-kaninchen` | `Alice par John Tenniel 02.png` — Weißes Kaninchen mit Uhr | gemeinfrei | John Tenniel (1820–1914) | Einführung, mit Textumlauf |
+| `tenniel-tuer` | `Alice par John Tenniel 03.png` — Alice an der kleinen Tür | gemeinfrei | John Tenniel | Einführung, mit Textumlauf |
+| `tenniel-grinsekatze` | `Alice par John Tenniel 24.png` — die Katze verschwindet | gemeinfrei | John Tenniel | Einführung, Steckbrief |
+| `tenniel-herzkoenigin` | `Alice par John Tenniel 29.png` — Herzkönigin und Alice | gemeinfrei | John Tenniel | Einführung, Steckbrief |
 | `bombe` | `Bletchley Park Bombe.jpg` — Turing Bombe Rebuild Project, 2006 | CC BY-SA 4.0 | Mike Peel | noch nicht |
+
+Die vier Tenniel-Zeichnungen stammen aus der Erstausgabe von 1865 (Commons-Reihe
+„Alice par John Tenniel NN.png“, 42 Blätter). Abgelegt als Graustufen-JPEG,
+Qualität 92; im Bildnachweis heißt es deshalb „Urheber:“ statt „Foto:“.
 
 ## Kandidaten und Alternativen
 

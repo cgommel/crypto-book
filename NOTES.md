@@ -204,3 +204,29 @@ und die vier Aufgabenfarben; Kopfzeile und Überschriften dort sind überholt.
 - Die Übersichtsseite der Werkstattbögen ist nur zu einem Drittel gefüllt.
 - Eigenes PDF nur mit den Bögen zum Drucken (Make-Target) fehlt noch.
 - Auszug-Rumpf lädt die neue Gestaltung, ist damit aber noch nicht gebaut worden.
+
+## 2026-12-14 — Einführungskapitel „Bevor es losgeht“
+
+Branch `feature/einfuehrung` (auf `feature/gestaltung`). Christoph fehlte eine
+Einführung: Wer sind Alice und Bob, was hat es mit dem Kaninchenbau auf sich.
+
+- Neues unnummeriertes Kapitel `latex/einfuehrung.tex` vor Etappe 1, vier
+  Seiten: der Sturz, Tür und goldener Schlüssel (als Bild für das
+  Schlüsselproblem), Alice und Bob seit dem RSA-Aufsatz von 1978, Steckbriefe
+  der Besetzung, „Wozu das alles“.
+- Baustein `steckbrief` (mit `\steckbild` für ein Bild rechts) in
+  `latex/gestaltung.tex`.
+- Vier Tenniel-Zeichnungen von Wikimedia Commons, siehe `doku/bildquellen.md`.
+- Vorwort gekürzt: „Der Kaninchenbau“ und „Alice und Bob“ sind in die
+  Einführung gewandert, vorn steht nur noch ein Verweis.
+- Etappe 1 beginnt jetzt auf Seite 5, das Buch hat 32 Seiten.
+
+Annahmen: Greta kennt „Alice im Wunderland“ nicht aus eigener Lektüre; die
+Besetzung Kaninchen/Grinsekatze/Herzkönigin gilt damit als festgelegt.
+
+Hineingetreten: `wrapfigure` direkt nach einer Überschrift hebt deren
+Umbruchschutz auf (deshalb `\clearpage` vor „Die Tür und der Schlüssel“), und
+ein Kasten kurz nach dem Bild wird eingerückt, wenn man den Umfluss nicht mit
+`\WFclear` beendet.
+
+Offen: Seite 4 der Einführung trägt nur ein paar Zeilen.
