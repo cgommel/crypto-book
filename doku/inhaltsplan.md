@@ -1,5 +1,5 @@
 ---
-stand: e6aa24e
+stand: f325c73
 datum: 2026-12-14
 ---
 
@@ -30,6 +30,28 @@ Anknüpfungspunkte:
 - Eve (lauscht) und Mallory (fälscht) aus den Lehrbüchern als Gegenspieler in
   Wunderland-Rollen.
 - „Kaninchenbau" als Bild für das Immer-tiefer-Graben.
+
+### Figuren aus dem Original (Ideensammlung vom 2026-12-14, nicht entschieden)
+
+Nur Carroll und die Tenniel-Zeichnungen sind gemeinfrei; nichts verwenden, was
+erst der Disney-Film erfunden hat (z. B. der sprechende Türknauf).
+
+| Figur | Rolle im Chiffrenland | Passt zu |
+|---|---|---|
+| Weißes Kaninchen | Bote mit der Uhr, „zu spät!": Zeitstempel, Ablaufdatum, Wiedereinspielen | Tag 1 (Einstieg), Teil III |
+| Grinsekatze | Eve, die Lauscherin: unsichtbar, sieht alles. Das Grinsen bleibt, wenn die Katze weg ist | ECB-Bild an Tag 4 |
+| Hutmacher und Märzhase | Teegesellschaft, alle rücken einen Platz weiter: Verschiebechiffre, Schieberegister | Tag 1, Tag 2 |
+| Spielkarten | Kartenstapel mischen: RC4 von Hand. Gärtner, die Rosen umfärben: Nachrichten fälschen | Tag 2, Tag 5 |
+| Raupe | „Wer bist du?": Ausweisen, Challenge-Response. Pilz mit zwei Seiten: Schlüsselpaar | Teil II |
+| Herzkönigin | Mallory, die aktive Angreiferin: „Kopf ab!" | ab Tag 4 |
+| Herzbube und der Prozess | Der unsignierte Brief als Beweisstück: Signatur | Tag 7 |
+| Goggelmoggel (Humpty Dumpty) | Lässt sich nicht wieder zusammensetzen: Einwegfunktion | Tag 5 |
+| Zwiddeldum und Zwiddeldei | Zwei, die gleich aussehen: Kollision | Tag 5 |
+| Rote Königin | Rennen, um auf der Stelle zu bleiben: Wettlauf der Schlüssellängen | Ausblick |
+| Haselmaus | Schläft fast immer: Batteriezähler, Offline-Schloss | Tag 3, Teil III |
+
+Vorschlag: Kernbesetzung Kaninchen, Grinsekatze, Herzkönigin, Raupe; die
+übrigen als einmalige Gastauftritte.
 
 Dosierung (Vorschlag, noch nicht bestätigt): sparsam, etwa eine kurze Szene zu
 Beginn jedes Besuchstags; der direkte Ton an Greta bleibt.
