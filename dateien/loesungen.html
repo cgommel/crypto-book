@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alice und Bob im Chiffrenland – Lösungen zur Kontrolle</title>
+<!--
+  Musterlösungen des Codes, bewusst auf einer eigenen Seite und in einer
+  eigenen Farbe (Ziegelrot): Material für die Arbeit steht in index.html.
+  Die Dateien sind Kopien aus latex/code/etappeN/ mit dem Vorsatz
+  "loesung_" (siehe latex/scripts/dateien_abgleich.py).
+  Bewusst ohne externe Ressourcen.
+-->
+<style>
+  :root {
+    --tinte: #223454;
+    --angriff: #bf564b;
+    --papier: #fbf6f4;
+    --grau: #5d6470;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--papier);
+    color: #1c1c1c;
+    font: 1.0625rem/1.55 Georgia, "Times New Roman", serif;
+    border-top: 8px solid var(--angriff);
+  }
+  main { max-width: 42rem; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+  .etikett {
+    font: 600 0.72rem/1 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--angriff);
+  }
+  h1 { margin: 0.5rem 0 1.5rem; font-size: 2rem; line-height: 1.2; color: var(--tinte); }
+  .warnung {
+    padding: 0.9rem 1.1rem; background: #fff;
+    border-left: 4px solid var(--angriff);
+  }
+  h2 {
+    margin: 2.5rem 0 0.75rem; font-size: 1.2rem; color: var(--tinte);
+    border-bottom: 1px solid #e2d6d2; padding-bottom: 0.35rem;
+  }
+  h2 small { font-weight: normal; color: var(--grau); font-size: 0.95rem; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; gap: 1rem; align-items: baseline; padding: 0.6rem 0; }
+  li + li { border-top: 1px solid #efe5e2; }
+  a.datei {
+    flex: 0 0 13rem;
+    font: 600 1rem/1.3 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    color: var(--tinte); text-decoration: none;
+    border-bottom: 2px solid var(--angriff);
+    align-self: flex-start;
+  }
+  a.datei:hover, a.datei:focus { background: #f6e4e1; outline: none; }
+  code { font: 0.95em ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  footer { margin-top: 3rem; font-size: 0.95rem; }
+  footer a { color: var(--tinte); }
+  @media (max-width: 30rem) { li { flex-direction: column; gap: 0.2rem; } a.datei { flex: none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="etikett">Lösungen zur Kontrolle</div>
+  <h1>Erst selbst versuchen</h1>
+
+  <div class="warnung">
+    Hier liegen die fertigen Programme zu den Python-Einheiten. Sie sind
+    zum Vergleichen da, wenn dein eigenes Programm läuft oder wenn du nach
+    ernsthaftem Suchen nicht weiterkommst. Wer abschreibt, hat am Ende ein
+    Programm, aber nichts gelernt. Die Lösungen der Bleistift-Übungen und
+    Angriffe stehen hinten im Buch.
+  </div>
+
+  <p>Jede Datei heißt <code>loesung_…</code>, damit sie deine eigene Datei
+  nicht überschreibt. Zum Ausführen braucht sie die Textdateien der
+  Etappe im selben Ordner.</p>
+
+  <h2>Etappe 1 <small>— Der Sturz in den Kaninchenbau</small></h2>
+  <ul>
+    <li><a class="datei" href="loesungen/loesung_caesar.py" download>loesung_caesar.py</a>
+        <span>Python-Einheit 1: verschieben und alle Schlüssel durchprobieren.</span></li>
+    <li><a class="datei" href="loesungen/loesung_zaehlen.py" download>loesung_zaehlen.py</a>
+        <span>Python-Einheit 2: Buchstaben zählen. Braucht <code>chiffrat.txt</code>.</span></li>
+  </ul>
+
+  <h2>Etappe 2 <small>— Wer bist du?</small></h2>
+  <ul>
+    <li><a class="datei" href="loesungen/loesung_brecher.py" download>loesung_brecher.py</a>
+        <span>Deutschpunkte, Cäsar-Brecher und Trefferquoten. Braucht <code>prosa.txt</code>.</span></li>
+  </ul>
+
+  <h2>Etappe 3 <small>— Ein Grinsen ohne Katze</small></h2>
+  <ul>
+    <li><a class="datei" href="loesungen/loesung_vigenere.py" download>loesung_vigenere.py</a>
+        <span>Vigenère, Abstände, Koinzidenzindex und der ganze Angriff.
+        Braucht <code>brief.txt</code> und <code>prosa.txt</code>.</span></li>
+  </ul>
+
+  <footer><a href="index.html">← Zurück zum Material für die Arbeit</a></footer>
+</main>
+</body>
+</html>

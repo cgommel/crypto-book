@@ -1,6 +1,6 @@
 ---
-stand: b59ba54
-datum: 2026-12-14
+stand: 79b36be
+datum: 2026-12-16
 ---
 
 # Alice und Bob im Chiffrenland
@@ -13,8 +13,11 @@ gebaut (Bleistift, dann Python) und danach von ihr selbst gebrochen. Alice und
 Bob, die zwei Dauerfiguren der Kryptographie, nehmen sie mit in den
 Kaninchenbau; das Buch spielt immer wieder auf „Alice im Wunderland" an.
 
-**Status:** Vorwort, Einführung und Etappe 1 (Cäsar, Buchstabenersetzung,
-Häufigkeitsanalyse) als erster Entwurf, noch nicht an Greta getestet.
+**Status:** Vorwort, Einführung, Etappe 1 (Cäsar, Buchstabenersetzung,
+Häufigkeitsanalyse), Etappe 2 (Kennzahl für Sprache, automatischer
+Cäsar-Brecher) und Etappe 3 (Vigenère, Kasiski-Test, Koinzidenzindex) als
+erster Entwurf; damit ist Besuchstag 1 vollständig. Greta arbeitet seit
+2026-12-16 damit, Rückmeldungen stehen noch aus.
 
 ## Bauen
 

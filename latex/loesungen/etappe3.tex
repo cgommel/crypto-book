@@ -1,0 +1,407 @@
+\section{Etappe 3 — Ein Grinsen ohne Katze}
+
+\loesungzu{cPython}{Python-Einheit 1}{Der Brecher findet nichts}
+
+\paragraph{1.1.} Der Brecher meldet den Schlüssel \vgcaesarschluessel{}
+und dazu
+\begin{center}
+\texttt{\vgcaesartext…}
+\end{center}
+mit \vgcaesarpunkte{} Punkten. Das
+liegt viel näher am Buchstabensalat (\vgpunktesalat) als an Deutsch
+(\vgpunktedeutsch). Keine der 26 Verschiebungen macht aus dem Brief einen
+deutschen Text. Eine Verschiebechiffre ist es also nicht.
+
+\paragraph{1.2.} Der häufigste Buchstabe ist das \texttt{\vgtop} mit
+\vgtopanzahl{} Stück, das sind \vgtopprozent\,\%. Gleich dahinter kommt
+das \texttt{\vgzweit} mit \vgzweitanzahl. Ein deutsches E müsste in
+\vgbrieflaenge{} Buchstaben etwa \vgerwartetE-mal stehen. Der seltenste
+Buchstabe, das \texttt{\vgselten}, kommt immer noch
+\vgseltenanzahl-mal vor; im Deutschen wären Q, X und Y so gut wie
+unsichtbar. Die Strichliste hat keine Spitze und kein Tal mehr.
+
+\paragraph{1.3.} Das E kann nicht überall dieselbe Verkleidung tragen,
+sonst gäbe es einen Buchstaben mit rund \vgerwartetE{} Strichen. Seine
+Striche müssen sich auf mehrere Geheimbuchstaben verteilen.
+
+\loesungzu{cBleistift}{Bleistift-Übung 1}{Ein Wort als Schlüssel}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*]
+\item
+  \begin{tabular}[t]{@{}ll@{}}
+  Klartext   & \texttt{\vgbleiklar} \\
+  Schlüssel  & \texttt{\vgbleischluesselzeile} \\
+  Geheimtext & \texttt{\vgbleigeheim} \\
+  \end{tabular}
+
+\item Aus den drei E wurden \vgbleiebilder: jedes Mal ein anderer
+  Buchstabe. Hinter den drei \texttt{\vgbleidoppelt} stecken
+  \vgbleidoppeltherkunft. Für die Strichliste heißt das zweierlei: Die
+  Striche eines häufigen Buchstabens verteilen sich auf mehrere
+  Geheimbuchstaben, und in jedem Geheimbuchstaben mischen sich Striche
+  verschiedener Herkunft. Beides ebnet die Liste ein.
+
+\item \texttt{\vgantwortklar}. Im Buch ist er der Angeklagte; ob er es
+  war, bleibt offen.
+
+\item Jede Zeile ist ein um einen Platz weitergerücktes Alphabet, also
+  eine Verschiebechiffre. Zeile A verschiebt gar nicht, Zeile D um drei
+  Plätze: Das war dein Schlüssel für \texttt{FOLGE DEM WEISSEN
+  KANINCHEN}. Das Quadrat ist nichts anderes als alle 26 Stellungen
+  deiner Chiffrierscheibe untereinander.
+
+\item $26^5 = \vgschluesselzahl$, knapp zwölf Millionen. Das sind viel
+  mehr als die 26 der Verschiebechiffre und lächerlich wenige gegen die
+  $26! \approx 4 \cdot 10^{26}$ der Buchstabenersetzung. Am Vormittag
+  hast du die Chiffre mit dem riesigen Schlüsselraum trotzdem mit einer
+  Strichliste gebrochen. Die Größe des Schlüsselraums sagt also wenig.
+  Die Vigenère-Chiffre hat den kleineren Schlüsselraum und ist dennoch
+  schwerer zu brechen, weil sie der Strichliste nichts mehr übrig
+  lässt.
+
+\item \texttt{\vgcarrollanfang}: Englisch, \emph{meet me}. Die ganze
+  Nachricht entschlüsselst du in Python-Aufgabe 2.2.
+\end{enumerate}
+
+\loesungzu{cPython}{Python-Einheit 2}{Die Scheibe dreht sich}
+
+\paragraph{2.1.} \texttt{vigenere("\vgbleiklar", "\vgbleiwort")}
+liefert \texttt{\vgbleigeheim}, und
+\texttt{vigenere("\vgantwortgeheim", "\vgbleiwort", -1)} liefert
+\texttt{\vgantwortklar}. Die Variable \texttt{nummer} zählt nur die
+Buchstaben, die wirklich verschlüsselt werden. Zählte man alle Zeichen
+des Texts, dann verbrauchte auch jede Wortlücke einen
+Schlüsselbuchstaben. Das wäre nicht falsch, aber eine andere
+Verabredung, und Alice und Bob müssen dieselbe treffen.
+
+\paragraph{2.2.} \texttt{\vgcarrollklar}: Triff mich Dienstagabend um
+sieben.
+
+\paragraph{2.3.} \texttt{vigenere(text, "D")} verschiebt jeden
+Buchstaben um drei Plätze: die Verschiebechiffre vom Vormittag. Mit
+\texttt{"A"} passiert gar nichts. Eine Vigenère-Chiffre mit einem
+Schlüsselwort aus einem einzigen Buchstaben ist ein Cäsar.
+
+\paragraph{2.4.} Es kommt \texttt{\vglautere} heraus: dreimal
+\texttt{\vglauterewort} hintereinander. Die Katze liest daraus zwei
+Dinge. Erstens die Länge des Schlüsselworts, denn nach vier Buchstaben
+wiederholt sich alles. Zweitens das Schlüsselwort selbst, falls sie
+ahnt, dass im Klartext lauter E stehen: Sie muss nur jeden Buchstaben
+um vier Plätze zurückrücken, und aus \texttt{\vglauterewort} wird
+\texttt{\vgbleiwort}.
+
+\paragraph{2.5.} \texttt{DIEKATZEDIEMAUS} wird zu \texttt{\vgwiedA}:
+Das \texttt{\vgwiedgruppe} steht zweimal da. \texttt{DIEMAUSDIEKATZE}
+wird zu \texttt{\vgwiedB}: Aus dem ersten \texttt{DIE} wird
+\texttt{\vgwiedgruppe}, aus dem zweiten \texttt{\vgwiedanders}. Im
+ersten Satz beginnen die beiden \texttt{DIE} an den Plätzen 1 und 9,
+ihr Abstand ist 8, also zweimal die Länge des Schlüsselworts. Beide
+treffen auf \texttt{HER}. Im zweiten Satz ist der Abstand 7, und das
+zweite \texttt{DIE} trifft auf \texttt{ZHE}.
+
+\loesungzu{cAngriff}{Angriff 1}{Wie lang ist das Schlüsselwort?}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*]
+\item Die letzte Spalte zeigt, was im Klartext dahintersteht; das
+  kannst du erst nach Angriff~2 wissen.
+
+  \begin{center}\small
+  \input{abbildungen/etappe3/kasiski-loesung}
+  \end{center}
+
+\item Siehe die Spalte „teilbar durch“.
+
+\item Die Spalte der 5 ist voll bis auf eine Zeile: Sieben der acht
+  Abstände sind durch 5 teilbar, und 5 ist auch ihr größter gemeinsamer
+  Teiler. Das Schlüsselwort hat vermutlich fünf Buchstaben. Aus der
+  Reihe tanzt Gruppe~\vgzufallkennung{} mit dem Abstand
+  \vgzufallabstand. Sie ist die einzige, die nur aus drei Buchstaben
+  besteht.
+
+\item Es gibt $\vgbrieflaenge \cdot \vgbrieflaengeminus : 2 = \vgpaare$ Paare von
+  Stellen, also rund \vgpaaregerundet. Zwei Dreiergruppen stimmen
+  zufällig mit der Wahrscheinlichkeit $1 : 26^3 = 1 : 17\,576$ überein.
+  Zu erwarten sind demnach etwa \vgzufalldreier{} zufällige
+  Übereinstimmungen. Bei Vierergruppen ist die Wahrscheinlichkeit
+  $1 : 456\,976$, und es bleiben \vgzufallvierer{} übrig: In vier von
+  fünf Briefen dieser Länge kommt so etwas gar nicht vor.
+
+  Daraus folgt die Regel: Einer langen Wiederholung darf man trauen,
+  einer kurzen nur in Gesellschaft. Gruppe~\vgzufallkennung{} ist so
+  ein Zufall. Hinter ihren beiden Fundstellen steht
+  \texttt{\vgzufallklarA} und \texttt{\vgzufallklarB}.
+
+  (Die Rechnung nimmt an, dass alle Buchstaben im Geheimtext gleich
+  häufig sind. Das stimmt nur ungefähr, deshalb sind es in Wirklichkeit
+  etwas mehr.)
+
+\item Python findet \vgabstaendezahl{} Abstände:
+
+  \begin{center}\small
+  \input{abbildungen/etappe3/teiler}
+  \end{center}
+
+  \vgabstaendefuenf{} der \vgabstaendezahl{} Abstände sind durch 5
+  teilbar. Es bleiben \vgabstaenderest{} Ausreißer, und geschätzt
+  hattest du etwa \vgzufalldreier. Das passt.
+
+\item Jede zweite Zahl ist gerade, deshalb bekommt die 2 immer ungefähr
+  die Hälfte ab (\vgabstaendezwei{} von \vgabstaendezahl), ganz ohne
+  Schlüsselwort. Die 10 sammelt alle Abstände ein, die durch 5
+  \emph{und} durch 2 teilbar sind, also etwa die Hälfte der
+  Fünfer-Treffer (\vgabstaendezehn{} von \vgabstaendefuenf). Hätte das
+  Schlüsselwort zehn Buchstaben, dann wären fast alle Abstände durch 10
+  teilbar, nicht nur die Hälfte.
+
+  \texttt{abstaende(brief, 4)} liefert \vgviererzahl{} Abstände, und
+  alle sind durch 5 teilbar. Kein einziger Zufallstreffer, wie in (d)
+  geschätzt.
+\end{enumerate}
+
+\loesungzu{cBleistift}{Bleistift-Übung 2}{Zwei Griffe in den Sack}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*]
+\item Für das erste Kärtchen gibt es 6 Möglichkeiten, für das zweite
+  noch 5, zusammen $6 \cdot 5 = 30$. Zweimal A: $3 \cdot 2 = 6$
+  Möglichkeiten. Zweimal N: $2 \cdot 1 = 2$. Zweimal S geht nicht, es
+  gibt nur eines. Macht 8 von 30, also \vgindexananas\,\%.
+
+\item Gleiche Paare geteilt durch alle Paare:
+  \[
+    \text{Index} \;=\;
+    \frac{n_{\mathrm A}(n_{\mathrm A}-1) + n_{\mathrm B}(n_{\mathrm B}-1)
+      + \dots + n_{\mathrm Z}(n_{\mathrm Z}-1)}{N\,(N-1)}
+  \]
+
+\item Bei einem sehr langen Text spielt es keine Rolle mehr, dass das
+  erste Kärtchen fehlt. Zweimal ein E zu ziehen hat dann die
+  Wahrscheinlichkeit $0{,}174 \cdot 0{,}174 \approx 0{,}03$, also
+  \vgindexEE\,\%. Für alle Buchstaben zusammen:
+  \[
+    \frac{17{,}4^2 + 9{,}8^2 + 7{,}6^2 + \dots}{100} \;=\; \vgindexdeutsch\,\%
+  \]
+  Das ist Zahl für Zahl die Formel aus Bleistift-Übung~1\,(e) von
+  Etappe~2. Die obere Messlatte der Deutschpunkte und der
+  Koinzidenzindex von Deutsch sind dieselbe Rechnung: Jeder Prozentwert
+  wird mit sich selbst malgenommen.
+
+\item Jeder Buchstabe hat den Anteil $1/26$. Zweimal denselben zu
+  ziehen hat die Wahrscheinlichkeit $(1/26)^2$, und es gibt 26
+  Buchstaben: $26 \cdot (1/26)^2 = 1/26 = \vgindexzufall\,\%$. Auch das
+  ist die Zahl vom Mittag.
+
+\item Nichts. Wurden alle E zu H, dann gibt es jetzt so viele H wie
+  vorher E, und zwei Kärtchen sind genau dann gleich, wenn sie es
+  vorher waren. Dasselbe gilt für jede Buchstabenersetzung. Die
+  Kärtchen sind nur anders beschriftet.
+
+\item Zwei E an verschiedenen Stellen des Schlüsselworts werden zu
+  verschiedenen Buchstaben. Ein Paar, das gleich war, ist es danach
+  nicht mehr. Umgekehrt können zwei verschiedene Buchstaben
+  zufällig gleich werden, aber das geschieht seltener. Der Index sinkt,
+  und je mehr verschiedene Verschiebungen sich abwechseln, desto näher
+  rückt er an die \vgindexzufall\,\% des Zufalls.
+\end{enumerate}
+
+\loesungzu{cPython}{Python-Einheit 3}{Der Koinzidenzindex}
+
+\paragraph{3.1.} \texttt{26.666…}, wie von Hand. Die Schleife sammelt
+im Zähler für jeden Buchstaben $n \cdot (n-1)$ und zählt nebenbei alle
+Buchstaben zusammen, damit Lücken und Zeilenenden nicht stören.
+
+\paragraph{3.2.} \texttt{prosa.txt} hat \vgindexprosa\,\%, mit
+\texttt{caesar} verschlüsselt genau denselben Wert. Der Brief vom
+Vormittag hat \vgindexetappeI\,\%: Der Index sieht ihm an, dass
+dahinter Deutsch in einer einzigen Verkleidung steckt, ohne einen
+einzigen Buchstaben zu entschlüsseln. Der neue Brief hat
+\vgindexgeheim\,\%. Das ist weder Deutsch noch Salat.
+
+\paragraph{3.3.}
+
+\begin{center}\small
+\input{abbildungen/etappe3/index}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}[x=0.85cm, y=0.42cm]
+  \foreach \y in {0, 2, 4, 6, 8} {
+    \draw[gray!45, thin] (0.4, \y) -- (12.6, \y);
+    \node[font=\sffamily\scriptsize, anchor=east] at (0.35, \y) {\y\,\%};
+  }
+  \draw[cBleistift!70!black, dashed] (0.4, 7.62) -- (12.6, 7.62)
+    node[font=\sffamily\scriptsize, anchor=west] {Deutsch};
+  \draw[cBleistift!70!black, dashed] (0.4, 3.85) -- (12.6, 3.85)
+    node[font=\sffamily\scriptsize, anchor=west] {Salat};
+  \foreach \n in {1,...,12} {
+    \node[font=\sffamily\scriptsize, anchor=north] at (\n, -0.2) {\n};
+  }
+  \draw[cAngriff, line width=3.2mm] plot[ycomb] coordinates \vgindexkurve;
+  \draw[thin] (0.4, 0) -- (12.6, 0);
+  \node[font=\sffamily\scriptsize, anchor=north] at (6.5, -1.3) {angenommene Länge des Schlüsselworts};
+\end{tikzpicture}
+\end{center}
+
+Bei 5 und bei 10 springt der Index auf \vgindexfuenf{} und
+\vgindexzehn\,\%, überall sonst bleibt er zwischen \vgindexsonstmin{}
+und \vgindexsonstmax. Das bestätigt Angriff~1.
+
+\paragraph{3.4.} Zerlegst du den Brief in zehn Spalten, dann ist jede
+davon die Hälfte einer Fünfer-Spalte. Auch sie enthält nur Buchstaben
+mit derselben Verschiebung, also bleibt ihr Index deutsch. Das gilt für
+jedes Vielfache von 5. Deshalb nimmt man die \emph{kleinste} Länge, bei
+der der Index springt.
+
+Bei jeder anderen Länge landen in jeder Spalte Buchstaben aus allen
+fünf Verschiebungen, und zwar ungefähr zu gleichen Teilen. Das ist
+dieselbe Mischung wie im ganzen Brief, und deshalb kommt jedes Mal
+ungefähr dessen Index heraus.
+
+\loesungzu{cAngriff}{Angriff 2}{Jede Spalte ein Cäsar}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*]
+\item \texttt{brief[0::5]} beginnt mit \texttt{\vgspalteIanfang…} und
+  hat \vgspalteIlaenge{} Buchstaben. Ihr Index ist
+  \vgspalteIindex\,\%. Der häufigste Buchstabe ist das
+  \texttt{\vgspalteItop} mit \vgspalteItopanzahl{} Stück, das sind
+  \vgspalteItopprozent\,\%. So sieht ein Cäsar-Text aus: ein Buchstabe
+  weit vorn, vermutlich das verkleidete E.
+
+\item \texttt{caesar\_brechen} sagt \vgspalteIschluessel. Der
+  Schlüsselbuchstabe mit der Verschiebung \vgspalteIschluessel{} ist
+  das R (A ist 0, also \texttt{ALPHABET[\vgspalteIschluessel]}). Zur
+  Probe: Das E, um \vgspalteIschluessel{} Plätze verschoben, ergibt das
+  \texttt{\vgspalteItop}.
+
+\item Alle fünf Spalten:
+
+  \begin{center}\small
+  \input{abbildungen/etappe3/spalten}
+  \end{center}
+
+  Das Schlüsselwort ist \texttt{\vgwort}. Sie sitzt im Buch auf einem
+  Pilz und fragt Alice: Wer bist du?
+
+\item Mit Wortlücken:
+
+  \begin{quote}\small\ttfamily\raggedright
+  \vgklartext
+  \end{quote}
+
+  Zwei Dinge fallen im Nachhinein auf. Der zweite Schlüsselbuchstabe
+  ist das A, die Verschiebung null: Jeder fünfte Buchstabe des Briefs
+  stand die ganze Zeit unverschlüsselt da. Und der Brecher hat in
+  Python-Einheit~1 nicht irgendeinen Schlüssel gemeldet, sondern die
+  \vgcaesarschluessel, die Verschiebung des E. Damit hat er ein Fünftel
+  des Briefs richtig entschlüsselt, und das hat für die meisten Punkte
+  gereicht.
+
+\item \texttt{\vgcribgeheim XRYIE} wird mit \texttt{RAUPERAUPE} zu
+  \texttt{LIEBEGRETA}.
+
+\item Geheimtext minus Klartext ergibt den Schlüssel:
+
+  \begin{center}\ttfamily
+  \begin{tabular}{@{}l*{5}{c}@{}}
+  \normalfont\sffamily\small Geheimtext   & C & I & Y & Q & I \\
+  \normalfont\sffamily\small Klartext     & L & I & E & B & E \\
+  \normalfont\sffamily\small Verschiebung & \normalfont 17 & \normalfont 0 & \normalfont 20 & \normalfont 15 & \normalfont 4 \\
+  \normalfont\sffamily\small Schlüssel    & R & A & U & P & E \\
+  \end{tabular}
+  \end{center}
+
+  Vom L zum C sind es 17 Plätze (über das Z hinaus), vom I zum I
+  keiner, vom E zum Y 20, vom B zum Q 15, vom E zum I 4. Das ganze
+  Schlüsselwort, aus fünf geratenen Buchstaben.
+
+\item
+\pythoncodeteil{etappe3/vigenere.py}{knacken}
+
+  Die Schwelle 6 liegt zwischen den beiden Messlatten, etwas näher an
+  Deutsch. Ob sie gut gewählt ist, zeigt Angriff~3.
+\end{enumerate}
+
+\loesungzu{cAngriff}{Angriff 3}{Wie viel Text braucht die Katze?}
+
+\begin{enumerate}[label=(\alph*), leftmargin=*]
+\item Bei 1000 Versuchen pro Feld kommt heraus:
+
+  \begin{center}\small
+  \input{abbildungen/etappe3/treffer}
+  \end{center}
+
+  Mit 200 Versuchen schwanken deine Werte um einige Prozentpunkte.
+
+\item Rund 40 Buchstaben Text pro Buchstabe des Schlüsselworts: 200
+  für ein Wort mit fünf Buchstaben, 300 für eines mit sieben, knapp 500
+  für eines mit neun. Das passt zu dem, was du am Mittag gemessen hast.
+  Jede Spalte ist ein Cäsar-Zettel, und dein Brecher wollte dafür 20
+  bis 30 Buchstaben. Hier müssen \emph{alle} Spalten gelingen, und
+  vorher muss noch die Länge stimmen.
+
+\item Sie werden das Schlüsselwort länger machen. Am Ende ist es so
+  lang wie der Brief. Dann besteht jede Spalte aus einem einzigen
+  Buchstaben, es wiederholt sich nichts, und es gibt nichts mehr zu
+  zählen. Wenn der Schlüssel außerdem zufällig ist und nie ein zweites
+  Mal benutzt wird, lässt sich sogar beweisen, dass niemand diese
+  Chiffre brechen kann. Darauf kommen wir am dritten Besuchstag zurück,
+  samt dem Haken an der Sache.
+
+\item Fast alle Fehlschläge haben ein Schlüsselwort mit einem doppelten
+  Buchstaben, etwa \texttt{RSS} oder \texttt{OHH}, und gefunden wird
+  ein einzelner Buchstabe: Der Angriff hält die Länge für 1.
+
+  Der Grund ist die Schwelle. Bei so einem Wort haben zwei von drei
+  Spalten dieselbe Verschiebung. Greifst du zweimal in den Sack, dann
+  erwischst du mit der Wahrscheinlichkeit
+  $\tfrac23 \cdot \tfrac23 + \tfrac13 \cdot \tfrac13 = \tfrac59$ zwei
+  Buchstaben mit gleicher Verschiebung. Der Index des unzerlegten Texts
+  ist deshalb etwa $\tfrac59 \cdot 7{,}6 + \tfrac49 \cdot 3{,}8 \approx
+  5{,}9$ (gemessen: \vgdoppeltindex). Das liegt genau an der Schwelle 6,
+  und in etwa einem Drittel dieser Fälle rutscht der Wert darüber.
+
+  Etwa jedes neunte zufällige Wort aus drei Buchstaben hat einen
+  doppelten; ein Drittel davon sind die fehlenden Prozent. Probiere
+  aus, was eine Schwelle von 6,5 ändert, bei langen und bei kurzen
+  Texten. Du wirst sehen, dass man sich hier etwas erkauft.
+\end{enumerate}
+
+\loesungzu{cBleistift}{Drei Fragen zum Mitnehmen}{Hinweise}
+
+\begin{enumerate}
+\item Der Kasiski-Test funktioniert weiter: Gleicher Klartext wird zu
+  gleichem Zwischentext, und der trifft an gleicher Stelle des
+  Schlüsselworts auf gleichen Geheimtext. Der Koinzidenzindex der
+  Spalten funktioniert auch, denn jede Spalte ist weiterhin ein Text in
+  einer einzigen Verkleidung, und Verkleidungen ändern den Index nicht.
+  Nur \texttt{caesar\_brechen} versagt: Die Spalten sind jetzt
+  Buchstabenersetzungen und keine Verschiebungen mehr. Verloren ist
+  trotzdem nichts. Alle fünf Spalten tragen dieselbe Verkleidung, nur
+  gegeneinander verschoben. Vergleicht man ihre Strichlisten, findet
+  man die Verschiebungen, und übrig bleibt eine einzige
+  Buchstabenersetzung wie am Vormittag.
+\item Er sagt nur, dass \emph{der Sprecher} von keinem weiß. Carroll
+  war ein kluger Mathematiker und lag trotzdem falsch. Vertrauen
+  verdient eine Chiffre erst, wenn sie veröffentlicht ist und viele
+  Leute lange vergeblich versucht haben, sie zu brechen. Das ist
+  Kerckhoffs' Prinzip, von der anderen Seite gesehen.
+\item Das ist die Idee des nächsten Besuchstags.
+\end{enumerate}
+
+\loesungzu{cAngriff}{Rätsel zum Mitnehmen}{Der zweite Brief}
+
+Der Koinzidenzindex nach Spalten springt bei der Länge
+\vgraetselwortlaenge{} auf \vgraetselindexsieben\,\% (und bei 14 noch
+einmal); bei allen anderen Längen bleibt er unter
+\vgraetselindexsonst. \texttt{vigenere\_knacken} liefert das
+Schlüsselwort \texttt{\vgraetselwort}.
+
+\begin{quote}\small\ttfamily\raggedright
+\vgraetselklartext
+\end{quote}
+
+Falls du dich wunderst, warum der unzerlegte Brief mit
+\vgraetselindex\,\% einen höheren Index hat als der erste
+(\vgindexgeheim): Im Schlüsselwort stehen nur
+\vgraetselverschiedene{} verschiedene Buchstaben. Drei der sieben
+Spalten teilen sich das E, zwei das T. Du kennst den Effekt aus
+Angriff~3\,(d).

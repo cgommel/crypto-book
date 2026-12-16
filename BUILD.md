@@ -1,6 +1,6 @@
 ---
-stand: bce1b3e
-datum: 2026-12-14
+stand: 79b36be
+datum: 2026-12-16
 ---
 
 # Buch aus den Quellen bauen
@@ -13,6 +13,7 @@ stammt aus dem Schwesterprojekt `redundancy-book`.
 
 ```bash
 make             # Hauptbuch nach pdf/alice-und-bob-im-chiffrenland.pdf
+make auszuege    # Einführung und jede Etappe einzeln nach pdf/chiffrenland-*.pdf
 make test-code   # prüft die Python-Snippets syntaktisch
 make clean       # entfernt build/latex/ und pdf/
 ```
@@ -177,7 +178,10 @@ leeres Diagramm, Vergleichsprofil, Rechenkästchen) stehen im Kopf der Datei.
 
 ```bash
 python3 latex/scripts/etappe1_material.py   # prüft die Statistik, schreibt abbildungen/etappe1/
+python3 latex/scripts/etappe2_material.py   # prüft Kennzahl und Trefferquoten, schreibt abbildungen/etappe2/
+python3 latex/scripts/etappe3_material.py   # prüft Briefe, Abstände, Indizes; schreibt abbildungen/etappe3/ und code/etappe3/*.txt (rund 25 s)
 cp latex/abbildungen/etappe1/chiffrat.txt latex/code/etappe1/
+make dateien                                # Kopien für Greta nach dateien/ (im Buch verlinkt)
 ```
 
 Das Skript ist die einzige Quelle für Klartext, Schlüssel und Geheimtext.

@@ -1,0 +1,430 @@
+% =============================================================
+% Anhang zu Etappe 3 — Werkstattbögen:
+%   0. Übersichtsseite (rechte Seite, Kapitelkopf)
+%   1. DOPPELSEITE „Die Antwort von Alice und Bob“: links der Brief mit
+%      den markierten Wiederholungen, rechts das Protokoll zu Angriff 1
+%      und 2 und zu Python-Einheit 3. Plätze ablesen und Abstände
+%      eintragen geht nur, wenn beides aufgeschlagen nebeneinanderliegt.
+%   2. DOPPELSEITE: links Vigenère-Quadrat und Schreibraster
+%      (Bleistift-Übung 1; Quadrat und Raster braucht man gleichzeitig),
+%      rechts das Rätsel zum Mitnehmen.
+%   3. Messbogen zu Angriff 3 mit Rechenkästchen (linke Seite)
+%   4. Forschungsauftrag „Auf der Spur der Enigma“: ein Blatt, Vorder-
+%      und Rückseite, zum Mitnehmen bis zum nächsten Besuchstag.
+%
+% Alle Texte und Zahlen kommen aus latex/scripts/etappe3_material.py
+% (abbildungen/etappe3/*.tex; werte.tex hat das Kapitel schon geladen).
+% =============================================================
+
+\chapter*{Werkstattbögen zu Etappe 3}
+\addcontentsline{toc}{chapter}{Werkstattbögen zu Etappe 3}
+\markboth{Werkstattbögen zu Etappe 3}{Werkstattbögen zu Etappe 3}
+
+\begin{auftakt}{So benutzt du die Bögen}
+Am Nachmittag wechselst du oft zwischen Bleistift und Tastatur. Die
+Bögen halten fest, was du herausfindest, in der Reihenfolge, in der du
+es brauchst. Nur Bleistift-Übung~1 steht hinter dem Brief, damit der
+Brief und sein Protokoll nebeneinanderliegen können.
+\end{auftakt}
+
+\begin{lernziele}{Was hier liegt}
+\item \textbf{Die Antwort von Alice und Bob} — eine Doppelseite für
+  Angriff~1 und~2. Links steht der Brief mit den markierten
+  Wiederholungen, rechts das Protokoll für Abstände, Teiler,
+  Koinzidenzindex und Schlüsselwort.
+\item \textbf{Das Quadrat und das Schlüsselwort} — das
+  Vigenère-Quadrat und die Raster zu Bleistift-Übung~1.
+\item \textbf{Rätsel zum Mitnehmen} — der zweite Brief, gegenüber dem
+  Quadrat.
+\item \textbf{Messbogen} — die Tabelle zu Angriff~3 und Rechenkästchen
+  für Bleistift-Übung~2.
+\item \textbf{Auf der Spur der Enigma} — dein Forschungsauftrag bis zum
+  nächsten Besuchstag, ein Blatt mit Vorder- und Rückseite.
+\end{lernziele}
+
+\material{Bleistift, Radiergummi, die Chiffrierscheibe aus Etappe~1.}
+
+% --- Bausteine nur für diese Bögen ---
+% \dreizeiler{Liste}{Zeile 1}{Zeile 2}{Zeile 3}: Schreibraster mit drei
+% Zeilen. Die erste Zeile ist vorgedruckt (Liste, "-" = Wortlücke), die
+% beiden anderen sind leere Kästchen.
+\newcommand{\dreizeiler}[4]{%
+  \begin{tikzpicture}[x=5.2mm, y=1mm]
+    \node[font=\sffamily\footnotesize, anchor=base east] at (-0.3, 2.0) {#2};
+    \node[font=\sffamily\footnotesize, anchor=base east] at (-0.3, -4.9) {#3};
+    \node[font=\sffamily\footnotesize, anchor=base east] at (-0.3, -12.4) {#4};
+    \foreach \b [count=\i from 0] in #1 {
+      \ifdefstring{\b}{-}{}{%
+        \node[font=\ttfamily\bfseries\large, anchor=base] at (\i+0.5, 2.0) {\b};
+        \draw[black!40, line width=0.2mm] (\i+0.06, -7.5) rectangle (\i+0.94, -0.5);
+        \draw[black!55, line width=0.3mm] (\i+0.06, -15) rectangle (\i+0.94, -8);
+      }
+    }
+  \end{tikzpicture}}
+% \kaestchenreihe{Anzahl}: leere Kästchen für ein Schlüsselwort.
+\newcommand{\kaestchenreihe}[1]{%
+  \begin{tikzpicture}[x=8mm, y=8mm]
+    \foreach \i in {1,...,#1} {
+      \draw[black!55, line width=0.3mm] (\i-0.94, 0) rectangle (\i-0.06, 1);
+    }
+  \end{tikzpicture}}
+% \linien{Anzahl}: Schreiblinien fester Zahl.
+\newcommand{\linien}[1]{%
+  \foreach \i in {1,...,#1} {\par\vspace{8.2mm}{\color{gray}\hrule width \linewidth height 0.3pt}}\par}
+% \frage{Nummer}{Titel}{Text}: eine Forschungsfrage.
+\newcommand{\frage}[3]{%
+  \par\vspace{4.5mm}\noindent
+  {\rmfamily\bfseries\large\color{cTinte}#1\enspace #2}\par\vspace{1mm}
+  \noindent{#3\par}}
+
+% =============================================================
+% 1. Doppelseite: Brief und Protokoll
+% =============================================================
+\begin{werkstattbogen}{cAngriff}{Werkstattbogen · Etappe 3}%
+  {Angriff 1 und 2 · Die Antwort von Alice und Bob}
+\gdef\rasterfarbe{cAngriff}
+\werktitel{Die Antwort von Alice und Bob}
+
+\begin{auftrag}
+\textbf{Dein Auftrag.} Dieser Brief hat \vgbrieflaenge{} Buchstaben und
+keine Wortlücken. Markiert sind \vggruppenzahl{} Buchstabengruppen, die
+doppelt vorkommen; gleiche Gruppen tragen denselben Kennbuchstaben.
+Finde heraus, wie weit sie auseinanderliegen. Auf den Strichen unter
+den Buchstaben ist Platz für den Klartext, sobald du ihn kennst.
+\end{auftrag}
+
+\vspace{2mm}
+\noindent\hspace*{4mm}\input{abbildungen/etappe3/brief}
+\par\vspace{4mm}
+
+\werkresthoehe
+\begin{werkspalte}{84mm}
+  \begin{tippkasten}{So findest du einen Platz}
+    Links steht, der wievielte Buchstabe des Briefs eine Zeile
+    eröffnet. Über jeder Spalte steht, wie viel du dazuzählen musst.
+    Die Gruppe \textbf{a} in der ersten Zeile beginnt also am Platz
+    $1 + 24 = 25$.
+  \end{tippkasten}
+  \par\vspace{4mm}
+  \werkabschnitt{Das Schlüsselwort}
+  \vspace{1mm}
+  \kaestchenreihe{5}
+\end{werkspalte}\hfill
+\begin{werkspalte}{84mm}
+  \werkabschnitt{Dein Weg durch den Brief}
+  \begin{abhakliste}
+    \schritt{Angriff 1 (a) bis (d)}{Plätze, Abstände, Teiler}
+    \schritt{Angriff 1 (e) und (f)}{Python sucht alle Gruppen}
+    \schritt{Python-Einheit 3}{Koinzidenzindex der Spalten}
+    \schritt{Angriff 2 (a) bis (d)}{fünfmal Cäsar brechen}
+    \schritt{Angriff 2 (e)}{zehn Buchstaben von Hand}
+    \schritt{Angriff 2 (f) und (g)}{Abkürzung, alles zusammen}
+  \end{abhakliste}
+\end{werkspalte}
+
+\clearpage
+
+% --- Rechte Seite: Protokoll ---
+\werktitel{Protokoll}
+
+\werkabschnitt{Angriff 1 (a) und (b): Abstände und ihre Teiler}
+{\small Kreuze rechts an, durch welche der Zahlen 2 bis 10 sich der Abstand teilen lässt.\par}
+\vspace{1.5mm}
+{\small\renewcommand{\arraystretch}{1.55}\setlength{\tabcolsep}{1.3mm}%
+\noindent\input{abbildungen/etappe3/kasiski-bogen}\par}
+\vspace{4mm}
+
+{\small
+\noindent\textbf{(c)} Das Schlüsselwort hat vermutlich\enspace\rule[-1mm]{12mm}{0.3pt}\enspace
+Buchstaben. Aus der Reihe tanzt Gruppe\enspace\rule[-1mm]{12mm}{0.3pt}.\par\vspace{4.5mm}
+\noindent\textbf{(d)} Paare von Stellen:\enspace\rule[-1mm]{24mm}{0.3pt}\quad
+zufällige Dreier:\enspace\rule[-1mm]{16mm}{0.3pt}\quad
+zufällige Vierer:\enspace\rule[-1mm]{16mm}{0.3pt}\par}
+\vspace{5mm}
+
+\werkabschnitt{Angriff 1 (e): Python findet\enspace\rule[-1mm]{12mm}{0.3pt}\enspace Abstände zwischen Dreiergruppen. Davon sind teilbar durch …}
+\vspace{1mm}
+{\small\renewcommand{\arraystretch}{1.5}%
+\noindent\begin{tabular}{@{}l|*{11}{p{8.2mm}|}@{}}
+  \footnotesize Teiler & \centering 2 & \centering 3 & \centering 4 & \centering 5 & \centering 6 & \centering 7 & \centering 8 & \centering 9 & \centering 10 & \centering 11 & \centering\arraybackslash 12 \\ \hline
+  \footnotesize Anzahl & & & & & & & & & & & \\ \hline
+\end{tabular}\par}
+\vspace{5mm}
+
+\werkresthoehe
+\begin{werkspalte}{62mm}
+  \werkabschnitt{Python-Einheit 3: Index in Prozent}
+  \vspace{1mm}
+  {\small\renewcommand{\arraystretch}{1.5}%
+  \begin{tabular}{@{}p{38mm}|p{18mm}|@{}}
+    \footnotesize\datei{prosa.txt} & \\ \hline
+    \footnotesize\datei{prosa.txt} mit Cäsar & \\ \hline
+    \footnotesize Brief vom Vormittag & \\ \hline
+    \footnotesize der neue Brief & \\ \hline
+  \end{tabular}\par}
+  \vspace{4mm}
+  \begin{tippkasten}[fontupper=\footnotesize]{Deine Messlatte}
+    \raggedright
+    Deutsch \vgindexdeutsch\,\%, Buchstabensalat \vgindexzufall\,\%.
+    Es sind dieselben beiden Zahlen wie bei den Deutschpunkten.
+  \end{tippkasten}
+  \par\vspace{5mm}
+  \werkabschnitt{Angriff 2: fünf Spalten}
+  \vspace{1mm}
+  {\small\renewcommand{\arraystretch}{1.5}\setlength{\tabcolsep}{1.4mm}%
+  \begin{tabular}{@{}l|p{20mm}|p{15mm}|@{}}
+    & \footnotesize \texttt{caesar\_\allowbreak brechen} sagt & \footnotesize Schlüssel\-buchstabe \\ \hline
+    \footnotesize\texttt{brief[0::5]} & & \\ \hline
+    \footnotesize\texttt{brief[1::5]} & & \\ \hline
+    \footnotesize\texttt{brief[2::5]} & & \\ \hline
+    \footnotesize\texttt{brief[3::5]} & & \\ \hline
+    \footnotesize\texttt{brief[4::5]} & & \\ \hline
+  \end{tabular}\par}
+\end{werkspalte}\hfill
+\begin{werkspalte}{106mm}
+  \werkabschnitt{Aufgabe 3.3: Koinzidenzindex nach Spalten}
+  {\small Trage die zwölf Werte in Prozent ein und zeichne die Balken.\par}
+  \vspace{2mm}
+  \begin{tikzpicture}[x=7.9mm, y=7.3mm]
+    % Wertezeile über dem Diagramm
+    \foreach \n in {1,...,12} {
+      \draw[black!55, line width=0.25mm] (\n-0.5, 9.4) rectangle (\n+0.5, 10.3);
+    }
+    \node[font=\sffamily\scriptsize, anchor=east, inner sep=1.5pt] at (0.5, 9.85) {Index};
+    \draw[step=1, gray!30, very thin, xstep=1, ystep=0.5, xshift=-3.95mm] (1,0) grid (13,9);
+    \foreach \y in {0,...,9} {
+      \draw[gray!75, thin] (0.5,\y) -- (12.5,\y);
+      \node[font=\sffamily\scriptsize, anchor=east, inner sep=1.5pt] at (0.5,\y) {\y};
+    }
+    \foreach \n in {1,...,12} {
+      \node[font=\sffamily\bfseries\footnotesize, anchor=north, inner sep=2pt] at (\n,0) {\n};
+    }
+    \draw[line width=0.25mm] (0.5,0) -- (12.5,0);
+    \node[font=\sffamily\scriptsize, anchor=north east, inner sep=1pt] at (12.5,-0.55) {angenommene Länge des Schlüsselworts};
+  \end{tikzpicture}
+  \par\vspace{6mm}
+  \werkabschnitt{Aufgabe 3.4: Warum zwei Längen?}
+  \schreiblinien
+\end{werkspalte}
+\end{werkstattbogen}
+
+% =============================================================
+% 2. Doppelseite: Quadrat und Schreibraster | Rätsel zum Mitnehmen
+% =============================================================
+\begin{werkstattbogen}{cBleistift}{Werkstattbogen · Etappe 3}%
+  {Das Quadrat und das Schlüsselwort · Rätsel zum Mitnehmen}
+\gdef\rasterfarbe{cBleistift}
+\werktitel{Bleistift-Übung 1: Das Quadrat und das Schlüsselwort}
+
+\begin{werkspalte}[131mm]{134mm}
+  \input{abbildungen/etappe3/quadrat}
+\end{werkspalte}\hfill
+\begin{werkspalte}[131mm]{37mm}
+  \begin{auftrag}
+  \small\raggedright
+  \textbf{Dein Auftrag.} Schreibe das Schlüsselwort unter den Text,
+  immer wieder von vorn. Lücken bekommen keinen Schlüsselbuchstaben.
+  \end{auftrag}
+  \begin{tippkasten}[fontupper=\footnotesize]{Verschlüsseln}
+    \raggedright
+    Geh in die Zeile des Schlüsselbuchstabens und in die Spalte des
+    Klartextbuchstabens. Wo sie sich kreuzen, steht der
+    Geheimbuchstabe.
+  \end{tippkasten}
+  \par\vspace{4mm}
+  \begin{tippkasten}[fontupper=\footnotesize]{Entschlüsseln}
+    \raggedright
+    Geh in die Zeile des Schlüsselbuchstabens und suche dort den
+    Geheimbuchstaben. Über ihm, in der Kopfzeile, steht der
+    Klartextbuchstabe.
+  \end{tippkasten}
+  \par\vspace{4mm}
+  \begin{tippkasten}[fontupper=\footnotesize]{Mit der Scheibe}
+    \raggedright
+    Schlüsselbuchstabe innen unter das äußere A drehen. Außen Klartext,
+    innen Geheimtext.
+  \end{tippkasten}
+\end{werkspalte}
+\par\vspace{5mm}
+
+\werkabschnitt{(a) Verschlüsseln mit \texttt{\vgbleiwort}}
+\vspace{1mm}
+\noindent\dreizeiler{\vgbleizellen}{Klartext}{Schlüssel}{Geheimtext}
+\par\vspace{5mm}
+\werkabschnitt{(c) Entschlüsseln mit \texttt{\vgbleiwort}}
+\vspace{1mm}
+\noindent\dreizeiler{\vgantwortzellen}{Geheimtext}{Schlüssel}{Klartext}
+\par\vspace{5mm}
+\werkabschnitt{(f) Ein sehr alter Geheimtext, Schlüsselwort \texttt{\vgcarrollwort}}
+\vspace{1mm}
+\noindent\dreizeiler{\vgcarrollzellen}{Geheimtext}{Schlüssel}{Klartext}
+
+\clearpage
+
+% --- Rechte Seite: Rätsel zum Mitnehmen ---
+\werktitel{Rätsel zum Mitnehmen}
+
+\begin{auftrag}
+\textbf{Dein Auftrag.} Ein zweiter Brief von Alice und Bob mit
+\vgraetsellaenge{} Buchstaben und einem neuen Schlüsselwort. Du findest
+ihn auch in der Datei \datei{raetsel.txt}. Wie lang das Schlüsselwort
+ist, musst du selbst herausfinden. Es ist etwas, wofür der Hutmacher
+immer Zeit hat.
+\end{auftrag}
+
+\vspace{2mm}
+\noindent\hspace*{4mm}\input{abbildungen/etappe3/raetsel}
+\par\vspace{4mm}
+
+\werkabschnitt{Koinzidenzindex nach Spalten}
+\vspace{1mm}
+{\small\renewcommand{\arraystretch}{1.5}%
+\noindent\begin{tabular}{@{}l|*{12}{p{8.6mm}|}@{}}
+  \footnotesize Länge & \centering 1 & \centering 2 & \centering 3 & \centering 4 & \centering 5 & \centering 6 & \centering 7 & \centering 8 & \centering 9 & \centering 10 & \centering 11 & \centering\arraybackslash 12 \\ \hline
+  \footnotesize Index & & & & & & & & & & & & \\ \hline
+\end{tabular}\par}
+\vspace{5mm}
+\werkabschnitt{Das Schlüsselwort (nicht jedes Kästchen wird gebraucht)}
+\vspace{1mm}
+\kaestchenreihe{12}
+\par\vspace{4mm}
+\werkabschnitt{Was Alice und Bob ankündigen}
+\werkresthoehe
+\noindent\begin{werkspalte}{\linewidth}
+  \schreiblinien
+\end{werkspalte}
+\end{werkstattbogen}
+
+% =============================================================
+% 3. Messbogen (linke Seite)
+% =============================================================
+\begin{werkstattbogen}[seiten=1, beginn=links]{cAngriff}{Werkstattbogen · Etappe 3}{Messbogen}
+\werktitel{Angriff 3: Wie viel Text braucht die Katze?}
+
+\begin{auftrag}
+\textbf{Dein Auftrag.} Trage ein, wie oft dein Angriff das ganze
+Schlüsselwort findet. Unten ist Platz für Nebenrechnungen, auch für
+Bleistift-Übung~2.
+\end{auftrag}
+
+\werkabschnitt{(a) Trefferquoten in Prozent}
+\vspace{1mm}
+{\small\renewcommand{\arraystretch}{1.9}%
+\noindent\begin{tabular}{@{}p{38mm}|p{26mm}|p{26mm}|p{26mm}|p{26mm}|@{}}
+  \footnotesize Buchstaben im Text & \footnotesize Schlüsselwort mit 3 & \footnotesize mit 5 & \footnotesize mit 7 & \footnotesize mit 9 Buchstaben \\ \hline
+  100 & & & & \\ \hline
+  200 & & & & \\ \hline
+  300 & & & & \\ \hline
+  500 & & & & \\ \hline
+\end{tabular}\par}
+\vspace{5mm}
+
+{\small
+\noindent\textbf{(b)} Für eine Trefferquote nahe 100\,\% braucht der Angriff
+etwa\enspace\rule[-1mm]{16mm}{0.3pt}\enspace Buchstaben Text pro Buchstabe
+des Schlüsselworts.\par\vspace{5mm}
+\noindent\textbf{(c)} An diesem Schlüsselwort scheitert der Angriff immer:\par}
+\linien{2}
+\vspace{5mm}
+
+\werkabschnitt{(d) Schlüsselwörter mit drei Buchstaben, an denen der Angriff scheitert}
+\vspace{1mm}
+{\small\renewcommand{\arraystretch}{1.5}%
+\noindent\begin{tabular}{@{}l|*{8}{p{14mm}|}@{}}
+  \footnotesize Schlüsselwort & & & & & & & & \\ \hline
+  \footnotesize gefunden & & & & & & & & \\ \hline
+\end{tabular}\par}
+\vspace{5mm}
+
+\werkabschnitt{Platz für Nebenrechnungen}
+\vspace{1mm}
+\rechenkaros
+\end{werkstattbogen}
+
+% =============================================================
+% 4. Forschungsauftrag Enigma (ein Blatt: Vorder- und Rückseite)
+% =============================================================
+\begin{werkstattbogen}[seiten=2, beginn=rechts]{cTinte}{Werkstattbogen · Etappe 3}%
+  {Bis zum nächsten Besuchstag · Auf der Spur der Enigma}
+\werktitel{Auf der Spur der Enigma}
+
+\begin{auftrag}
+\textbf{Dein Forschungsauftrag bis zum nächsten Besuchstag.} Beim
+nächsten Mal baust du eine Chiffriermaschine nach und brichst sie. Sie
+heißt Enigma. Finde vorher heraus, was es mit ihr auf sich hat. Die
+Antworten stehen in keinem Lösungsteil: Du bringst sie mit, und wir
+brauchen sie.
+\end{auftrag}
+
+\begin{tippkasten}{Wie man forscht}
+Ein Lexikonartikel im Internet ist ein guter Anfang und ein schlechtes
+Ende. Suche zu jeder Antwort eine zweite Quelle, etwa ein Buch aus der
+Bücherei oder die Seite eines Museums, und schreibe dazu, woher du sie
+hast. Wenn zwei Quellen einander widersprechen, notiere beide. Das ist
+dann kein Fehler, sondern ein Fund.
+\end{tippkasten}
+
+\frage{1}{Die Maschine}{Wer hat die Enigma erfunden, und wann? Für wen
+war sie zuerst gedacht, und wer hat sie später vor allem benutzt?}
+\linien{3}
+
+\frage{2}{Der Aufbau}{Zeichne den Weg des Stroms von der gedrückten
+Taste bis zur leuchtenden Lampe. Deine Skizze soll diese Teile zeigen
+und beschriften: Tastatur, Steckerbrett, Walzen, Umkehrwalze,
+Lampenfeld.}
+\par\vspace{2mm}
+\noindent\begin{tikzpicture}[x=1mm, y=1mm]
+  \draw[black!45, line width=0.3mm] (0,0) rectangle (173.4,72);
+\end{tikzpicture}
+
+\frage{3}{Die Drehung}{Was geschieht mit den Walzen, wenn man eine
+Taste drückt? Dein Schlüsselwort \texttt{\vgwort} hat sich nach
+\vgwortlaenge{} Buchstaben wiederholt. Nach wie vielen Buchstaben steht
+eine Enigma mit drei Walzen wieder so wie am Anfang? Was hieße das für
+deinen Angriff aus Etappe~3?}
+\vspace{1mm}
+\werkresthoehe
+\noindent\begin{werkspalte}{\linewidth}
+  \schreiblinien
+\end{werkspalte}
+
+\clearpage
+
+\frage{4}{Der Schlüssel}{Was mussten Sender und Empfänger an ihrer
+Maschine gleich einstellen, bevor sie einander schreiben konnten? Wie
+erfuhren beide davon? Die Gegner kannten den Aufbau der Maschine
+genau. Warum war sie damit noch nicht gebrochen? Erinnere dich an das
+Prinzip von Kerckhoffs aus Etappe~1.}
+\linien{5}
+
+\frage{5}{Die Schwäche}{Eine Enigma verschlüsselt niemals einen
+Buchstaben zu sich selbst: Aus einem A wird alles Mögliche, nur kein A.
+Welches Bauteil ist daran schuld? Überlege mit dem, was du heute in
+Angriff~2\,(f) erlebt hast: Wie kann eine Angreiferin das ausnutzen,
+wenn sie ein Wort errät, das im Klartext vorkommt?}
+\linien{5}
+
+\frage{6}{Die Menschen}{Wer hat die Enigma zuerst gebrochen, in welchem
+Land und in welchem Jahr? Die meisten Leute nennen hier den falschen
+Namen. Was war Bletchley Park, und wer hat dort gearbeitet? Was war die
+„Bombe“?}
+\linien{5}
+
+\frage{7}{Zum Ausprobieren}{Im Internet gibt es Enigma-Simulatoren, die
+im Browser laufen. Stell einen so ein: Modell Enigma~I, Walzen I, II
+und III (von links nach rechts), Umkehrwalze~B, alle Ringe auf A (das
+heißt manchmal 01), Walzenstellung AAA, keine Stecker. Tippe fünfmal
+das A und schreibe auf, was aufleuchtet. Stell die Walzen zurück auf
+AAA und tippe dein Ergebnis ein. Was kommt heraus?}
+\par\vspace{3mm}
+{\small\noindent AAAAA wird zu\enspace\raisebox{-2.6mm}{\kaestchenreihe{5}}\qquad
+und das wird wieder zu\enspace\raisebox{-2.6mm}{\kaestchenreihe{5}}\par}
+\vspace{3mm}
+{\small\noindent Heb dieses Blatt gut auf. Die Enigma, die du in Python
+baust, muss genau dasselbe ausgeben.\par}
+\vspace{1mm}
+\werkresthoehe
+\noindent\begin{werkspalte}{\linewidth}
+  \schreiblinien
+\end{werkspalte}
+\end{werkstattbogen}

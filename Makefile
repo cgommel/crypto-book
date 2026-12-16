@@ -20,14 +20,17 @@ BUILD_DIR  := build/latex
 PDF_DIR    := pdf
 HAUPTBUCH  := alice-und-bob-im-chiffrenland
 
-.PHONY: all alles buch gitinfo clean shell test-code container container-clean
+# Auszüge zum Einzeldruck: je ein Master latex/<name>.tex über auszug-rumpf.tex.
+AUSZUEGE   := chiffrenland-einfuehrung chiffrenland-etappe1 chiffrenland-etappe2 chiffrenland-etappe3
+
+.PHONY: all alles buch auszuege $(AUSZUEGE) gitinfo clean shell test-code dateien container container-clean
 
 all: buch
 
 # `make alles` baut jedes PDF, das CI und Release hochladen. Im Moment ist
 # das nur das Hauptbuch; Auszüge pro Besuchstag und Werkstattbögen kommen
 # hier dazu, sobald es sie gibt.
-alles: buch
+alles: buch auszuege
 
 # --- Hauptbuch -------------------------------------------------------
 # latexmk gibt beim Cold-Start einen non-zero Exit-Code zurück, obwohl
@@ -50,6 +53,22 @@ buch: test-code gitinfo
 	@grep -E "(Bastel|Werkstatt)bogen ok" $(BUILD_DIR)/$(HAUPTBUCH).log || true
 	@test -f $(PDF_DIR)/$(HAUPTBUCH).pdf && echo "OK $(PDF_DIR)/$(HAUPTBUCH).pdf"
 
+# --- Auszüge ---------------------------------------------------------
+# `make auszuege` baut Einführung und jede Etappe als eigenes PDF. Die
+# Bogenprüfung läuft für jedes PDF einzeln, weil die Seitenlage (links/rechts,
+# Vorder-/Rückseite) vom jeweiligen PDF abhängt, nicht vom Buch.
+auszuege: $(AUSZUEGE)
+
+$(AUSZUEGE): test-code gitinfo
+	mkdir -p $(BUILD_DIR)/kapitel $(PDF_DIR) $(LATEX_DIR)/.snippets
+	-cd $(LATEX_DIR) && latexmk -f $@.tex
+	@cp $(BUILD_DIR)/$@.pdf $(PDF_DIR)/
+	@if grep -qE "(Bastel|Werkstatt)bogen-Fehler" $(BUILD_DIR)/$@.log; then \
+	    grep -E "(Bastel|Werkstatt)bogen-Fehler" $(BUILD_DIR)/$@.log; \
+	    echo "FEHLER: Ein Bogen passt in $@ nicht auf sein Blatt."; exit 1; fi
+	@grep -E "(Bastel|Werkstatt)bogen ok" $(BUILD_DIR)/$@.log || true
+	@test -f $(PDF_DIR)/$@.pdf && echo "OK $(PDF_DIR)/$@.pdf"
+
 # --- Code-Sanity ----------------------------------------------------
 # Syntaxprüfung aller Python-Snippets vor dem LaTeX-Build.
 # -B unterdrückt das Schreiben von .pyc-Dateien.
@@ -57,6 +76,16 @@ test-code:
 	@find $(CODE_DIR) -name "*.py" -type f -print0 \
 	    | xargs -0 -I {} python3 -B -m py_compile {}
 	@echo "OK Alle Python-Snippets syntaktisch sauber"
+	@python3 $(LATEX_DIR)/scripts/dateien_abgleich.py --pruefen
+
+# --- Dateien für Greta ----------------------------------------------
+# dateien/ ist die Download-Seite (GitHub Pages, .github/workflows/pages.yml):
+# Material für die Arbeit und, getrennt davon, Musterlösungen des Codes.
+# Beides sind Kopien aus latex/code/. Nach jedem Lauf eines Materialskripts
+# und nach jeder Änderung an einer Python-Datei aufrufen; test-code bricht
+# ab, wenn die Kopien veraltet sind oder auf der Seite ein Link fehlt.
+dateien:
+	@python3 $(LATEX_DIR)/scripts/dateien_abgleich.py
 
 clean:
 	cd $(LATEX_DIR) && latexmk -C
