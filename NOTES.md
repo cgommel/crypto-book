@@ -302,3 +302,49 @@ stimmt nur, wenn ab Seite 1 doppelseitig gedruckt wird (lange Kante).
 
 Die Lösungen stecken im selben PDF wie die Etappe. Wer sie Greta nicht
 mitgeben will, druckt nur bis zur Seite vor „Lösungen“.
+
+## 2026-12-16 — Etappe 3 durchgerechnet (noch kein Kapiteltext)
+
+Branch `feature/etappe3`. Besuchstag 1, Nachmittag: Vigenère bauen und
+brechen. Vorversuch mit Entwurf des Briefs: `latex/scripts/entwurf/etappe3_vorversuch.py`
+(wird zum Materialskript, sobald die Gliederung steht).
+
+### Zahlen
+
+- **Koinzidenzindex:** Deutsch 7,6 %, Zufall 3,8 %. Das sind dieselben beiden
+  Zahlen wie die Messlatte der Deutschpunkte aus Etappe 2 (beides ist die
+  Summe der quadrierten Anteile) — Greta kennt sie schon.
+- **Briefentwurf:** 438 Buchstaben, Schlüsselwort RAUPE. Häufigster
+  Geheimbuchstabe 7,1 % (statt 17 % für das E). Koinzidenzindex 4,4 %;
+  nach Spalten zerlegt bei Länge 5 und 10 jeweils 7,2 %, sonst 4,2 bis 4,5 %.
+- **Kasiski:** zwölf wiederholte Vierergruppen, Abstände 25, 40, 80, 200, 245,
+  265, 390 — alle durch 5 teilbar. Bei Dreiergruppen 33 von 40 Abständen.
+- **Spaltenbruch:** `caesar_brechen` aus Etappe 2 liefert je Spalte R, A, U, P, E.
+- **Wie viel Text braucht der Angriff** (ganzer Schlüssel richtig, Länge per
+  Koinzidenzindex, 400 Versuche): bei 100 Buchstaben 77 % (Schlüssellänge 3),
+  51 % (5), 16 % (7), 5 % (9); bei 200: 94 / 96 / 69 / 51 %; bei 300:
+  95 / 99 / 94 / 77 %; bei 500: 95 / 100 / 100 / 98 %.
+- **Carroll:** Schlüsselwort VIGILANCE, Klartext MEET ME ON TUESDAY EVENING AT
+  SEVEN ergibt nachgerechnet HMKBXEBPXPMYLLYRXIIQTOLTFGZZV. Dass das Carrolls
+  eigenes Beispiel von 1868 ist, stammt aus dem Gedächtnis und ist vor dem
+  Druck an der Quelle zu prüfen.
+
+### Gliederung (Vorschlag, wartet auf Christophs OK)
+
+1. Wiedereinstieg: der neue Brief, der Brecher aus Etappe 2 liefert Salat,
+   die Rangliste ist flach.
+2. Vigenère bauen: Chiffrierscheibe plus Schlüsselwort, Bleistift; Carrolls
+   Chiffre als dieselbe Idee.
+3. Python: `vigenere`.
+4. Angriff, Teil 1, Bleistift: Schlüssellänge nach Kasiski auf dem
+   Werkstattbogen (Doppelseite: Brief links, Abstände rechts).
+5. Angriff, Teil 1, Python: Koinzidenzindex, Messlatte 7,6 / 3,8 kehrt zurück.
+6. Angriff, Teil 2: Jede Spalte ist ein Cäsar; `caesar_brechen` je Spalte, das
+   Schlüsselwort erscheint.
+7. Messen: Wie viel Text braucht der Angriff je Schlüssellänge? Lehre: Ein
+   Schlüssel so lang wie der Text wäre nicht mehr zu brechen — Ausblick.
+8. Rätsel zum Mitnehmen: zweiter Brief, Schlüsselwort TEEZEIT (Länge 7),
+   ohne Wortlücken.
+
+Danach ist Besuchstag 1 vollständig; laut Inhaltsplan folgt Besuchstag 2
+(Enigma) als Etappen 4 bis 6.
