@@ -1,14 +1,22 @@
 name: release
 
-# Bei einem Tag der Form v* wird das Buch gebaut und als GitHub-Release
-# veröffentlicht. Beispiel:
+# Jeder Push auf master (also jeder Merge von develop) erzeugt eine
+# GitHub-Release mit allen PDFs als Assets: Gesamtbuch und Einzelhefte.
+# Der Tag entsteht dabei von selbst aus Commit-Datum und Kurz-Hash, zum
+# Beispiel v2026.12.16-3d753ee; im Impressum steht "master" mit dem Commit.
+# Die jeweils neueste Fassung hat feste Adressen:
+#   https://github.com/cgommel/crypto-book/releases/latest
+#   .../releases/latest/download/chiffrenland-etappe3.pdf
+#
+# Daneben geht es weiter von Hand, für benannte Fassungen:
 #   git tag v2026.12.14
 #   git push origin v2026.12.14
-# -> erzeugt die Release "v2026.12.14" mit allen PDFs als Assets.
-# Im Impressum steht dann der Tag-Name an der Stelle des Branches.
+# -> erzeugt die Release "v2026.12.14"; im Impressum steht dann der
+# Tag-Name an der Stelle des Branches.
 
 on:
   push:
+    branches: ["master"]
     tags:
       - "v*"
   workflow_dispatch:
@@ -27,6 +35,23 @@ jobs:
     steps:
       - name: Repo auschecken
         uses: actions/checkout@v6
+
+      # Tag-Name festlegen: von Hand vorgegeben, der gepushte Tag selbst
+      # oder (Push auf master) aus Commit-Datum und Kurz-Hash gebildet.
+      - name: Tag-Namen bestimmen
+        id: tag
+        env:
+          EINGABE: ${{ github.event.inputs.tag }}
+        run: |
+          if [ -n "$EINGABE" ]; then
+            name="$EINGABE"
+          elif [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            name="$GITHUB_REF_NAME"
+          else
+            name="v$(git log -1 --format=%cd --date=format:%Y.%m.%d)-$(git rev-parse --short=7 HEAD)"
+          fi
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "Release-Tag: $name"
 
       # Im Build-Image gibt es kein git: Branch und Commit fürs Impressum
       # hier auf dem Runner festhalten, der Container übernimmt die Datei.
@@ -57,7 +82,8 @@ jobs:
       - name: Release erstellen mit allen PDFs als Assets
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ github.event.inputs.tag || github.ref_name }}
-          name: ${{ github.event.inputs.tag || github.ref_name }}
+          tag_name: ${{ steps.tag.outputs.name }}
+          name: ${{ steps.tag.outputs.name }}
+          target_commitish: ${{ github.sha }}
           generate_release_notes: true
           files: pdf/*.pdf
