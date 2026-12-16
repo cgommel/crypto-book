@@ -331,22 +331,60 @@ brechen. Vorversuch mit Entwurf des Briefs: `latex/scripts/entwurf/etappe3_vorve
   Schlüsselwort sei das Entziffern „impossible“; das Wort „unbreakable“
   steht nicht im Text.
 
-### Gliederung (Vorschlag, wartet auf Christophs OK)
+## 2026-12-16 — Etappe 3 geschrieben („Ein Grinsen ohne Katze“)
 
-1. Wiedereinstieg: der neue Brief, der Brecher aus Etappe 2 liefert Salat,
-   die Rangliste ist flach.
-2. Vigenère bauen: Chiffrierscheibe plus Schlüsselwort, Bleistift; Carrolls
-   Chiffre als dieselbe Idee.
-3. Python: `vigenere`.
-4. Angriff, Teil 1, Bleistift: Schlüssellänge nach Kasiski auf dem
-   Werkstattbogen (Doppelseite: Brief links, Abstände rechts).
-5. Angriff, Teil 1, Python: Koinzidenzindex, Messlatte 7,6 / 3,8 kehrt zurück.
-6. Angriff, Teil 2: Jede Spalte ist ein Cäsar; `caesar_brechen` je Spalte, das
-   Schlüsselwort erscheint.
-7. Messen: Wie viel Text braucht der Angriff je Schlüssellänge? Lehre: Ein
-   Schlüssel so lang wie der Text wäre nicht mehr zu brechen — Ausblick.
-8. Rätsel zum Mitnehmen: zweiter Brief, Schlüsselwort TEEZEIT (Länge 7),
-   ohne Wortlücken.
+Christoph: „wir probieren das mal aus, wenn es an einem Tag nicht fertig wird,
+kein Problem“. Damit ist Besuchstag 1 im Entwurf vollständig. Branch
+`feature/etappe3`, nicht gemergt, nicht gepusht.
 
-Danach ist Besuchstag 1 vollständig; laut Inhaltsplan folgt Besuchstag 2
-(Enigma) als Etappen 4 bis 6.
+**Aufbau:** Brief ohne Wortlücken (438 Buchstaben, Schlüsselwort RAUPE) →
+Brecher aus Etappe 2 scheitert → Vigenère von Hand (Quadrat oder Scheibe,
+Carrolls Beispiel) → `vigenere` in Python → Angriff 1: Kasiski von Hand an
+acht markierten Gruppen, danach alle Dreiergruppen in Python → Bleistift 2 und
+Python 3: Koinzidenzindex → Angriff 2: jede Spalte ein Cäsar, dazu die
+Abkürzung über den bekannten Briefanfang → Angriff 3 (Schnellspur):
+Trefferquoten messen → Rätsel zum Mitnehmen (TEEZEIT) → Forschungsauftrag
+Enigma.
+
+**Entscheidungen**
+
+- Wiederholungen sind vormarkiert (sieben echte, eine zufällige Dreiergruppe
+  als Ausreißer); das Suchen übernimmt danach Python. Gretas Aufgabe ist das
+  Schließen, nicht das Suchen.
+- Der Brief steht in Zeilen zu 35 Buchstaben: Vielfaches von 5 und 7, also
+  stehen bei beiden Briefen gleich verschlüsselte Buchstaben untereinander.
+  Platz eines Buchstabens = Zahl links + Zahl über der Spalte.
+- Der Koinzidenzindex ist Pflicht, die Trefferquoten sind Schnellspur.
+- Bekannter Klartext (LIEBE → RAUPE) ist als Brücke zur Enigma eingebaut.
+- Der Forschungsauftrag heißt „Bis zum nächsten Besuchstag“, nicht „über die
+  Weihnachtsferien“, damit das Blatt nicht an ein Datum gebunden ist. Er hat
+  bewusst keine Lösungen; Frage 7 lässt Greta an einem Simulator einen
+  Testwert erzeugen, den ihre Python-Enigma später treffen muss.
+- `\werkresthoehe` setzt jetzt `\nointerlineskip` (sonst rutschte eine Spalte
+  nach einem TikZ-Bild oder einer Textzeile auf die nächste Seite).
+
+**Bogenfolge im Anhang:** Übersicht · Doppelseite Brief/Protokoll ·
+Doppelseite Quadrat/Rätsel · Messbogen (links) · Enigma-Blatt (Vorder- und
+Rückseite). Kein Füllblatt. Einzel-PDF `pdf/chiffrenland-etappe3.pdf`, 28
+Seiten.
+
+**Geprüft:** `etappe3_material.py` endet mit 70 „ok“; `make alles` baut alle
+fünf PDFs ohne LaTeX-Fehler, Bogenprüfung für Buch und Einzel-PDF bestanden;
+Seiten am Bildschirm angesehen.
+
+**Nicht geprüft**
+
+- Kein Ausdruck. Schreibzeilen im Brief sind 4,7 mm breit (Etappe 1: 4,9 mm).
+- Zeiten (zusammen rund 125 Minuten) sind geschätzt; die Etappe ist voll.
+- Historische Angaben aus dem Gedächtnis, nicht an einer Quelle geprüft:
+  Bellaso 1553, Vigenère 1586, Kasiski 1863 (preußischer Major), Friedman
+  Anfang der 1920er-Jahre. Carroll 1868 ist an Wikisource geprüft (siehe oben).
+- Die Enigma-Einstellung in Frage 7 (Walzen I-II-III, Umkehrwalze B, Ringe A,
+  Stellung AAA, keine Stecker) ist eine übliche Testeinstellung; an einem
+  Simulator ausprobiert hat sie hier niemand.
+- Die Aussage in Lösung 3 (d), eine Schwelle von 6,5 koste bei kurzen Texten
+  Treffer, stützt sich auf einen einzelnen Lauf mit 300 Versuchen; im Buch
+  steht sie deshalb nur als Aufforderung zum Ausprobieren.
+
+**Offen:** Tenniels Raupe als Bild (verriete das Schlüsselwort, höchstens in
+der Lösung). `develop` ist 4 Commits vor `origin/develop`.
