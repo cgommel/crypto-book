@@ -368,13 +368,46 @@ dann kein Fehler, sondern ein Fund.
 war sie zuerst gedacht, und wer hat sie später vor allem benutzt?}
 \linien{3}
 
-\frage{2}{Der Aufbau}{Zeichne den Weg des Stroms von der gedrückten
-Taste bis zur leuchtenden Lampe. Deine Skizze soll diese Teile zeigen
-und beschriften: Tastatur, Steckerbrett, Walzen, Umkehrwalze,
-Lampenfeld.}
+\frage{2}{Der Aufbau}{%
+\begin{minipage}[c]{92mm}
+Zeichne den Weg des Stroms von der gedrückten Taste bis zur leuchtenden
+Lampe. Deine Skizze soll diese Teile zeigen und beschriften: Tastatur,
+Steckerbrett, Walzen, Umkehrwalze, Lampenfeld.\par\vspace{1.5mm}
+{\small Rechts siehst du, wie so eine Skizze aussehen kann, an einer
+viel einfacheren Maschine: Sie vertauscht nur, und aus B wird immer D.
+Bei der Enigma sind es mehr Kästen, und der Strom läuft nicht nur in
+eine Richtung. Reicht der Platz nicht, nimm ein eigenes Blatt und
+lege es dazu.\par}
+\end{minipage}\hfill
+\begin{minipage}[c]{76mm}
+% Beispielskizze: Maschine mit einer festen Verdrahtung, Strompfad B -> D.
+\begin{tikzpicture}[x=1mm, y=1mm, font=\sffamily\scriptsize]
+  % Drei Kästen mit Beschriftung
+  \foreach \xa/\xb/\name in {0/14/Tastatur, 23/51/Verdrahtung, 60/74/Lampenfeld} {
+    \draw[black!55, line width=0.3mm] (\xa,1) rectangle (\xb,20);
+    \node[anchor=south, text=cTinte] at ({(\xa+\xb)/2},20.3) {\name};
+  }
+  % Tasten (eckig) und Lampen (rund), dazwischen die Zuleitungen
+  \foreach \b/\y in {A/16.5, B/12.5, C/8.5, D/4.5} {
+    \node[draw=black!55, line width=0.25mm, minimum size=3.2mm, inner sep=0pt] at (7,\y) {\b};
+    \node[draw=black!55, line width=0.25mm, circle, minimum size=3.2mm, inner sep=0pt] at (67,\y) {\b};
+    \draw[black!35, line width=0.25mm] (8.6,\y) -- (23,\y);
+    \draw[black!35, line width=0.25mm] (51,\y) -- (65.4,\y);
+  }
+  % Feste Verdrahtung: A-C, B-D, C-A, D-B
+  \foreach \ya/\yb in {16.5/8.5, 12.5/4.5, 8.5/16.5, 4.5/12.5} {
+    \draw[black!35, line width=0.25mm] (23,\ya) -- (27,\ya) -- (47,\yb) -- (51,\yb);
+  }
+  % Der Weg des Stroms: Taste B gedrückt, Lampe D leuchtet
+  \draw[cAngriff, line width=0.6mm, line join=round, -latex]
+    (8.6,12.5) -- (27,12.5) -- (47,4.5) -- (65.2,4.5);
+  \node[draw=cAngriff, line width=0.4mm, minimum size=3.2mm, inner sep=0pt] at (7,12.5) {B};
+  \node[draw=cAngriff, fill=cAngriff!25, line width=0.4mm, circle, minimum size=3.2mm, inner sep=0pt] at (67,4.5) {D};
+\end{tikzpicture}
+\end{minipage}}
 \par\vspace{2mm}
 \noindent\begin{tikzpicture}[x=1mm, y=1mm]
-  \draw[black!45, line width=0.3mm] (0,0) rectangle (173.4,72);
+  \draw[black!45, line width=0.3mm] (0,0) rectangle (173.4,66);
 \end{tikzpicture}
 
 \frage{3}{Die Drehung}{Was geschieht mit den Walzen, wenn man eine
