@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alice und Bob im Chiffrenland – Dateien zum Buch</title>
+<!--
+  Download-Seite für die Textdateien der Etappen. Wird von
+  .github/workflows/pages.yml aus dem Ordner dateien/ veröffentlicht.
+  Bewusst ohne externe Ressourcen: keine Webfonts, kein Skript, kein CDN.
+  Neue Datei: in GRETA_DATEIEN (Makefile) eintragen, `make dateien`, hier
+  einen <li>-Eintrag in der passenden Etappe ergänzen.
+-->
+<style>
+  :root {
+    /* Farben des Buchs (latex/farben.tex), nach RGB umgerechnet */
+    --tinte: #223454;
+    --bleistift: #eba050;
+    --python: #608db5;
+    --werkzeug: #b7c76d;
+    --angriff: #bf564b;
+    --papier: #fdfcf9;
+    --grau: #5d6470;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--papier);
+    color: #1c1c1c;
+    font: 1.0625rem/1.55 Georgia, "Times New Roman", serif;
+  }
+  main { max-width: 42rem; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+  .etikett {
+    font: 600 0.72rem/1 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--grau);
+  }
+  h1 { margin: 0.5rem 0 1rem; font-size: 2rem; line-height: 1.2; color: var(--tinte); }
+  /* Vierfarbband wie unter den Kapitelköpfen im Buch */
+  .band { display: flex; height: 3px; margin-bottom: 2rem; }
+  .band span { flex: 1; }
+  .band span:nth-child(1) { background: var(--bleistift); }
+  .band span:nth-child(2) { background: var(--python); }
+  .band span:nth-child(3) { background: var(--werkzeug); }
+  .band span:nth-child(4) { background: var(--angriff); }
+  h2 {
+    margin: 2.5rem 0 0.75rem; font-size: 1.2rem; color: var(--tinte);
+    border-bottom: 1px solid #d9d6cf; padding-bottom: 0.35rem;
+  }
+  h2 small { font-weight: normal; color: var(--grau); font-size: 0.95rem; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; gap: 1rem; align-items: baseline; padding: 0.6rem 0; }
+  li + li { border-top: 1px solid #ece9e2; }
+  a.datei {
+    flex: 0 0 9.5rem;
+    font: 600 1rem/1.3 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    color: var(--tinte); text-decoration: none;
+    border-bottom: 2px solid var(--python);
+    align-self: flex-start;
+  }
+  a.datei:hover, a.datei:focus { background: #e8eff6; outline: none; }
+  .hinweis {
+    margin-top: 2.5rem; padding: 0.9rem 1.1rem;
+    border-left: 4px solid var(--bleistift); background: #fff;
+    font-size: 0.98rem;
+  }
+  code { font: 0.95em ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  .loesungen { margin-top: 2.5rem; font-size: 0.98rem; }
+  .loesungen a { color: var(--angriff); }
+  footer { margin-top: 3rem; font-size: 0.88rem; color: var(--grau); }
+  footer a { color: inherit; }
+  @media (max-width: 30rem) { li { flex-direction: column; gap: 0.2rem; } a.datei { flex: none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="etikett">Material für die Arbeit</div>
+  <h1>Alice und Bob im Chiffrenland</h1>
+  <div class="band"><span></span><span></span><span></span><span></span></div>
+
+  <p>Für die Python-Aufgaben brauchst du ein paar Textdateien. Ein Klick
+  auf den Namen lädt die Datei herunter. Speichere sie in dem Ordner, in
+  dem auch deine eigenen Programme liegen.</p>
+
+  <h2>Etappe 1 <small>— Der Sturz in den Kaninchenbau</small></h2>
+  <ul>
+    <li><a class="datei" href="chiffrat.txt" download>chiffrat.txt</a>
+        <span>Der Brief von Alice und Bob, für Python-Einheit 2.</span></li>
+  </ul>
+
+  <h2>Etappe 2 <small>— Wer bist du?</small></h2>
+  <ul>
+    <li><a class="datei" href="prosa.txt" download>prosa.txt</a>
+        <span>Deutscher Text ohne Lücken und Satzzeichen. Damit misst du, wie gut dein Brecher ist.</span></li>
+  </ul>
+
+  <h2>Etappe 3 <small>— Ein Grinsen ohne Katze</small></h2>
+  <ul>
+    <li><a class="datei" href="brief.txt" download>brief.txt</a>
+        <span>Die Antwort von Alice und Bob. Das Schlüsselwort findest du selbst heraus.</span></li>
+    <li><a class="datei" href="raetsel.txt" download>raetsel.txt</a>
+        <span>Das Rätsel zum Mitnehmen.</span></li>
+    <li><a class="datei" href="prosa.txt" download>prosa.txt</a>
+        <span>Dieselbe Datei wie in Etappe 2.</span></li>
+  </ul>
+
+  <div class="hinweis">
+    <strong>Wenn Python die Datei nicht findet,</strong> heißt die Meldung
+    <code>FileNotFoundError</code>. Dann liegt die Datei in einem anderen
+    Ordner als dein Programm, oder sie heißt anders, etwa
+    <code>brief.txt.txt</code> oder <code>brief (1).txt</code>.
+  </div>
+
+  <p class="loesungen">Dein Programm läuft und du willst vergleichen?
+  <a href="loesungen.html">Lösungen zur Kontrolle</a> stehen auf einer eigenen Seite.</p>
+
+  <footer>
+    Quelltext des Buchs:
+    <a href="https://github.com/cgommel/crypto-book">github.com/cgommel/crypto-book</a>
+  </footer>
+</main>
+</body>
+</html>

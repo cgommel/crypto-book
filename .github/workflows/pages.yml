@@ -1,0 +1,47 @@
+name: pages
+
+# Veröffentlicht den Ordner dateien/ als GitHub Pages:
+#   https://cgommel.github.io/crypto-book/
+# Dort lädt Greta die Textdateien zu den Etappen herunter; die Adresse steht
+# im Buch (\dateienlink).
+# Nur von master, weil GitHub Pages standardmäßig nur vom Hauptzweig
+# veröffentlichen lässt.
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "dateien/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Repo auschecken
+        uses: actions/checkout@v6
+
+      - name: Pages einrichten
+        uses: actions/configure-pages@v5
+
+      - name: Ordner dateien/ hochladen
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dateien
+
+      - name: Veröffentlichen
+        id: deployment
+        uses: actions/deploy-pages@v4

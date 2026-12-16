@@ -23,7 +23,7 @@ HAUPTBUCH  := alice-und-bob-im-chiffrenland
 # Auszüge zum Einzeldruck: je ein Master latex/<name>.tex über auszug-rumpf.tex.
 AUSZUEGE   := chiffrenland-einfuehrung chiffrenland-etappe1 chiffrenland-etappe2 chiffrenland-etappe3
 
-.PHONY: all alles buch auszuege $(AUSZUEGE) gitinfo clean shell test-code container container-clean
+.PHONY: all alles buch auszuege $(AUSZUEGE) gitinfo clean shell test-code dateien container container-clean
 
 all: buch
 
@@ -76,6 +76,16 @@ test-code:
 	@find $(CODE_DIR) -name "*.py" -type f -print0 \
 	    | xargs -0 -I {} python3 -B -m py_compile {}
 	@echo "OK Alle Python-Snippets syntaktisch sauber"
+	@python3 $(LATEX_DIR)/scripts/dateien_abgleich.py --pruefen
+
+# --- Dateien für Greta ----------------------------------------------
+# dateien/ ist die Download-Seite (GitHub Pages, .github/workflows/pages.yml):
+# Material für die Arbeit und, getrennt davon, Musterlösungen des Codes.
+# Beides sind Kopien aus latex/code/. Nach jedem Lauf eines Materialskripts
+# und nach jeder Änderung an einer Python-Datei aufrufen; test-code bricht
+# ab, wenn die Kopien veraltet sind oder auf der Seite ein Link fehlt.
+dateien:
+	@python3 $(LATEX_DIR)/scripts/dateien_abgleich.py
 
 clean:
 	cd $(LATEX_DIR) && latexmk -C

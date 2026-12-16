@@ -388,3 +388,23 @@ Seiten am Bildschirm angesehen.
 
 **Offen:** Tenniels Raupe als Bild (verriete das Schlüsselwort, höchstens in
 der Lösung). `develop` ist 4 Commits vor `origin/develop`.
+
+## 2026-12-16 — Download-Seite für Gretas Dateien
+
+- Ordner `dateien/` wird von `master` als GitHub Pages veröffentlicht
+  (`.github/workflows/pages.yml`): <https://cgommel.github.io/crypto-book/>.
+  Handgeschriebenes HTML ohne fremde Ressourcen, Buchfarben.
+- Zwei Seiten, bewusst getrennt (Christoph): `index.html` = Material für die
+  Arbeit (Textdateien je Etappe), `loesungen.html` = Lösungen zur Verifikation
+  (`loesungen/loesung_*.py`). Die Materialseite nennt keine Lösungsdatei.
+- Einzige Quelle bleibt `latex/code/etappeN/`; `make dateien` kopiert,
+  `make test-code` prüft Gleichstand und Verlinkung
+  (`latex/scripts/dateien_abgleich.py`). Neue Etappe: Datei dort in `MATERIAL`
+  bzw. `LOESUNGEN` eintragen und auf der Seite verlinken.
+- Im Buch: `\datei{name.txt}` setzt hinter jeden Dateinamen ein gezeichnetes
+  Download-Zeichen (TikZ, weil die Symbolschrift keines hat); die
+  Materialzeile jeder Etappe erklärt es und nennt die Adresse.
+- Verworfen: gedruckter Linkzettel (Christoph: die eine Adresse genügt) und
+  Links auf `raw.githubusercontent.com` (nicht abtippbar).
+- Offen: Seite geht erst live, wenn der Stand auf `master` liegt und Pages im
+  Repo auf „GitHub Actions“ gestellt ist. HTML bisher nur lokal angesehen.

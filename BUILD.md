@@ -181,6 +181,7 @@ python3 latex/scripts/etappe1_material.py   # prüft die Statistik, schreibt abb
 python3 latex/scripts/etappe2_material.py   # prüft Kennzahl und Trefferquoten, schreibt abbildungen/etappe2/
 python3 latex/scripts/etappe3_material.py   # prüft Briefe, Abstände, Indizes; schreibt abbildungen/etappe3/ und code/etappe3/*.txt (rund 25 s)
 cp latex/abbildungen/etappe1/chiffrat.txt latex/code/etappe1/
+make dateien                                # Kopien für Greta nach dateien/ (im Buch verlinkt)
 ```
 
 Das Skript ist die einzige Quelle für Klartext, Schlüssel und Geheimtext.
