@@ -1,0 +1,369 @@
+\chapter{Etappe 2 — Wer bist du?}
+% Alle Geheimtexte, Punktesummen und Trefferquoten kommen aus
+% latex/scripts/etappe2_material.py.
+\input{abbildungen/etappe2/werte}
+
+\begin{auftakt}{Besuchstag 1 · Mittag}
+Heute Vormittag hast du 26 Zeilen überflogen und sofort gesehen, welche
+davon Deutsch ist. Ein Computer sieht das nicht. Er sieht 26 Zeilen aus
+Buchstaben, eine so gut wie die andere. In dieser Etappe bringst du ihm
+bei, einen Text zu fragen, was die Raupe jeden fragt: Wer bist du?
+\end{auftakt}
+
+\begin{lernziele}{Am Ende von Etappe 2 kannst du …}
+\item erklären, warum „der häufigste Buchstabe ist das E“ bei kurzen
+  Texten danebengeht
+\item mit einer \textbf{Kennzahl} messen, wie deutsch ein Text aussieht,
+  von Hand und in Python
+\item eine Cäsar-Chiffre vom Computer brechen lassen, ohne selbst eine
+  Zeile zu lesen
+\item \emph{messen}, wie gut ein Angriff ist, statt es zu behaupten
+\item Texte bauen, an denen dein eigener Brecher scheitert, und sagen,
+  warum
+\end{lernziele}
+
+\material{Bleistift, Radiergummi, der Werkstattbogen aus dem Anhang zu
+dieser Etappe, ein Laptop mit Thonny, deine Datei \texttt{caesar.py}
+vom Vormittag und die Datei \texttt{prosa.txt}.}
+
+% =============================================================
+\section{Was dein Kopf getan hat\dauer{10}}
+% =============================================================
+
+Erinnere dich an den Zettel vom Vormittag:
+
+\begin{center}
+\texttt{\altzettel}
+\end{center}
+
+Dein Programm hat alle 26 Schlüssel durchprobiert, und in der Zeile mit
+der 11 stand \texttt{WIR SIND HIER ALLE VERRUECKT}. Du hast das in dem
+Augenblick gewusst, in dem dein Blick die Zeile gestreift hat. Du hast
+nicht gerechnet. Du hast Wörter erkannt.
+
+Das ist bequem, solange es 26 Zeilen sind. Aber stell dir vor, die
+Grinsekatze fängt an einem Tag tausend Zettel ab. Oder es gibt nicht 26
+Schlüssel, sondern eine Million. Dann muss das Programm selbst
+entscheiden, welche Zeile die richtige ist, und es muss das ohne Augen
+tun und ohne ein einziges deutsches Wort zu kennen.
+
+Ein Wörterbuch wäre eine Möglichkeit. Es ist aber groß, langsam, und es
+versagt, sobald die Wortlücken fehlen. Du hast heute Vormittag etwas
+Besseres gelernt: Die Sprache verrät sich schon an ihren Buchstaben.
+
+% =============================================================
+\section{Erste Idee: Such das E\dauer{20}}
+% =============================================================
+
+Das E ist im Deutschen mit Abstand der häufigste Buchstabe. Bei einer
+Cäsar-Chiffre rücken alle Buchstaben gleich weit. Wenn du also weißt,
+wohin das E gerückt ist, kennst du den Schlüssel. Und wohin es gerückt
+ist, sagt dir die Strichliste: Der häufigste Buchstabe im Geheimtext
+wird wohl das E sein.
+
+\begin{pythoneinheit}{1}{Such das E}
+Lege eine neue Datei \texttt{brecher.py} an. Kopiere zuerst die Zeile
+mit dem \texttt{ALPHABET} und deine Funktion \texttt{caesar} aus
+\texttt{caesar.py} hinein. Dann tippe darunter:
+
+\pythoncodeteil{etappe2/brecher.py}{e_methode}
+
+\paragraph{Aufgabe 1.1.} Erkläre die letzte Zeile der Funktion. Warum
+steht dort ein Minus, und wozu das \texttt{\% 26}?
+
+\paragraph{Aufgabe 1.2.} Führe das Programm aus. Es bekommt
+ausgerechnet den Zettel vom Vormittag. Was kommt heraus?
+
+\paragraph{Aufgabe 1.3.} Finde heraus, \emph{warum}. Zähle im Klartext
+\texttt{WIR SIND HIER ALLE VERRUECKT} das E und das R. Dann sieh dir die
+Schleife in \texttt{schluessel\_raten} an: Welcher von zwei gleich
+häufigen Buchstaben gewinnt?
+
+\paragraph{Aufgabe 1.4.} Verschlüssele mit \texttt{caesar} drei eigene
+Sätze von etwa 20 Buchstaben und lass \texttt{schluessel\_raten} darauf
+los. Wie oft trifft die Funktion?
+\end{pythoneinheit}
+
+Die Idee ist nicht falsch. Für einen langen Text taugt sie: In dem
+Brief vom Vormittag war das E so weit vorn, dass du es blind eintragen
+konntest. Aber sie schaut auf einen einzigen Buchstaben und wirft den
+Rest der Strichliste weg. Bei einem kurzen Text ist dieser eine
+Buchstabe Glückssache.
+
+Die Strichliste weiß mehr. In der richtigen Zeile ist nicht nur das E
+häufig. Es kommen auch N, I, S und R reichlich vor, und X, Y und Q so
+gut wie nie. Eine falsche Zeile verrät sich oft schon dadurch, dass sie
+voller seltener Buchstaben steckt:
+\texttt{\altfalschtext} — dreimal V, zweimal Y, dazu J, Q und X.
+So schreibt niemand.
+
+% =============================================================
+\section{Punkte für Deutsch\dauer{30}}
+% =============================================================
+
+Wir brauchen eine \textbf{Kennzahl}: eine einzige Zahl, die groß ist,
+wenn ein Text nach Deutsch aussieht, und klein, wenn er nach
+Buchstabensalat aussieht. Sie soll jeden Buchstaben berücksichtigen,
+nicht nur den häufigsten.
+
+Hier ist ein Vorschlag, der so einfach ist, dass man ihm erst einmal
+nicht traut:
+
+\begin{merksatz}{Deutschpunkte}
+Jeder Buchstabe bekommt so viele Punkte, wie er im Deutschen Prozent
+hat. Ein E bringt 17 Punkte, ein N 10, ein Q keinen. Zähle die Punkte
+aller Buchstaben eines Textes zusammen und teile durch die Anzahl der
+Buchstaben.
+\end{merksatz}
+
+Ein Text aus lauter häufigen Buchstaben sammelt viele Punkte. Ein Text
+voller X, Q und Y sammelt fast nichts. Ob das genügt, um Deutsch von
+Salat zu unterscheiden, probierst du jetzt aus, mit dem Bleistift.
+
+\begin{bleistiftuebung}{1}{Drei Verdächtige}
+Auf dem Werkstattbogen zu dieser Etappe findest du die Punktetabelle
+(auf ganze Punkte gerundet) und diesen Zettel:
+
+\begin{center}
+\texttt{\bleigeheim}
+\end{center}
+
+Darunter stehen drei der 26 möglichen Entschlüsselungen. Du siehst
+sofort, welche Deutsch ist. Die Frage ist, ob die Zahl es auch sieht.
+
+\begin{enumerate}[label=(\alph*), leftmargin=*]
+\item Trage unter jeden Buchstaben der drei Verdächtigen seine Punkte
+  ein. Zähle zusammen und teile durch die Anzahl der Buchstaben.
+\item Welcher Verdächtige gewinnt? Wie groß ist sein Vorsprung?
+\item Verdächtiger~A ist die Zeile, die „Such das E“ gewählt hätte.
+  Prüfe das nach: Welche Buchstaben sind im Geheimtext am häufigsten,
+  und was wird in Zeile~A aus ihnen?
+\item Wie viele Punkte bekommt ein Text im Durchschnitt pro Buchstabe,
+  wenn er reiner Zufall ist, also jeder der 26 Buchstaben gleich oft
+  vorkommt? Du brauchst dafür nur eine einzige Zahl: die Summe aller
+  Punkte in der Tabelle.
+
+  \begin{tipp}
+  Die Tabelle enthält Prozentwerte. Was müssen Prozentwerte zusammen
+  ergeben? (Durch das Runden sind es \punktegerundetsumme{} statt 100.)
+  \end{tipp}
+\item Und wie viele Punkte bekommt ein \emph{perfekt durchschnittlicher}
+  deutscher Text? Überlege es für einen Text aus 100 Buchstaben: Wie
+  viele E enthält er, und wie viele Punkte bringen sie zusammen? Wie
+  viele N? Schreibe die Rechnung als Formel auf; ausrechnen darf sie
+  gleich der Computer.
+\end{enumerate}
+\end{bleistiftuebung}
+
+Halte die beiden Zahlen aus (d) und (e) fest. Sie sind deine Messlatte:
+Alles, was in der Nähe der einen liegt, ist Salat. Alles, was in der
+Nähe der anderen liegt, ist Deutsch.
+
+% =============================================================
+\section{Der Brecher\dauer{25}}
+% =============================================================
+
+\begin{pythoneinheit}{2}{Deutschpunkte in Python}
+Der Computer muss nicht runden. Ergänze \texttt{brecher.py} ganz oben,
+direkt unter dem \texttt{ALPHABET}, um die genaue Tabelle:
+
+\pythoncodeteil{etappe2/brecher.py}{tabelle}
+
+Und unten um die Kennzahl:
+
+\pythoncodeteil{etappe2/brecher.py}{punkte}
+
+\paragraph{Aufgabe 2.1.} Die beiden \texttt{print}-Zeilen vergleichen
+die Frage der Raupe mit ihrem Geheimtext vom Vormittag. Passen die
+Ergebnisse zu deiner Messlatte?
+
+\paragraph{Aufgabe 2.2.} Prüfe deine drei Verdächtigen aus
+Bleistift-Übung~1. Wie weit liegen die gerundeten Punkte von den
+genauen entfernt? Hätte das Runden das Ergebnis ändern können?
+
+\paragraph{Aufgabe 2.3.} Lass Python deine Formel aus Bleistift-Übung
+1\,(e) ausrechnen: Wie viele Punkte hat ein perfekt durchschnittlicher
+deutscher Text? Der Brief von Alice und Bob vom Vormittag kommt auf
+\punktebrief{}.
+
+\begin{tipp}
+\texttt{DEUTSCH.values()} liefert alle Prozentwerte der Tabelle.
+\end{tipp}
+
+Jetzt fehlt nur noch, was du am Vormittag mit den Augen getan hast.
+Ergänze:
+
+\pythoncodeteil{etappe2/brecher.py}{brechen}
+
+\paragraph{Aufgabe 2.4.} Der Zettel, an dem „Such das E“ gescheitert
+ist: Was sagt \texttt{caesar\_brechen}?
+
+\paragraph{Aufgabe 2.5.} Schreibe eine Funktion
+\texttt{rangliste(geheimtext)}, die alle 26 Entschlüsselungen
+ausgibt, die mit den meisten Punkten zuerst, jeweils mit Schlüssel und
+Punktzahl. Wie groß ist beim Zettel vom Vormittag der Abstand zwischen
+Platz~1 und Platz~2?
+
+\begin{tipp}
+\texttt{sorted(range(26), key=..., reverse=True)}. Als \texttt{key}
+brauchst du eine Funktion, die zu einem Schlüssel die Punkte liefert.
+\end{tipp}
+\end{pythoneinheit}
+
+Sieh dir an, was du gebaut hast. Das Programm kennt kein einziges
+deutsches Wort. Es kennt 26 Zahlen. Und es liest Zettel schneller, als
+das Weiße Kaninchen sie tragen kann.
+
+% =============================================================
+\section{Den eigenen Brecher brechen\dauer{30}}
+% =============================================================
+
+Wer einen Angriff gebaut hat, neigt dazu, ihn für unfehlbar zu halten.
+Kryptographinnen gewöhnen sich das früh ab. Sie fragen nicht „klappt
+es?“, sondern „wie oft klappt es, und wann nicht?“. Jetzt bist du
+dran, und dein Gegner ist dein eigenes Programm.
+
+\begin{angriff}{1}{Wie gut ist der Brecher wirklich?}
+Auf der rechten Seite des Werkstattbogens ist Platz für alle
+Ergebnisse.
+
+\begin{enumerate}[label=(\alph*), leftmargin=*]
+\item \textbf{Sechs Zettel.} Die Katze hat an einem Vormittag diese
+  sechs Zettel abgefangen, jeder mit einem anderen Schlüssel:
+
+  \begin{center}
+  \ttfamily
+  \begin{tabular}{@{}rl@{}}
+  \normalfont\sffamily\small I   & \zettelI{} \\
+  \normalfont\sffamily\small II  & \zettelII{} \\
+  \normalfont\sffamily\small III & \zettelIII{} \\
+  \normalfont\sffamily\small IV  & \zettelIV{} \\
+  \normalfont\sffamily\small V   & \zettelV{} \\
+  \normalfont\sffamily\small VI  & \zettelVI{} \\
+  \end{tabular}
+  \end{center}
+
+  Lass \texttt{caesar\_brechen} auf alle sechs los und trage ein, was
+  herauskommt. Bei wie vielen liegt der Brecher richtig?
+
+\item \textbf{Nacharbeit.} Die Zettel, an denen der Brecher gescheitert
+  ist, sind trotzdem Cäsar. Brich sie mit deiner \texttt{rangliste}
+  oder mit \texttt{alle\_schluessel} vom Vormittag. Auf welchem Platz
+  der Rangliste steht jeweils die richtige Zeile?
+
+\item \textbf{Die Ursache.} Sieh dir die Klartexte an, bei denen es
+  schiefging. Was haben sie gemeinsam? Was haben die falschen Zeilen,
+  die der Brecher vorgezogen hat?
+
+\item \textbf{Messen.} Sechs Zettel sind keine Statistik. Die Datei
+  \texttt{prosa.txt} enthält \prosalaenge{} Buchstaben deutschen Text
+  ohne Lücken. Daraus schneidet das folgende Programm zufällige Stücke,
+  verschlüsselt sie mit einem zufälligen Schlüssel und zählt, wie oft
+  ein Brecher den Schlüssel findet. Ergänze \texttt{brecher.py}:
+
+\pythoncodeteil{etappe2/brecher.py}{messen}
+
+  Neu ist hier, dass \texttt{trefferquote} eine \emph{Funktion} als
+  Argument bekommt. In Python ist das nichts Besonderes: Eine Funktion
+  ist ein Wert wie jeder andere, man kann sie übergeben und später
+  aufrufen.
+
+  Trage die Trefferquoten beider Brecher in die Tabelle und in das
+  Diagramm auf dem Werkstattbogen ein.
+
+\item \textbf{Lesen.} Ab welcher Länge würdest du dich auf
+  \texttt{caesar\_brechen} verlassen? Wie lang muss ein Text sein,
+  damit „Such das E“ dieselbe Trefferquote erreicht? Wenn du das
+  Programm zweimal laufen lässt, kommen nicht dieselben Zahlen heraus.
+  Um wie viel schwanken sie?
+
+\item \textbf{Hereinlegen.} Schreibe einen deutschen Satz mit
+  mindestens 20 Buchstaben, den dein Brecher \emph{nicht} knackt. Er
+  muss Sinn ergeben. Wer findet den längsten?
+
+  \begin{tipp}
+  Der Brecher belohnt E, N, I, S und R. Geh ihnen aus dem Weg.
+  \end{tipp}
+\end{enumerate}
+\end{angriff}
+
+Was du in (f) getan hast, ist mehr als ein Spaß. Du hast gezeigt, dass
+der Angriff eine Annahme macht: Der Klartext sieht aus wie
+gewöhnliches Deutsch. Wer das weiß, kann sich dagegen wehren, indem er
+ungewöhnlich schreibt. Weit kommt er damit nicht, und warum, siehst du
+in deinem Diagramm: Einen Satz kann man verbiegen. Hundert Buchstaben
+lang hält das niemand durch.
+
+\begin{bleistiftuebung}{2}{Warum so etwas Einfaches funktioniert (Schnellspur)}
+Die Deutschpunkte wirken wie geraten. Naheliegender wäre es, für jeden
+Buchstaben zu messen, wie weit sein Anteil im Text vom deutschen
+Durchschnitt entfernt ist, und diese Abstände zusammenzuzählen:
+\[
+  A \;=\; (a_{\mathrm A} - d_{\mathrm A})^2 + (a_{\mathrm B} - d_{\mathrm B})^2
+  + \dots + (a_{\mathrm Z} - d_{\mathrm Z})^2
+\]
+Dabei ist $a_{\mathrm E}$ der Anteil des E im untersuchten Text und
+$d_{\mathrm E}$ sein Anteil im Deutschen, beide in Prozent. Je kleiner
+$A$, desto deutscher der Text.
+
+\begin{enumerate}[label=(\alph*), leftmargin=*]
+\item Warum stehen die Unterschiede im Quadrat? Was ginge schief, wenn
+  man sie einfach so addierte?
+\item Multipliziere ein Quadrat aus: $(a - d)^2 = \dots$ Die Summe $A$
+  zerfällt dann in drei Teilsummen. Schreibe sie auf.
+\item Jetzt vergleichst du die 26 Entschlüsselungen \emph{desselben}
+  Zettels. Eine der drei Teilsummen ist für alle 26 gleich, weil sie
+  gar nicht vom Text abhängt. Welche?
+\item Eine zweite ist ebenfalls für alle 26 gleich. Das ist der
+  schwierigste Schritt: Was passiert mit den Anteilen
+  $a_{\mathrm A}, \dots, a_{\mathrm Z}$, wenn man alle Buchstaben
+  eines Textes um einen Platz weiterrückt?
+\item Was bleibt übrig? Vergleiche es mit den Deutschpunkten.
+\end{enumerate}
+\end{bleistiftuebung}
+
+% =============================================================
+\section{Reflexion und Brücke zu Etappe 3\dauer{5}}
+% =============================================================
+
+\begin{lernziele}{Was du heute Mittag gelernt hast}
+\item Ein Angriff braucht nicht nur alle Schlüssel, sondern auch ein
+  Kriterium, das den richtigen \textbf{erkennt}.
+\item Eine \textbf{Kennzahl} macht aus „sieht deutsch aus“ eine Zahl,
+  mit der ein Programm rechnen kann. Durchschnittliches Deutsch hat
+  \punktedeutsch{} Deutschpunkte, Buchstabensalat \punktesalat.
+\item Wer alle Buchstaben berücksichtigt, braucht viel weniger Text als
+  jemand, der nur auf den häufigsten schaut.
+\item Einen Angriff \textbf{misst} man. „Klappt bei mir“ ist keine
+  Trefferquote.
+\item Jeder statistische Angriff macht eine Annahme über den Klartext.
+  Kurze und ungewöhnliche Texte rutschen durch.
+\end{lernziele}
+
+\begin{randblock}{Drei Fragen zum Mitnehmen}
+
+\begin{enumerate}
+\item Dein Brecher probiert 26 Schlüssel. Die Buchstabenersetzung vom
+  Vormittag hat $26!$ davon. Durchprobieren scheidet aus. Könnten die
+  Deutschpunkte trotzdem helfen, sie automatisch zu brechen? Wie
+  viele Punkte bekommt der Brief, wenn in deiner Schlüsseltabelle erst
+  die Hälfte stimmt?
+\item Wie müsstest du \texttt{brecher.py} ändern, damit es englische
+  Zettel bricht? Und wie könnte ein Programm herausfinden, \emph{in
+  welcher Sprache} ein Zettel geschrieben ist?
+\item Die Deutschpunkte funktionieren, weil die Buchstaben im Deutschen
+  so ungleich verteilt sind. Wie sähe ein Geheimtext aus, an dem jede
+  solche Kennzahl abprallt?
+\end{enumerate}
+
+\end{randblock}
+
+\begin{randblock}{Vorschau Etappe 3}
+
+Am Nachmittag antworten Alice und Bob auf deinen Brecher. Sie benutzen
+weiter die Chiffrierscheibe, drehen sie aber nach jedem Buchstaben
+weiter. Das E trägt dann bei jedem Auftritt eine andere Verkleidung,
+die Strichliste wird flach, und dein Brecher findet nichts mehr, woran
+er sich festhalten kann. Dreihundert Jahre lang galt das als
+unbrechbar. Du hast dafür einen Nachmittag.
+\end{randblock}

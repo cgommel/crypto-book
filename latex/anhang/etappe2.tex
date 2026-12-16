@@ -1,0 +1,187 @@
+% =============================================================
+% Anhang zu Etappe 2 — Werkstattbögen:
+%   0. Übersichtsseite (rechte Seite, Kapitelkopf)
+%   1. DOPPELSEITE: links Punktetabelle und die drei Verdächtigen
+%      (Bleistift-Übung 1), rechts Zettelprotokoll, Messtabelle und
+%      Diagramm (Angriff 1). Die Punktetabelle muss beim Eintragen
+%      sichtbar sein, deshalb alles auf einer Seite.
+%   2. Notizblatt (Rückseite)
+%
+% Alle Texte und Zahlen kommen aus latex/scripts/etappe2_material.py
+% (abbildungen/etappe2/werte.tex, vom Kapitel bereits geladen).
+% =============================================================
+
+\chapter*{Werkstattbögen zu Etappe 2}
+\addcontentsline{toc}{chapter}{Werkstattbögen zu Etappe 2}
+\markboth{Werkstattbögen zu Etappe 2}{Werkstattbögen zu Etappe 2}
+
+\begin{auftakt}{So benutzt du die Bögen}
+In dieser Etappe rechnet meistens der Computer. Aufschreiben musst du
+trotzdem: Was ein Programm ausgibt und niemand festhält, ist nach dem
+nächsten Lauf verschwunden.
+\end{auftakt}
+
+\begin{lernziele}{Was hier liegt}
+\item \textbf{Punkte für Deutsch} — die linke Seite gehört zu
+  Bleistift-Übung~1: die Punktetabelle und drei Verdächtige, unter
+  deren Buchstaben du die Punkte einträgst.
+\item \textbf{Messprotokoll} — die rechte Seite gehört zu Angriff~1:
+  die sechs Zettel, die Trefferquoten deiner beiden Brecher und ein
+  Diagramm dafür.
+\item \textbf{Notizblatt} — Rechenkästchen, vor allem für
+  Bleistift-Übung~2.
+\end{lernziele}
+
+\material{Bleistift, Radiergummi, zwei Farbstifte für das Diagramm.}
+
+% --- Bausteine nur für diesen Bogen ---
+% \punktezeile{Liste}: Buchstaben mit leerem Kästchen darunter für die
+% Punkte; "-" in der Liste ist eine Wortlücke.
+\newcommand{\punktezeile}[1]{%
+  \begin{tikzpicture}[x=10.2mm, y=1mm]
+    \foreach \b [count=\i from 0] in #1 {
+      \ifdefstring{\b}{-}{}{%
+        \node[font=\ttfamily\bfseries\large, anchor=base] at (\i+0.5, 1.5) {\b};
+        \draw[black!55, line width=0.25mm] (\i+0.07, -10.5) rectangle (\i+0.93, 0);
+      }
+    }
+  \end{tikzpicture}}
+% \verdaechtiger{Kürzel}{Liste}: eine Punktezeile mit Feldern für Summe und Schnitt.
+\newcommand{\verdaechtiger}[2]{%
+  \par\noindent{\rmfamily\bfseries\large\color{cTinte}Verdächtiger #1}\par\vspace{2.5mm}
+  \noindent\punktezeile{#2}\par\vspace{2.5mm}
+  \noindent{\small Summe:\enspace\rule[-1mm]{22mm}{0.3pt}\qquad
+  geteilt durch \bleianzahl{} Buchstaben:\enspace\rule[-1mm]{22mm}{0.3pt}\enspace Punkte}\par\vspace{6mm}}
+
+\begin{werkstattbogen}{cBleistift}{Werkstattbogen · Etappe 2}%
+  {Punkte für Deutsch und Messprotokoll}
+\werktitel{Bleistift-Übung 1: Drei Verdächtige}
+
+\begin{auftrag}
+\textbf{Dein Auftrag.} Der Zettel unten ist eine Cäsar-Chiffre. Drei
+der 26 möglichen Entschlüsselungen stehen schon da. Trage unter jeden
+Buchstaben seine Punkte aus der Tabelle ein, zähle zusammen und teile
+durch die Anzahl der Buchstaben. Welcher Verdächtige ist Deutsch?
+\end{auftrag}
+
+\werkabschnitt{Punktetabelle: so viel Prozent hat jeder Buchstabe im Deutschen (gerundet)}
+\vspace{1mm}
+\noindent
+\begin{tikzpicture}[x=6.69mm, y=1mm]
+  \foreach \b/\p [count=\i from 0] in \punktegerundet {
+    \draw[black!55, line width=0.25mm] (\i, 0) rectangle (\i+1, 15);
+    \draw[black!30, line width=0.15mm] (\i, 8) -- (\i+1, 8);
+    \node[font=\ttfamily\bfseries\large, anchor=base] at (\i+0.5, 10) {\b};
+    \node[font=\sffamily\bfseries, anchor=base, text=cBleistift!55!black] at (\i+0.5, 2.3) {\p};
+  }
+\end{tikzpicture}
+\par\vspace{6mm}
+
+\werkabschnitt{Der Zettel}
+\noindent{\ttfamily\bfseries\Large \bleigeheim}\par\vspace{7mm}
+
+\verdaechtiger{A}{\bleizellenA}
+\verdaechtiger{B}{\bleizellenB}
+\verdaechtiger{C}{\bleizellenC}
+
+\werkabschnitt{Deine Messlatte}
+\vspace{1mm}
+\begin{abhakliste}
+  \schritt{(d) Buchstabensalat}{Summe der Tabelle geteilt durch 26:\enspace\rule[-1mm]{18mm}{0.3pt}\enspace Punkte}
+  \schritt{(e) Durchschnittliches Deutsch}{aus Python-Aufgabe 2.3:\enspace\rule[-1mm]{18mm}{0.3pt}\enspace Punkte}
+\end{abhakliste}
+\par\vspace{4mm}
+\begin{tippkasten}{Gut zu wissen}
+Die Tabelle ist nach Häufigkeit sortiert, nicht nach dem Alphabet. Nach
+ein paar Buchstaben kennst du die vorderen auswendig: E~17, N~10, I~8,
+dann dreimal die 7.
+\end{tippkasten}
+\par\vspace{4mm}
+\werkabschnitt{Platz für deine Formel zu (e)}
+\vspace{1mm}
+\rechenkaros
+
+\clearpage
+
+% --- Rechte Seite: Angriff 1 ---
+\werktitel{Angriff 1: Wie gut ist der Brecher wirklich?}
+
+\werkabschnitt{(a) bis (c) Sechs Zettel}
+\vspace{1mm}
+{\small\renewcommand{\arraystretch}{1.75}%
+\noindent\begin{tabular}{@{}r@{\enspace}>{\ttfamily\footnotesize}p{66mm}|p{17mm}|p{11mm}|p{58mm}@{}}
+  & \normalfont\sffamily\footnotesize Geheimtext & \footnotesize Brecher sagt Schlüssel & \footnotesize stimmt? & \footnotesize Klartext (bei Irrtum: richtiger Schlüssel, Platz in der Rangliste) \\
+  \hline
+  I   & \zettelI   & & & \\ \hline
+  II  & \zettelII  & & & \\ \hline
+  III & \zettelIII & & & \\ \hline
+  IV  & \zettelIV  & & & \\ \hline
+  V   & \zettelV   & & & \\ \hline
+  VI  & \zettelVI  & & & \\ \hline
+\end{tabular}\par}
+\vspace{5mm}
+
+\werkresthoehe
+\begin{werkspalte}{58mm}
+  \werkabschnitt{(d) Trefferquoten in Prozent}
+  \vspace{1mm}
+  {\small\renewcommand{\arraystretch}{1.6}%
+  \begin{tabular}{@{}r|p{17mm}|p{17mm}@{}}
+    \footnotesize Buch\-staben & \footnotesize „Such das E“ & \footnotesize Deutsch\-punkte \\ \hline
+    5 & & \\ \hline
+    10 & & \\ \hline
+    15 & & \\ \hline
+    20 & & \\ \hline
+    30 & & \\ \hline
+    40 & & \\ \hline
+    60 & & \\ \hline
+    100 & & \\ \hline
+  \end{tabular}\par}
+  \vspace{5mm}
+  \begin{tippkasten}[fontupper=\footnotesize]{Zweimal messen}
+    \raggedright
+    Lass das Programm ein zweites Mal laufen und schreibe die neuen
+    Werte klein daneben. Um wie viel unterscheiden sie sich?
+  \end{tippkasten}
+  \par\vspace{5mm}
+  \werkabschnitt{Deine Farben}
+  \vspace{2mm}
+  {\small „Such das E“:\enspace\rule[-1mm]{26mm}{0.3pt}\par\vspace{4mm}
+  Deutschpunkte:\enspace\rule[-1mm]{26mm}{0.3pt}\par}
+\end{werkspalte}\hfill
+\begin{werkspalte}{110mm}
+  \werkabschnitt{Diagramm: Trefferquote über der Länge des Zettels}
+  {\small Nimm für jeden Brecher eine Farbe und verbinde die Punkte.\par}
+  \vspace{2mm}
+  \begin{tikzpicture}[x=11.6mm, y=0.78mm]
+    \draw[step=1, gray!30, very thin, ystep=5] (0.5,0) grid (8.5,100);
+    \foreach \y in {0, 10, ..., 100} {
+      \draw[gray!75, thin] (0.5,\y) -- (8.5,\y);
+      \node[font=\sffamily\scriptsize, anchor=east, inner sep=1.5pt] at (0.5,\y) {\y};
+    }
+    \foreach \n [count=\i] in {5, 10, 15, 20, 30, 40, 60, 100} {
+      \draw[gray!75, thin] (\i,0) -- (\i,100);
+      \node[font=\sffamily\bfseries\footnotesize, anchor=north, inner sep=2pt] at (\i,0) {\n};
+    }
+    \draw[line width=0.25mm] (0.5,0) -- (8.5,0);
+    \node[font=\sffamily\scriptsize, anchor=south west, inner sep=1pt] at (0.5,101) {Prozent};
+    \node[font=\sffamily\scriptsize, anchor=north east, inner sep=1pt] at (8.5,-6) {Buchstaben};
+  \end{tikzpicture}
+  \par\vspace{4mm}
+  \werkabschnitt{(e) Ab welcher Länge verlässt du dich auf den Brecher?}
+  \vspace{7mm}{\color{gray}\hrule width \linewidth height 0.3pt}\vspace{8.5mm}
+  {\color{gray}\hrule width \linewidth height 0.3pt}\vspace{4mm}
+  \werkabschnitt{(f) Hereingelegt: dein Satz, den der Brecher nicht knackt}
+  \schreiblinien
+\end{werkspalte}
+\end{werkstattbogen}
+
+\begin{werkstattbogen}[seiten=1, beginn=egal]{cBleistift}{Werkstattbogen · Etappe 2}{Notizblatt}
+\werktitel{Platz für Nebenrechnungen}
+\begin{auftrag}
+Für die Messlatte aus Bleistift-Übung~1 und für das Ausmultiplizieren
+in Bleistift-Übung~2. Dort lohnt es sich, die drei Teilsummen
+untereinanderzuschreiben.
+\end{auftrag}
+\rechenkaros
+\end{werkstattbogen}

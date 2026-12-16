@@ -230,3 +230,75 @@ ein Kasten kurz nach dem Bild wird eingerückt, wenn man den Umfluss nicht mit
 `\WFclear` beendet.
 
 Offen: Seite 4 der Einführung trägt nur ein paar Zeilen.
+
+## 2026-12-14 — Etappe 2 „Wer bist du?“ (erster Entwurf)
+
+Branch `feature/etappe2`. Besuchstag 1, Mittag: dem Computer „Deutsch“
+beibringen. Geschrieben sind Kapitel, Lösungen, Werkstattbogen (Doppelseite
+plus Notizblatt), drei Glossar-Einträge; `\maxetappe` steht auf 2, das Buch
+hat 50 Seiten.
+
+**Ablauf:** Wiedereinstieg (das Auge hat in Etappe 1 die richtige Zeile
+erkannt) → „Such das E“ in Python, scheitert ausgerechnet am Zettel aus
+Etappe 1 (E und R stehen dort 4:4, bei Gleichstand gewinnt der alphabetisch
+erste Geheimbuchstabe) → Deutschpunkte von Hand an drei Verdächtigen →
+`deutschpunkte` und `caesar_brechen` → Angriff auf den eigenen Brecher: sechs
+Zettel (drei knackt er nicht), Trefferquote messen, Brecher hereinlegen →
+Schnellspur: warum Deutschpunkte und quadratischer Abstand dasselbe wählen.
+
+**Quelle aller Texte und Zahlen:** `latex/scripts/etappe2_material.py`
+(schreibt `latex/abbildungen/etappe2/werte.tex` und `treffer.tex`). Das Skript
+lädt Gretas Code aus `latex/code/etappe2/brecher.py` (alles vor der Region
+`messen`), damit Buch und Code nicht auseinanderlaufen.
+
+### Die Kennzahl: Deutschpunkte
+
+Jeder Buchstabe bringt so viele Punkte, wie er im Deutschen Prozent hat;
+Summe geteilt durch die Länge. Deutsch landet bei 7,6, Buchstabensalat bei 3,8
+(der Brief aus Etappe 1: 7,6). Gewählt, weil man sie mit Bleistift und einer
+gerundeten Tabelle ausrechnen kann.
+
+Trefferquoten (3000 Zufallsausschnitte je Länge aus `prosa.txt`, das ist der
+Text des Einführungskapitels, 5912 Buchstaben): „Such das E“ / Deutschpunkte
+bei 5 Buchstaben 23 / 51 %, bei 10: 38 / 76 %, bei 20: 56 / 96 %, bei 30:
+64 / 99 %, bei 100: 95 / 100 %.
+
+Die Deutschpunkte wählen immer denselben Schlüssel wie der quadratische
+Abstand zur deutschen Verteilung (im Skript geprüft; Begründung in
+Bleistift-Übung 2). Chi-Quadrat verworfen: bei 10 Buchstaben etwas besser,
+ab 20 etwas schlechter, von Hand unangenehm.
+
+### Hineingetreten
+
+- `latexmk` merkt nicht, wenn sich nur eine Python-Datei unter `latex/code/`
+  ändert: Die Schnipsel entstehen erst während des Laufs. Nach Code-Änderungen
+  die Kapiteldatei anfassen (`touch`) oder `make clean`.
+- Docstring-Zeilen im Code höchstens etwa 60 Zeichen, sonst bricht minted sie
+  im Kasten um.
+
+### Offen
+
+- Niemand hat die Etappe bisher durchgearbeitet; die Zeiten (120 Minuten)
+  sind geschätzt.
+- Figur der Etappe ist die Raupe („Wer bist du?“), nur im Titel und im
+  Auftakt. Im Inhaltsplan ist sie für Teil II vorgesehen; das verträgt sich,
+  sollte aber beim Schreiben von Teil II wieder aufgegriffen werden.
+- Das Einführungskapitel ist zugleich Messkorpus: Wer es stark umschreibt,
+  muss `prosa.txt` nicht nachziehen, die Zahlen bleiben dann aber an den
+  alten Text gebunden.
+- Etappe 3 (Vigenère, Carrolls Chiffre, Rätsel zum Mitnehmen) fehlt.
+
+## 2026-12-16 — Einzel-PDFs für Gretas ersten Besuchstag
+
+`make auszuege` baut `pdf/chiffrenland-einfuehrung.pdf`,
+`chiffrenland-etappe1.pdf` und `chiffrenland-etappe2.pdf` (Master
+`latex/chiffrenland-*.tex` über `auszug-rumpf.tex`; `make alles` nimmt sie mit,
+damit liegen sie auch in den CI-Artefakten). Jede Etappe enthält Kapitel,
+Werkstattbögen und Lösungen.
+
+Die Bogenprüfung läuft je PDF: Doppelseiten beginnen auf einer geraden
+PDF-Seite, der Bastelbogen auf einer ungeraden mit freier Rückseite. Das
+stimmt nur, wenn ab Seite 1 doppelseitig gedruckt wird (lange Kante).
+
+Die Lösungen stecken im selben PDF wie die Etappe. Wer sie Greta nicht
+mitgeben will, druckt nur bis zur Seite vor „Lösungen“.
