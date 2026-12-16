@@ -2,9 +2,9 @@
 % Auszug-Helper — rendert die Etappen \auszugvon .. \auszugbis samt
 % Anhängen und Lösungen als schlankes PDF für einen Besuchstag.
 %
-% Ein Besuchstag umfasst mehrere Etappen (anders als im Schwesterbuch,
-% wo ein Auszug genau eine Etappe war). Kein Vorwort, kein
-% Inhaltsverzeichnis, kein Glossar.
+% Master: chiffrenland-etappeN.tex (eine Etappe) und
+% chiffrenland-einfuehrung.tex (setzt \auszugnureinfuehrung).
+% Kein Vorwort, kein Inhaltsverzeichnis, kein Glossar.
 % =============================================================
 
 \input{praeambel}
@@ -22,27 +22,38 @@
 
 \pagestyle{scrheadings}
 
-% Kapitel-Counter so setzen, dass die erste Etappe ihre echte Nummer bekommt.
-\setcounter{chapter}{\numexpr\auszugvon-1\relax}
+\ifdefined\auszugnureinfuehrung
+  % Nur die Einführung: kein Anhang, keine Lösungen.
+  \input{einfuehrung}
+\else
+  % Kapitel-Counter so setzen, dass die erste Etappe ihre echte Nummer bekommt.
+  \setcounter{chapter}{\numexpr\auszugvon-1\relax}
 
-\foreach \etappennr in {\auszugvon,...,\auszugbis}{%
-  \input{kapitel/etappe\etappennr}%
-}
+  \foreach \etappennr in {\auszugvon,...,\auszugbis}{%
+    \input{kapitel/etappe\etappennr}%
+  }
 
-\appendix
+  % Die Bögen prüfen ihre Seitenlage an der PDF-Seite dieses Auszugs:
+  % Doppelseiten beginnen links, Bastelbögen auf einer Vorderseite. Das gilt,
+  % wenn der Auszug ab Seite 1 doppelseitig gedruckt wird.
+  \appendix
 
-\foreach \etappennr in {\auszugvon,...,\auszugbis}{%
-  \IfFileExists{anhang/etappe\etappennr.tex}{%
-    \input{anhang/etappe\etappennr}%
-  }{}%
-}
+  \foreach \etappennr in {\auszugvon,...,\auszugbis}{%
+    \IfFileExists{anhang/etappe\etappennr.tex}{%
+      \input{anhang/etappe\etappennr}%
+    }{}%
+  }
 
-\chapter*{Lösungen}
-\foreach \etappennr in {\auszugvon,...,\auszugbis}{%
-  \IfFileExists{loesungen/etappe\etappennr.tex}{%
-    \input{loesungen/etappe\etappennr}%
-  }{}%
-}
+  % Ohne Kapitelnummer hieße der Abschnitt sonst „.1“.
+  \setcounter{secnumdepth}{0}
+  \chapter*{Lösungen}
+  \markboth{Lösungen}{Lösungen}
+  \foreach \etappennr in {\auszugvon,...,\auszugbis}{%
+    \IfFileExists{loesungen/etappe\etappennr.tex}{%
+      \input{loesungen/etappe\etappennr}%
+    }{}%
+  }
+\fi
 
 \bildnachweis
 

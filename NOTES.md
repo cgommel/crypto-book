@@ -287,3 +287,18 @@ ab 20 etwas schlechter, von Hand unangenehm.
   muss `prosa.txt` nicht nachziehen, die Zahlen bleiben dann aber an den
   alten Text gebunden.
 - Etappe 3 (Vigenère, Carrolls Chiffre, Rätsel zum Mitnehmen) fehlt.
+
+## 2026-12-16 — Einzel-PDFs für Gretas ersten Besuchstag
+
+`make auszuege` baut `pdf/chiffrenland-einfuehrung.pdf`,
+`chiffrenland-etappe1.pdf` und `chiffrenland-etappe2.pdf` (Master
+`latex/chiffrenland-*.tex` über `auszug-rumpf.tex`; `make alles` nimmt sie mit,
+damit liegen sie auch in den CI-Artefakten). Jede Etappe enthält Kapitel,
+Werkstattbögen und Lösungen.
+
+Die Bogenprüfung läuft je PDF: Doppelseiten beginnen auf einer geraden
+PDF-Seite, der Bastelbogen auf einer ungeraden mit freier Rückseite. Das
+stimmt nur, wenn ab Seite 1 doppelseitig gedruckt wird (lange Kante).
+
+Die Lösungen stecken im selben PDF wie die Etappe. Wer sie Greta nicht
+mitgeben will, druckt nur bis zur Seite vor „Lösungen“.

@@ -20,14 +20,17 @@ BUILD_DIR  := build/latex
 PDF_DIR    := pdf
 HAUPTBUCH  := alice-und-bob-im-chiffrenland
 
-.PHONY: all alles buch gitinfo clean shell test-code container container-clean
+# Auszüge zum Einzeldruck: je ein Master latex/<name>.tex über auszug-rumpf.tex.
+AUSZUEGE   := chiffrenland-einfuehrung chiffrenland-etappe1 chiffrenland-etappe2
+
+.PHONY: all alles buch auszuege $(AUSZUEGE) gitinfo clean shell test-code container container-clean
 
 all: buch
 
 # `make alles` baut jedes PDF, das CI und Release hochladen. Im Moment ist
 # das nur das Hauptbuch; Auszüge pro Besuchstag und Werkstattbögen kommen
 # hier dazu, sobald es sie gibt.
-alles: buch
+alles: buch auszuege
 
 # --- Hauptbuch -------------------------------------------------------
 # latexmk gibt beim Cold-Start einen non-zero Exit-Code zurück, obwohl
@@ -49,6 +52,22 @@ buch: test-code gitinfo
 	    echo "FEHLER: Ein Bogen passt nicht auf sein Blatt (Bastelbogen: Ausschneiden würde Inhalt zerstören)."; exit 1; fi
 	@grep -E "(Bastel|Werkstatt)bogen ok" $(BUILD_DIR)/$(HAUPTBUCH).log || true
 	@test -f $(PDF_DIR)/$(HAUPTBUCH).pdf && echo "OK $(PDF_DIR)/$(HAUPTBUCH).pdf"
+
+# --- Auszüge ---------------------------------------------------------
+# `make auszuege` baut Einführung und jede Etappe als eigenes PDF. Die
+# Bogenprüfung läuft für jedes PDF einzeln, weil die Seitenlage (links/rechts,
+# Vorder-/Rückseite) vom jeweiligen PDF abhängt, nicht vom Buch.
+auszuege: $(AUSZUEGE)
+
+$(AUSZUEGE): test-code gitinfo
+	mkdir -p $(BUILD_DIR)/kapitel $(PDF_DIR) $(LATEX_DIR)/.snippets
+	-cd $(LATEX_DIR) && latexmk -f $@.tex
+	@cp $(BUILD_DIR)/$@.pdf $(PDF_DIR)/
+	@if grep -qE "(Bastel|Werkstatt)bogen-Fehler" $(BUILD_DIR)/$@.log; then \
+	    grep -E "(Bastel|Werkstatt)bogen-Fehler" $(BUILD_DIR)/$@.log; \
+	    echo "FEHLER: Ein Bogen passt in $@ nicht auf sein Blatt."; exit 1; fi
+	@grep -E "(Bastel|Werkstatt)bogen ok" $(BUILD_DIR)/$@.log || true
+	@test -f $(PDF_DIR)/$@.pdf && echo "OK $(PDF_DIR)/$@.pdf"
 
 # --- Code-Sanity ----------------------------------------------------
 # Syntaxprüfung aller Python-Snippets vor dem LaTeX-Build.

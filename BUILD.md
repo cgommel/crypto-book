@@ -1,5 +1,5 @@
 ---
-stand: a54c761
+stand: b773f09
 datum: 2026-12-14
 ---
 
@@ -13,6 +13,7 @@ stammt aus dem Schwesterprojekt `redundancy-book`.
 
 ```bash
 make             # Hauptbuch nach pdf/alice-und-bob-im-chiffrenland.pdf
+make auszuege    # Einführung und jede Etappe einzeln nach pdf/chiffrenland-*.pdf
 make test-code   # prüft die Python-Snippets syntaktisch
 make clean       # entfernt build/latex/ und pdf/
 ```
