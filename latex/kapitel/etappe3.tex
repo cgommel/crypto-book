@@ -1,0 +1,554 @@
+\chapter{Etappe 3 — Ein Grinsen ohne Katze}
+% Beide Briefe, alle Geheimtexte, Abstände, Indizes und Trefferquoten
+% kommen aus latex/scripts/etappe3_material.py.
+\input{abbildungen/etappe3/werte}
+
+\begin{auftakt}{Besuchstag 1 · Nachmittag}
+Alice und Bob haben deinen Brecher gesehen und geantwortet. In ihrem
+neuen Brief gibt es kein E mehr, das man finden könnte: Die Strichliste
+ist flach, und die Deutschpunkte bleiben stumm. Aber du kennst die
+Grinsekatze. Wenn sie verschwindet, bleibt ihr Grinsen noch eine Weile
+in der Luft hängen. Auch in diesem Brief ist etwas hängen geblieben,
+und daran ziehst du ihn heute Nachmittag heraus.
+\end{auftakt}
+
+\begin{lernziele}{Am Ende von Etappe 3 kannst du …}
+\item einen Text mit einem \textbf{Schlüsselwort} ver- und
+  entschlüsseln, von Hand und in Python
+\item erklären, warum die Häufigkeitsanalyse an dieser Chiffre abprallt
+\item aus wiederholten Buchstabengruppen die \textbf{Länge} des
+  Schlüsselworts ablesen
+\item mit dem \textbf{Koinzidenzindex} messen, ob ein Text mit einem
+  einzigen Alphabet verschlüsselt wurde oder mit mehreren
+\item eine Chiffre brechen, die dreihundert Jahre lang als unbrechbar
+  galt
+\end{lernziele}
+
+\material{Bleistift, Radiergummi, deine Chiffrierscheibe vom Vormittag,
+die Werkstattbögen aus dem Anhang zu dieser Etappe, ein Laptop mit
+Thonny, deine Datei \texttt{brecher.py} vom Mittag und die Dateien
+\texttt{brief.txt}, \texttt{raetsel.txt} und \texttt{prosa.txt}.}
+
+% =============================================================
+\section{Post von Alice und Bob\dauer{10}}
+% =============================================================
+
+Das Weiße Kaninchen hat einen neuen Brief gebracht. Du findest ihn auf
+dem ersten Werkstattbogen zu dieser Etappe und als Datei
+\texttt{brief.txt}. Er hat \vgbrieflaenge{} Buchstaben und beginnt so:
+
+\begin{center}
+\texttt{\vggeheimanfang}
+\end{center}
+
+Die Wortlücken fehlen. Am Vormittag haben dir die kurzen Wörter zu viel
+verraten; den Fehler machen Alice und Bob nicht noch einmal. Aber
+Lücken hin oder her: Du hast einen Brecher. Lass ihn los.
+
+% Seitenwechsel: sonst bleibt vom Code nur die erste Zeile auf dieser Seite.
+\clearpage
+\begin{pythoneinheit}{1}{Der Brecher findet nichts}
+Lege eine neue Datei \texttt{vigenere.py} an. Kopiere aus
+\texttt{brecher.py} das \texttt{ALPHABET}, die Tabelle
+\texttt{DEUTSCH} und die Funktionen \texttt{caesar},
+\texttt{deutschpunkte} und \texttt{caesar\_brechen} hinein. Dann tippe
+darunter:
+
+\pythoncodeteil{etappe3/vigenere.py}{brief}
+
+\paragraph{Aufgabe 1.1.} Was meldet der Brecher? Vergleiche die
+Punktzahl seiner besten Zeile mit deiner Messlatte vom Mittag: Deutsch
+\vgpunktedeutsch, Buchstabensalat \vgpunktesalat.
+
+\paragraph{Aufgabe 1.2.} Sieh dir die Zählung an. Welcher Buchstabe ist
+der häufigste, und wie oft kommt er vor? Wie oft müsste ein E in einem
+deutschen Text mit \vgbrieflaenge{} Buchstaben stehen? Und welcher
+Buchstabe ist der seltenste?
+
+\paragraph{Aufgabe 1.3.} Stell eine Vermutung auf, bevor du
+weiterliest: Was müssen Alice und Bob mit dem E gemacht haben, damit so
+eine Zählung herauskommt?
+\end{pythoneinheit}
+
+Am Vormittag hattest du es mit einer Verkleidung zu tun, die jeder
+Buchstabe den ganzen Brief über trug. Deshalb konntest du zählen: Wer
+am häufigsten auftrat, war das E, egal in welchem Kostüm. In diesem
+Brief ragt niemand mehr heraus. Entweder ist es gar kein Deutsch, oder
+das E wechselt unterwegs das Kostüm.
+
+% =============================================================
+\section{Ein Wort als Schlüssel\dauer{25}}
+% =============================================================
+
+Die Schwäche der Chiffrierscheibe war nicht die Scheibe. Die Schwäche
+war, dass sie stillstand. Alice hat sie einmal eingestellt und dann den
+ganzen Brief damit geschrieben; aus jedem E wurde derselbe
+Geheimbuchstabe.
+
+Die Abhilfe liegt nahe: Nach jedem Buchstaben wird die Scheibe
+verstellt. Damit Bob mitkommt, muss er wissen, wie weit. Das sagt ihm
+ein \textbf{Schlüsselwort}. Jeder Buchstabe des Worts steht für eine
+Verschiebung: A für 0, B für 1, C für 2 und so weiter bis Z für 25.
+
+Ein Beispiel mit dem Schlüsselwort \texttt{HUT}. Du schreibst es unter
+den Klartext, immer wieder von vorn:
+
+\begin{center}
+\ttfamily
+\begin{tabular}{@{}l*{5}{c}@{}}
+\normalfont\sffamily\small Klartext    & A & L & I & C & E \\
+\normalfont\sffamily\small Schlüssel   & H & U & T & H & U \\
+\normalfont\sffamily\small Verschiebung & \normalfont 7 & \normalfont 20 & \normalfont 19 & \normalfont 7 & \normalfont 20 \\
+\normalfont\sffamily\small Geheimtext  & H & F & B & J & Y \\
+\end{tabular}
+\end{center}
+
+Das A rückt um 7 Plätze und wird zum H. Das L rückt um 20 Plätze,
+läuft hinter dem Z wieder beim A weiter und landet auf dem F. Jeder
+Buchstabe bekommt seine eigene kleine Teegesellschaft.
+
+Mit der Chiffrierscheibe geht das ohne Rechnen. Dreh die innere Scheibe
+so, dass der Schlüsselbuchstabe unter dem äußeren A steht. Dann liest
+du wie am Vormittag: außen der Klartext, innen der Geheimtext. Für den
+nächsten Buchstaben drehst du weiter zum nächsten Schlüsselbuchstaben.
+
+\begin{merksatz}{Vigenère-Chiffre}
+Der Schlüssel ist ein Wort. Der erste Buchstabe des Texts wird so weit
+verschoben, wie der erste Buchstabe des Schlüsselworts sagt, der zweite
+so weit wie der zweite. Ist das Wort zu Ende, beginnt es von vorn. Zum
+Entschlüsseln verschiebt man jeden Buchstaben um dieselbe Strecke
+zurück.
+\end{merksatz}
+
+Die Chiffre trägt den Namen des Franzosen Blaise de Vigenère, der 1586
+ein Buch über Geheimschriften veröffentlichte. Beschrieben hatte sie
+schon 1553 der Italiener Giovan Battista Bellaso. Mit den Namen ist es
+in der Kryptographie oft so: Hängen bleibt nicht, wer zuerst da war.
+
+\begin{bleistiftuebung}{1}{Ein Wort als Schlüssel}
+Auf dem Werkstattbogen „Das Quadrat und das Schlüsselwort“ findest du
+Raster für diese Übung. Nimm die Chiffrierscheibe oder das
+\textbf{Vigenère-Quadrat}, das dort abgedruckt ist: In der Zeile des
+Schlüsselbuchstabens und der Spalte des Klartextbuchstabens steht der
+Geheimbuchstabe.
+
+\begin{enumerate}[label=(\alph*), leftmargin=*]
+\item Verschlüssele \texttt{\vgbleiklar} mit dem Schlüsselwort
+  \texttt{\vgbleiwort}. Die Wortlücken bleiben stehen und verbrauchen
+  keinen Schlüsselbuchstaben.
+\item Im Klartext stehen drei E. Was ist aus ihnen geworden? Und
+  umgekehrt: Im Geheimtext steht dreimal dasselbe \texttt{\vgbleidoppelt}.
+  Welche Klartextbuchstaben stecken dahinter? Was bedeutet beides für
+  eine Strichliste?
+\item Die Antwort kommt mit demselben Schlüsselwort:
+  \texttt{\vgantwortgeheim}. Entschlüssele sie.
+\item Sieh dir das Quadrat an. Was ist jede einzelne seiner Zeilen?
+  Welche Zeile hast du am Vormittag für
+  \texttt{FOLGE DEM WEISSEN KANINCHEN} benutzt?
+\item Wie viele Schlüsselwörter aus fünf Buchstaben gibt es? Es müssen
+  keine richtigen Wörter sein. Vergleiche mit den 26 Schlüsseln der
+  Verschiebechiffre und mit den $26!$ Schlüsseln der
+  Buchstabenersetzung. Was hast du am Vormittag über große
+  Schlüsselräume gelernt?
+\item Der letzte Geheimtext auf dem Bogen ist viel älter als die
+  anderen, und sein Schlüsselwort ist \texttt{\vgcarrollwort}.
+  Entschlüssele die ersten \vgcarrollvonhand{} Buchstaben. In welcher
+  Sprache ist die Nachricht geschrieben?
+\end{enumerate}
+\end{bleistiftuebung}
+
+\begin{randblock}{Lewis Carroll und die Alphabet-Chiffre}
+
+Der Mann, der Alice ins Kaninchenloch geschickt hat, hieß eigentlich
+Charles Dodgson und unterrichtete Mathematik in Oxford. 1868, drei
+Jahre nach „Alice im Wunderland“, beschrieb er unter dem Titel „The
+Alphabet-Cipher“ genau diese Chiffre, samt einem Quadrat aus 26
+Alphabeten. Sein Beispiel ist der Geheimtext aus Aufgabe~(f), sein
+Schlüsselwort \emph{vigilance}, Wachsamkeit. Ohne das Schlüsselwort,
+schrieb er, sei es unmöglich, die Nachricht zu entziffern.
+
+Merk dir diesen Satz. Wir kommen darauf zurück.
+\end{randblock}
+
+% =============================================================
+\section{Vigenère in Python\dauer{15}}
+% =============================================================
+
+\begin{pythoneinheit}{2}{Die Scheibe dreht sich}
+Die neue Funktion braucht fast nichts Neues. Sie benutzt deine alte
+Funktion \texttt{caesar} für jeden Buchstaben einzeln und zählt mit, an
+welcher Stelle des Schlüsselworts sie gerade ist. Ergänze
+\texttt{vigenere.py}:
+
+\pythoncodeteil{etappe3/vigenere.py}{vigenere}
+
+\paragraph{Aufgabe 2.1.} Prüfe damit deine Ergebnisse aus
+Bleistift-Übung~1\,(a) und (c). Wozu braucht die Funktion die Variable
+\texttt{nummer}? Warum genügt es nicht, die Buchstaben des Texts selbst
+durchzuzählen?
+
+\paragraph{Aufgabe 2.2.} Entschlüssele Carrolls Nachricht ganz:
+\begin{center}
+\texttt{\vgcarrollgeheim}
+\end{center}
+
+\paragraph{Aufgabe 2.3.} Was tut \texttt{vigenere(text, "D")}? Und
+\texttt{vigenere(text, "A")}? Welche alte Bekannte steckt also in der
+neuen Chiffre?
+
+\paragraph{Aufgabe 2.4.} Verschlüssele zwölf E am Stück,
+\texttt{"EEEEEEEEEEEE"}, mit dem Schlüsselwort \texttt{\vgbleiwort}.
+Was siehst du? Was könnte die Grinsekatze aus diesem Geheimtext lesen?
+
+\paragraph{Aufgabe 2.5.} Verschlüssele mit demselben Schlüsselwort
+\texttt{"DIEKATZEDIEMAUS"} und danach \texttt{"DIEMAUSDIEKATZE"}. In
+beiden Sätzen steht zweimal \texttt{DIE}. In welchem der beiden
+Geheimtexte sieht man das, in welchem nicht? Finde heraus, woran es
+liegt.
+
+\begin{tipp}
+Zähle, an welchen Plätzen die beiden \texttt{DIE} beginnen, und denk an
+die Länge des Schlüsselworts.
+\end{tipp}
+\end{pythoneinheit}
+
+Was du in Aufgabe 2.5 gesehen hast, ist der Riss in der Chiffre. Er ist
+schmal, aber er reicht. Die Scheibe dreht sich zwar nach jedem
+Buchstaben, doch sie dreht sich im Kreis: Nach so vielen Schritten, wie
+das Schlüsselwort Buchstaben hat, steht sie wieder genau so wie zuvor.
+Die Katze ist verschwunden. Das Grinsen kehrt in festen Abständen
+wieder.
+
+% =============================================================
+\section{Die verräterische Wiederholung\dauer{25}}
+% =============================================================
+
+Trifft ein Wort zweimal auf dieselbe Stelle des Schlüsselworts, dann
+wird es zweimal gleich verschlüsselt. Das passiert genau dann, wenn der
+Abstand zwischen den beiden Stellen ein Vielfaches der Schlüssellänge
+ist. In einem langen Brief mit vielen \texttt{DER}, \texttt{UND} und
+\texttt{SCH} kommt das immer wieder vor.
+
+Jetzt dreh den Gedanken um. Du kennst den Klartext nicht, aber du
+siehst im Geheimtext eine Buchstabengruppe, die zweimal vorkommt. Dann
+steht dahinter vermutlich zweimal dasselbe Stück Klartext, und der
+Abstand der beiden Fundstellen ist ein Vielfaches der Schlüssellänge.
+Ein einzelner Abstand verrät noch wenig. Mehrere zusammen verraten die
+Länge.
+
+\begin{angriff}{1}{Wie lang ist das Schlüsselwort?}
+Schlag den ersten Werkstattbogen auf: links der Brief, rechts das
+Protokoll.
+
+\begin{enumerate}[label=(\alph*), leftmargin=*]
+\item \textbf{Messen.} Im Brief sind \vggruppenzahl{}
+  Buchstabengruppen farbig markiert, die doppelt vorkommen; die beiden
+  Fundstellen tragen denselben Kennbuchstaben. Den Platz eines
+  Buchstabens im Brief findest du so: Zahl am linken Rand plus Zahl
+  über der Spalte. Trage für jede Gruppe die Plätze ihrer ersten
+  Buchstaben und den Abstand ins Protokoll ein.
+
+\item \textbf{Teilen.} Kreuze für jeden Abstand an, durch welche der
+  Zahlen 2 bis 10 er sich teilen lässt.
+
+\item \textbf{Lesen.} Eine Spalte deiner Kreuze ist fast voll. Welche?
+  Wie lang ist also das Schlüsselwort vermutlich? Eine Gruppe tanzt
+  aus der Reihe. Was unterscheidet sie von den anderen?
+
+\item \textbf{Der Zufall.} Dass zwei Stellen im Geheimtext
+  übereinstimmen, kann auch Zufall sein. Schätze, wie oft: Für drei
+  Buchstaben gibt es $26^3$ Möglichkeiten. Wie viele Paare von Stellen
+  gibt es in einem Brief mit \vgbrieflaenge{} Buchstaben? Wie viele
+  zufällige Übereinstimmungen von Dreiergruppen sind demnach zu
+  erwarten, und wie viele von Vierergruppen?
+
+  \begin{tipp}
+  Die erste Stelle kannst du auf rund \vgbrieflaenge{} Arten wählen,
+  die zweite auf eine weniger. Jedes Paar hast du dann doppelt gezählt.
+  \end{tipp}
+
+\item \textbf{Der Computer sucht.} Du hast die Gruppen ausgewertet,
+  die wir für dich markiert haben. Python findet alle. Ergänze
+  \texttt{vigenere.py}:
+
+\pythoncodeteil{etappe3/vigenere.py}{abstaende}
+
+  Trage die Ausgabe in die Tabelle auf dem Protokoll ein. Wie viele
+  Abstände gibt es, und wie viele davon passen zu deiner Vermutung
+  aus~(c)? Passt die Zahl der Ausreißer zu deiner Schätzung aus~(d)?
+
+\item \textbf{Die Gegenprobe.} Auch 2 und 10 bekommen viele Treffer.
+  Warum? Woran siehst du, dass das Schlüsselwort nicht 10 Buchstaben
+  hat? Und was liefert \texttt{abstaende(brief, 4)}?
+\end{enumerate}
+\end{angriff}
+
+Dieser Angriff heißt \textbf{Kasiski-Test}, nach dem preußischen Major
+Friedrich Kasiski. Er hat ihn 1863 in einem Buch über Geheimschriften
+veröffentlicht. Rechne nach: Das war fünf Jahre, bevor Lewis Carroll
+schrieb, ohne das Schlüsselwort sei seine Chiffre unmöglich zu
+entziffern.
+
+% =============================================================
+\section{Zwei Griffe in den Sack\dauer{20}}
+% =============================================================
+
+Der Kasiski-Test hat einen Haken: Er braucht Glück. Wiederholt sich im
+Klartext zufällig nichts an passender Stelle, dann gibt es nichts zu
+messen. Du hast am Mittag gelernt, was eine Kryptographin in so einem
+Fall tut. Sie sucht sich eine Kennzahl.
+
+Die Deutschpunkte helfen hier nicht weiter, denn sie brauchen den
+Klartext. Gesucht ist eine Zahl, die dem \emph{Geheimtext} ansieht, ob
+er aus einer einzigen Verkleidung besteht oder aus mehreren, die
+einander abwechseln. So eine Zahl gibt es, und du rechnest sie zuerst
+von Hand aus.
+
+\begin{bleistiftuebung}{2}{Zwei Griffe in den Sack}
+Schreibe jeden Buchstaben eines Texts auf ein Kärtchen und wirf alle
+Kärtchen in einen Sack. Dann greifst du zweimal hinein, ohne
+hinzusehen, und ziehst zwei Kärtchen. Wie wahrscheinlich ist es, dass
+auf beiden derselbe Buchstabe steht?
+
+\begin{enumerate}[label=(\alph*), leftmargin=*]
+\item Der Text ist \texttt{ANANAS}. Wie viele Möglichkeiten gibt es,
+  erst ein Kärtchen zu ziehen und dann ein zweites? Bei wie vielen
+  davon ziehst du zweimal ein A, bei wie vielen zweimal ein N? Wie groß
+  ist also die Wahrscheinlichkeit für ein gleiches Paar, in Prozent?
+
+\item Schreibe das als Formel für einen beliebigen Text mit $N$
+  Buchstaben, in dem das A $n_{\mathrm A}$-mal vorkommt, das B
+  $n_{\mathrm B}$-mal und so weiter.
+
+\item Jetzt ein sehr langer deutscher Text. 17,4\,\% seiner Kärtchen
+  tragen ein E. Wie wahrscheinlich ist es ungefähr, zweimal ein E zu
+  ziehen? Stell dir dieselbe Rechnung für alle 26 Buchstaben vor und
+  zähle zusammen. Die Summe kennst du schon. Woher?
+
+\item Und ein sehr langer Text aus reinem Zufall, in dem alle 26
+  Buchstaben gleich oft vorkommen?
+
+\item Der deutsche Text wird mit der Chiffrierscheibe verschlüsselt,
+  alles mit derselben Einstellung. Was passiert mit der
+  Wahrscheinlichkeit für ein gleiches Paar? Was passiert bei einer
+  Buchstabenersetzung wie am Vormittag?
+
+\item Und was passiert bei Vigenère? Überlege, was aus zwei E wird,
+  die an verschiedenen Stellen des Schlüsselworts stehen.
+\end{enumerate}
+\end{bleistiftuebung}
+
+\begin{merksatz}{Koinzidenzindex}
+Der Koinzidenzindex eines Texts ist die Wahrscheinlichkeit, dass zwei
+blind herausgegriffene Buchstaben gleich sind. Deutsch hat
+\vgindexdeutsch\,\%, Buchstabensalat \vgindexzufall\,\%. Eine
+Verkleidung, die jeden Buchstaben immer gleich ersetzt, ändert den
+Index nicht.
+\end{merksatz}
+
+Koinzidenz heißt Zusammentreffen. Der amerikanische Kryptologe William
+Friedman hat diese Kennzahl Anfang der 1920er-Jahre eingeführt. Sie
+kann etwas, das die Deutschpunkte nicht können: Sie erkennt Deutsch,
+ohne es zu lesen, sogar durch eine Verkleidung hindurch. Sie fragt
+nicht, \emph{welche} Buchstaben häufig sind. Sie fragt nur, \emph{ob}
+manche viel häufiger sind als andere.
+
+\begin{pythoneinheit}{3}{Der Koinzidenzindex}
+Ergänze \texttt{vigenere.py}:
+
+\pythoncodeteil{etappe3/vigenere.py}{index}
+
+\paragraph{Aufgabe 3.1.} Stimmt die erste Ausgabe mit deiner Rechnung
+aus Bleistift-Übung~2\,(a) überein? Vergleiche die Funktion mit deiner
+Formel aus~(b).
+
+\paragraph{Aufgabe 3.2.} Miss den Index von vier Texten und halte die
+Werte auf dem Protokoll fest: \texttt{prosa.txt}, \texttt{prosa.txt}
+mit \texttt{caesar} verschlüsselt, den Brief vom Vormittag
+(\texttt{chiffrat.txt}) und den neuen Brief. Was sagen dir die Zahlen
+über jeden der vier?
+
+\begin{tipp}
+\texttt{prosa.txt} liest du ein wie am Mittag in
+\texttt{brecher.py}.
+\end{tipp}
+
+Der neue Brief liegt zwischen Deutsch und Salat. Das passt zu einem
+Text, in dem sich mehrere Verkleidungen abwechseln. Nimm nun an, das
+Schlüsselwort hätte fünf Buchstaben. Dann gehören der 1., 6., 11.,
+16.~Buchstabe des Briefs zusammen: Sie wurden alle mit dem ersten
+Schlüsselbuchstaben verschoben. Zieh sie heraus, und du hältst einen
+gewöhnlichen Cäsar-Text in der Hand, mit dem Index von Deutsch. Stimmt
+die Annahme nicht, dann hast du Buchstaben aus verschiedenen
+Verkleidungen gemischt, und der Index bleibt unten.
+
+In Python zieht \texttt{text[nummer::laenge]} genau diese Buchstaben
+heraus: beginnend am Platz \texttt{nummer} jeden
+\texttt{laenge}-ten. Ergänze:
+
+\pythoncodeteil{etappe3/vigenere.py}{spalten}
+
+\paragraph{Aufgabe 3.3.} Trage die zwölf Werte ins Protokoll ein und
+zeichne die Balken. Bei welchen Längen springt der Index auf deutsches
+Niveau? Passt das zu deinem Ergebnis aus Angriff~1?
+
+\paragraph{Aufgabe 3.4.} Warum springt der Index bei \emph{zwei}
+Längen? Und warum liegt er bei allen anderen fast gleich tief?
+\end{pythoneinheit}
+
+Zwei Wege, ein Ergebnis. Der Kasiski-Test hat nach einem Muster
+gesucht, der Index hat gemessen. Wenn beide dasselbe sagen, darfst du
+es glauben.
+
+% =============================================================
+\section{Jede Spalte ein Cäsar\dauer{15}}
+% =============================================================
+
+Sieh dir den Brief auf dem Werkstattbogen noch einmal an. Er steht in
+Zeilen zu \vgrasterbreite{} Buchstaben, und \vgrasterbreite{} ist ein Vielfaches von 5. Alle
+Buchstaben, die in der ersten Spalte untereinanderstehen, wurden also
+mit demselben Schlüsselbuchstaben verschlüsselt. In der sechsten Spalte
+stehen noch einmal solche, in der elften wieder. Zusammen ist das ein
+Fünftel des Briefs, und für dieses Fünftel hat die Scheibe stillgestanden.
+
+Eine Chiffre, bei der die Scheibe stillsteht, hast du heute schon
+zweimal gebrochen.
+
+\begin{angriff}{2}{Jede Spalte ein Cäsar}
+\begin{enumerate}[label=(\alph*), leftmargin=*]
+\item \textbf{Ansehen.} Lass dir \texttt{brief[0::5]} ausgeben. Wie
+  viele Buchstaben sind das? Miss ihren Koinzidenzindex. Welcher
+  Buchstabe ist der häufigste, und wie viel Prozent macht er aus?
+
+\item \textbf{Die erste Spalte.} Was sagt \texttt{caesar\_brechen}
+  zu diesen Buchstaben? Die Zahl, die herauskommt, ist eine
+  Verschiebung. Welcher Buchstabe des Schlüsselworts gehört dazu?
+
+\item \textbf{Alle fünf.} Mach dasselbe mit \texttt{brief[1::5]} bis
+  \texttt{brief[4::5]} und trage die fünf Schlüsselbuchstaben ins
+  Protokoll ein. Wer im Wunderland heißt so?
+
+\item \textbf{Der Brief.} Ergänze \texttt{vigenere.py}:
+
+\pythoncodeteil{etappe3/vigenere.py}{brechen}
+
+  Lies den Brief. Die Wortlücken musst du dir denken.
+
+\item \textbf{Kontrolle von Hand.} Entschlüssele die ersten zehn
+  Buchstaben auf dem Werkstattbogen mit der Chiffrierscheibe. Einem
+  Programm, das du selbst geschrieben hast, darfst du trauen, wenn du
+  es einmal nachgerechnet hast.
+
+\item \textbf{Die Abkürzung.} Alice und Bob beginnen ihre Briefe immer
+  gleich. Angenommen, du hättest das geahnt: Der Geheimtext beginnt mit
+  \texttt{\vgcribgeheim}, der Klartext vermutlich mit
+  \texttt{\vgcribklar}. Wie weit wurde jeder der fünf Buchstaben
+  verschoben? Was steht da?
+
+\item \textbf{Alles zusammen.} Schreibe eine Funktion
+  \texttt{laenge\_raten(geheimtext)}, die die kürzeste Länge liefert,
+  bei der \texttt{index\_nach\_spalten} über 6 liegt. Setze sie mit
+  \texttt{vigenere\_brechen} zu einer Funktion
+  \texttt{vigenere\_knacken(geheimtext)} zusammen, die das
+  Schlüsselwort ganz ohne deine Hilfe findet.
+\end{enumerate}
+\end{angriff}
+
+Halte kurz fest, was in (f) passiert ist. Du hast fünf Buchstaben
+Klartext geraten und dafür das ganze Schlüsselwort bekommen, ohne
+Statistik und ohne Computer. Ein Stück Klartext, das die Angreiferin
+kennt oder errät, ist für jede Chiffre gefährlich. Beim nächsten Besuch
+wirst du sehen, dass an genau so etwas die berühmteste Chiffriermaschine
+der Geschichte gescheitert ist: an Funksprüchen, in denen immer wieder
+dieselben Wörter standen.
+
+\begin{angriff}{3}{Wie viel Text braucht die Katze? (Schnellspur)}
+Dein Angriff hat einen Brief mit \vgbrieflaenge{} Buchstaben und ein
+Schlüsselwort mit fünf Buchstaben gebrochen. Ob das immer klappt, weißt
+du damit noch nicht. Am Mittag hast du gelernt, wie man so etwas
+herausfindet.
+
+\begin{enumerate}[label=(\alph*), leftmargin=*]
+\item \textbf{Messen.} Ergänze \texttt{vigenere.py}:
+
+\pythoncodeteil{etappe3/vigenere.py}{messen}
+
+  Das Programm braucht ein paar Sekunden. Trage die 16 Trefferquoten in
+  die Tabelle auf dem Messbogen ein.
+
+\item \textbf{Lesen.} Wie viele Buchstaben Text braucht der Angriff
+  ungefähr pro Buchstabe des Schlüsselworts, um fast immer zu treffen?
+
+\item \textbf{Zu Ende denken.} Alice und Bob lesen deine Tabelle auch.
+  Was werden sie als Nächstes tun? Wie sähe das Schlüsselwort aus, an
+  dem dein Angriff mit Sicherheit scheitert, egal wie lang der Brief
+  ist?
+
+\item \textbf{Der eigene Fehler.} Bei Schlüsselwörtern mit drei
+  Buchstaben bleibt die Trefferquote unter 100\,\% hängen, auch wenn
+  der Text lang genug ist. Lass dir die Schlüsselwörter ausgeben, an
+  denen der Angriff scheitert, zusammen mit dem Wort, das er
+  stattdessen gefunden hat. Was haben sie gemeinsam? Woran liegt es?
+\end{enumerate}
+\end{angriff}
+
+% =============================================================
+\section{Reflexion und Ausblick\dauer{5}}
+% =============================================================
+
+\begin{lernziele}{Was du heute Nachmittag gelernt hast}
+\item Die \textbf{Vigenère-Chiffre} verschiebt jeden Buchstaben anders;
+  ein Schlüsselwort sagt, wie weit. Das E trägt viele Kostüme, die
+  Strichliste wird flach.
+\item Das Schlüsselwort \textbf{wiederholt sich}, und das ist die
+  Schwäche. Gleicher Klartext an gleicher Stelle des Schlüsselworts
+  ergibt gleichen Geheimtext.
+\item Die Länge des Schlüsselworts verrät sich zweimal: an den
+  Abständen wiederholter Gruppen (Kasiski) und am
+  \textbf{Koinzidenzindex} der Spalten.
+\item Kennt man die Länge, zerfällt die Chiffre in lauter
+  Cäsar-Chiffren. Ein schweres Problem wurde zu mehreren leichten, die
+  du schon lösen konntest.
+\item Ein erratenes Stück Klartext kann eine ganze Chiffre öffnen.
+\end{lernziele}
+
+\begin{randblock}{Drei Fragen zum Mitnehmen}
+
+\begin{enumerate}
+\item Alice verkleidet ihren Brief zuerst mit einer Buchstabenersetzung
+  wie am Vormittag und verschlüsselt das Ergebnis dann mit einem
+  Schlüsselwort. Welche deiner Werkzeuge funktionieren noch: der
+  Kasiski-Test, der Koinzidenzindex der Spalten, der Spaltenbruch mit
+  \texttt{caesar\_brechen}?
+\item Lewis Carroll hielt seine Chiffre 1868 für unlösbar. Fünf Jahre
+  vorher stand der Angriff in einem Buch. Was folgt daraus für den
+  Satz „Das hat noch niemand geknackt“?
+\item Das Schlüsselwort darf sich nicht wiederholen, hast du in
+  Angriff~3 überlegt. Ein Schlüssel, der so lang ist wie die Nachricht,
+  ist aber unhandlich: Alice und Bob müssten ihn vorher austauschen und
+  dürften ihn nur einmal benutzen. Wie könnte eine \emph{Maschine} aus
+  einer kurzen Einstellung einen sehr langen Schlüssel machen?
+\end{enumerate}
+
+\end{randblock}
+
+\begin{randblock}{Rätsel zum Mitnehmen}
+
+Auf dem Werkstattbogen „Rätsel zum Mitnehmen“ und in der Datei
+\texttt{raetsel.txt} liegt ein zweiter Brief von Alice und Bob. Er hat
+\vgraetsellaenge{} Buchstaben und ein neues Schlüsselwort. Wie lang es
+ist, sagen wir dir nicht. Nur so viel: Es ist etwas, wofür der
+Hutmacher immer Zeit hat.
+\end{randblock}
+
+\begin{randblock}{Vorschau Besuchstag 2}
+
+Beim nächsten Besuch steht eine Maschine auf dem Tisch, die die dritte
+Frage beantwortet. Sie hat Walzen statt eines Schlüsselworts, dreht sie
+bei jedem Tastendruck weiter und wiederholt sich erst nach Tausenden
+von Buchstaben. Im Zweiten Weltkrieg hielten ihre Benutzer sie für
+unbrechbar. Du ahnst, wie das ausging.
+
+Bis dahin hast du einen Forschungsauftrag. Er steht auf dem letzten
+Werkstattbogen zu dieser Etappe: „Auf der Spur der Enigma“.
+\end{randblock}

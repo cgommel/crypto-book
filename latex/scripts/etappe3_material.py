@@ -113,7 +113,7 @@ def fundstellen(text: str, gruppe: str) -> list[int]:
     return [i + 1 for i in range(len(text) - len(gruppe) + 1) if text.startswith(gruppe, i)]
 
 
-def tex_raster(text: str, marken: dict[int, tuple[str, int]] | None = None) -> str:
+def tex_raster(text: str, marken: dict[int, tuple[str, int]] | None = None, h: float = 11.2) -> str:
     """Geheimtext als TikZ-Raster mit Platzangaben und Schreibzeile.
 
     Links steht der Platz des ersten Buchstabens der Zeile, oben der Versatz
@@ -121,7 +121,7 @@ def tex_raster(text: str, marken: dict[int, tuple[str, int]] | None = None) -> s
     ersten Buchstabens einer markierten Gruppe (Kennbuchstabe, Länge) zu.
     """
     marken = marken or {}
-    b, h = 4.7, 11.2  # Zellenbreite und Zeilenabstand in mm
+    b = 4.7  # Zellenbreite in mm; h ist der Zeilenabstand
     z = [
         "% Erzeugt von latex/scripts/etappe3_material.py -- nicht von Hand ändern.",
         r"\begin{tikzpicture}[x=1mm, y=1mm, every node/.style={inner sep=0pt}]",
@@ -135,7 +135,7 @@ def tex_raster(text: str, marken: dict[int, tuple[str, int]] | None = None) -> s
         x0, y0 = spalte * b, -zeile * h
         z.append(rf"\fill[\rasterfarbe!22] ({x0 + 0.15:.2f}, {y0 - 1.6:.2f}) rectangle ({x0 + laenge * b - 0.15:.2f}, {y0 - 6.0:.2f});")
         z.append(rf"\draw[\rasterfarbe!75!black, line width=0.3mm] ({x0 + 0.15:.2f}, {y0 - 1.6:.2f}) rectangle ({x0 + laenge * b - 0.15:.2f}, {y0 - 6.0:.2f});")
-        z.append(rf"\node[font=\sffamily\bfseries\tiny, text=\rasterfarbe!60!black, anchor=south west] at ({x0 + 0.2:.2f}, {y0 - 1.3:.2f}) {{{kennung}}};")
+        z.append(rf"\node[font=\sffamily\bfseries\scriptsize, text=\rasterfarbe!50!black, anchor=south west] at ({x0 + 0.2:.2f}, {y0 - 1.3:.2f}) {{{kennung}}};")
     for i, buchstabe in enumerate(text):
         zeile, spalte = divmod(i, RASTERBREITE)
         x, y = (spalte + 0.5) * b, -zeile * h
@@ -149,7 +149,7 @@ def tex_raster(text: str, marken: dict[int, tuple[str, int]] | None = None) -> s
 
 def tex_quadrat() -> str:
     """Das Vigenère-Quadrat: 26 Cäsar-Alphabete untereinander."""
-    b = 5.05  # Kantenlänge einer Zelle in mm
+    b = 4.7  # Kantenlänge einer Zelle in mm
     z = [
         "% Erzeugt von latex/scripts/etappe3_material.py -- nicht von Hand ändern.",
         r"\begin{tikzpicture}[x=1mm, y=1mm, every node/.style={inner sep=0pt}]",
@@ -169,7 +169,7 @@ def tex_quadrat() -> str:
             buchstabe = ALPHABET[(zeile + spalte) % 26]
             z.append(rf"\node[font=\ttfamily\footnotesize, anchor=base] at ({(spalte + 1.5) * b:.2f}, {-(zeile + 1.5) * b - 1.2:.2f}) {{{buchstabe}}};")
     z.append(rf"\node[font=\sffamily\scriptsize, anchor=south west] at ({b:.2f}, 1.0) {{Klartextbuchstabe $\rightarrow$}};")
-    z.append(rf"\node[font=\sffamily\scriptsize, anchor=south west, rotate=-90] at (-1.0, {-b:.2f}) {{Schlüsselbuchstabe $\rightarrow$}};")
+    z.append(rf"\node[font=\sffamily\scriptsize, anchor=north west, rotate=-90] at (-1.0, {-b:.2f}) {{Schlüsselbuchstabe $\rightarrow$}};")
     z.append(r"\end{tikzpicture}")
     return "\n".join(z) + "\n"
 
@@ -214,6 +214,7 @@ def main() -> None:
     pruefe(vigenere(klar, BRIEF_WORT) == geheim, "Gretas vigenere stimmt mit der Kontrollrechnung überein")
     pruefe(vigenere(geheim, BRIEF_WORT, -1) == klar, "Entschlüsseln mit richtung=-1 liefert den Brief")
     makro("vgbrieflaenge", len(klar))
+    makro("vgbrieflaengeminus", len(klar) - 1)
     makro("vgwort", BRIEF_WORT)
     makro("vgwortlaenge", len(BRIEF_WORT))
     makro("vgklartext", BRIEF)
@@ -278,6 +279,27 @@ def main() -> None:
     makro("vgantwortzellen", zellen(antwort_geheim))
     makro("vgschluesselzahl", f"{26 ** 5:,}".replace(",", "\\,"))
 
+    # Beispiele im Fließtext und in Python-Einheit 2.
+    pruefe(vigenere("ALICE", "HUT") == "HFBJY", "Textbeispiel: ALICE mit HUT wird HFBJY")
+    makro("vgbeispielgeheim", vigenere("ALICE", "HUT"))
+    lauter_e = vigenere("E" * 12, BLEI_WORT)
+    pruefe(lauter_e == caesar(BLEI_WORT, 4) * 3, f"zwölf E mit {BLEI_WORT}: {lauter_e}")
+    makro("vglautere", lauter_e)
+    makro("vglauterewort", caesar(BLEI_WORT, 4))
+    wied_a, wied_b = vigenere("DIEKATZEDIEMAUS", BLEI_WORT), vigenere("DIEMAUSDIEKATZE", BLEI_WORT)
+    pruefe(wied_a[0:3] == wied_a[8:11] and wied_b[0:3] != wied_b[7:10], f"Wiederholung: {wied_a} (Abstand 8), {wied_b} (Abstand 7)")
+    makro("vgwiedA", wied_a)
+    makro("vgwiedB", wied_b)
+    makro("vgwiedgruppe", wied_a[0:3])
+    makro("vgwiedanders", wied_b[7:10])
+    # Zufällige Wiederholungen: Überschlag für Angriff 1 (d).
+    paare = len(klar) * (len(klar) - 1) // 2
+    makro("vgpaare", f"{paare:,}".replace(",", "\\,"))
+    makro("vgpaaregerundet", f"{round(paare, -3):,}".replace(",", "\\,"))
+    makro("vgzufalldreier", komma(paare / 26 ** 3, 0))
+    makro("vgzufallvierer", komma(paare / 26 ** 4))
+    pruefe(4 < paare / 26 ** 3 < 7 and paare / 26 ** 4 < 0.3, f"Überschlag Zufallstreffer: Dreier {paare / 26 ** 3:.1f}, Vierer {paare / 26 ** 4:.2f}")
+
     # --- 2. Carroll 1868 ---
     pruefe(vigenere(CARROLL_KLAR, CARROLL_WORT) == CARROLL_GEHEIM, "Carrolls Beispiel: MEET ME ON TUESDAY ... mit VIGILANCE stimmt")
     makro("vgcarrollgeheim", CARROLL_GEHEIM)
@@ -312,18 +334,16 @@ def main() -> None:
         zeilen_loesung.append(f"{kennung} & \\texttt{{{gruppe}}} & {orte[0]} & {orte[1]} & {abstand} & {teiler} & \\texttt{{{klartext}}} \\\\")
         zeilen_bogen.append(f"{kennung} & \\ttfamily\\bfseries {gruppe} & & & " + "& " * 9 + "\\\\ \\hline")
     pruefe(reduce(gcd, echte) == len(BRIEF_WORT), f"größter gemeinsamer Teiler der echten Abstände {sorted(echte)} ist {len(BRIEF_WORT)}")
-    # Alle Gruppen mit vier und mehr Buchstaben, die sich wiederholen, sind entweder
-    # markiert oder liegen in einer markierten Gruppe (Behauptung im Auftrag: „alle
-    # Wiederholungen, die uns aufgefallen sind“ wäre sonst unvollständig).
     makro("vggruppenzahl", len(MARKIERT))
+    makro("vgrasterbreite", RASTERBREITE)
     makro("vgechteabstaende", ", ".join(str(a) for a in sorted(echte)))
-    (ZIEL / "brief.tex").write_text(tex_raster(geheim, marken), encoding="utf-8")
+    (ZIEL / "brief.tex").write_text(tex_raster(geheim, marken, h=12.6), encoding="utf-8")
     (ZIEL / "kasiski-loesung.tex").write_text(
         kopf + "\\begin{tabular}{@{}llrrrll@{}}\n\\toprule\n"
         "& Gruppe & 1. Platz & 2. Platz & Abstand & teilbar durch & Klartext \\\\\n\\midrule\n"
         + "\n".join(zeilen_loesung) + "\n\\bottomrule\n\\end{tabular}\n", encoding="utf-8")
     (ZIEL / "kasiski-bogen.tex").write_text(
-        kopf + "\\begin{tabular}{@{}c|p{17mm}|p{16mm}|p{16mm}|p{18mm}|" + "p{5.6mm}|" * 9 + "@{}}\n"
+        kopf + "\\begin{tabular}{@{}c|p{18mm}|p{17mm}|p{17mm}|p{19mm}|" + "p{6.4mm}|" * 9 + "@{}}\n"
         "& \\footnotesize Gruppe & \\footnotesize 1. Platz & \\footnotesize 2. Platz & \\footnotesize Abstand & "
         + " & ".join(f"\\footnotesize\\centering {t}" + ("\\arraybackslash" if t == 10 else "") for t in range(2, 11))
         + " \\\\ \\hline\n" + "\n".join(zeilen_bogen) + "\n\\end{tabular}\n", encoding="utf-8")
@@ -361,6 +381,10 @@ def main() -> None:
     pruefe(abs(werte["caesar"] - werte["klar"]) < 1e-9, "Cäsar ändert den Index nicht")
     pruefe(4.0 < werte["geheim"] < 4.8, f"Index des Geheimtexts {werte['geheim']:.2f}")
     makro("vgindexdeutsch", komma(index_deutsch))
+    # Messlatte der Deutschpunkte aus Etappe 2 (dieselben Zahlen); eigene Makros,
+    # weil der Auszug der Etappe 3 die Werte der Etappe 2 nicht lädt.
+    makro("vgpunktedeutsch", komma(index_deutsch))
+    makro("vgpunktesalat", komma(sum(deutsch.values()) / 26))
     makro("vgindexzufall", komma(index_zufall))
     makro("vgindexprosa", komma(werte["prosa"]))
     makro("vgindexklar", komma(werte["klar"]))

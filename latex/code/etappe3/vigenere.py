@@ -143,7 +143,7 @@ for laenge in range(1, 13):
 
 # region brechen
 def vigenere_brechen(geheimtext, laenge):
-    """Bricht jede Spalte für sich, als wäre sie ein Cäsar-Zettel."""
+    """Bricht jede Spalte wie einen Cäsar-Zettel."""
     schluesselwort = ""
     for nummer in range(laenge):
         spalte = geheimtext[nummer::laenge]

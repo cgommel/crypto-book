@@ -21,7 +21,7 @@ PDF_DIR    := pdf
 HAUPTBUCH  := alice-und-bob-im-chiffrenland
 
 # Auszüge zum Einzeldruck: je ein Master latex/<name>.tex über auszug-rumpf.tex.
-AUSZUEGE   := chiffrenland-einfuehrung chiffrenland-etappe1 chiffrenland-etappe2
+AUSZUEGE   := chiffrenland-einfuehrung chiffrenland-etappe1 chiffrenland-etappe2 chiffrenland-etappe3
 
 .PHONY: all alles buch auszuege $(AUSZUEGE) gitinfo clean shell test-code container container-clean
 
