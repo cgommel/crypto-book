@@ -325,9 +325,11 @@ brechen. Vorversuch mit Entwurf des Briefs: `latex/scripts/entwurf/etappe3_vorve
   51 % (5), 16 % (7), 5 % (9); bei 200: 94 / 96 / 69 / 51 %; bei 300:
   95 / 99 / 94 / 77 %; bei 500: 95 / 100 / 100 / 98 %.
 - **Carroll:** Schlüsselwort VIGILANCE, Klartext MEET ME ON TUESDAY EVENING AT
-  SEVEN ergibt nachgerechnet HMKBXEBPXPMYLLYRXIIQTOLTFGZZV. Dass das Carrolls
-  eigenes Beispiel von 1868 ist, stammt aus dem Gedächtnis und ist vor dem
-  Druck an der Quelle zu prüfen.
+  SEVEN ergibt nachgerechnet HMKBXEBPXPMYLLYRXIIQTOLTFGZZV. Am 2026-12-16 an
+  der Quelle geprüft (Wikisource, „The Alphabet-Cipher (1868)“): Jahr,
+  Schlüsselwort, Klartext und Geheimtext stimmen. Carroll schreibt, ohne
+  Schlüsselwort sei das Entziffern „impossible“; das Wort „unbreakable“
+  steht nicht im Text.
 
 ### Gliederung (Vorschlag, wartet auf Christophs OK)
 
