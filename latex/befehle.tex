@@ -105,6 +105,24 @@
   {\begin{aufgabe}{⚔}{Angriff}{Nr. #1}{cAngriff}\aufgabentitel{cAngriff}{#2}}
   {\end{aufgabe}}
 
+% --- Dateien für Greta ---
+% Die Textdateien der Etappen (Briefe, Übungstext) liegen im Repo unter
+% dateien/ und werden von master als GitHub Pages veröffentlicht. Die
+% Adresse ist kurz genug zum Abtippen; sie stimmt erst, wenn die Etappe auf
+% master angekommen ist.
+\newcommand{\dateienadresse}{https://cgommel.github.io/crypto-book/}
+\newcommand{\dateienlink}{\href{\dateienadresse}{\texttt{cgommel.github.io/crypto-book}}}
+% \dateisymbol: kleiner Pfeil in eine Schale, gezeichnet statt gesetzt (die
+% Symbolschrift hat kein Download-Zeichen). Größe folgt der Schrift (ex).
+\newcommand{\dateisymbol}{%
+  \tikz[baseline=0.05ex, x=1ex, y=1ex, line width=0.13ex, line cap=round, line join=round, cPython!75!black]{%
+    \draw (0.55,1.45) -- (0.55,0.42);
+    \draw (0.17,0.80) -- (0.55,0.42) -- (0.93,0.80);
+    \draw (0,0.28) -- (0,0) -- (1.1,0) -- (1.1,0.28);}}
+% \datei{name.txt}: Dateiname mit Download-Symbol, im PDF anklickbar. Für
+% jede Datei, die Greta von der Download-Seite holen muss.
+\newcommand{\datei}[1]{\href{\dateienadresse}{\texttt{#1}\kern0.12em\dateisymbol}}
+
 % --- Code-Snippet-Einbindung ---
 % \pythoncode{tagN/file.py} bindet eine Python-Datei vollständig ein.
 % Pfad ist relativ zu latex/code/. Die .py-Dateien sind eigenständig

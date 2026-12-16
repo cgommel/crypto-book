@@ -231,8 +231,12 @@
 % --- Spalten fester Höhe und Restfläche ---
 % \werkresthoehe misst, was auf der laufenden Seite noch frei ist. Erst
 % aufrufen, wenn auf der Seite schon etwas steht (sonst ist \pagegoal leer).
+% \nointerlineskip: Steht davor eine Zeile ohne Unterlänge (ein TikZ-Bild, eine
+% Textzeile), dann schöbe TeX sonst bis zu einem Zeilenabstand zwischen sie und
+% die folgende Spalte. Die Spalte wäre damit höher als der gemessene Rest und
+% rutschte auf die nächste Seite.
 \newcommand{\werkresthoehe}{%
-  \par\setlength{\werkrest}{\dimexpr\pagegoal-\pagetotal-1mm\relax}}
+  \par\setlength{\werkrest}{\dimexpr\pagegoal-\pagetotal-1mm\relax}\nointerlineskip}
 \newenvironment{werkspalte}[2][\werkrest]{%
   \begin{minipage}[t][#1][t]{#2}\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}%
     % Bezugspunkt an die Oberkante legen: sonst richtet sich die Spalte an der

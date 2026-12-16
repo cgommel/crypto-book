@@ -302,3 +302,109 @@ stimmt nur, wenn ab Seite 1 doppelseitig gedruckt wird (lange Kante).
 
 Die Lösungen stecken im selben PDF wie die Etappe. Wer sie Greta nicht
 mitgeben will, druckt nur bis zur Seite vor „Lösungen“.
+
+## 2026-12-16 — Etappe 3 durchgerechnet (noch kein Kapiteltext)
+
+Branch `feature/etappe3`. Besuchstag 1, Nachmittag: Vigenère bauen und
+brechen. Vorversuch mit Entwurf des Briefs: `latex/scripts/entwurf/etappe3_vorversuch.py`
+(wird zum Materialskript, sobald die Gliederung steht).
+
+### Zahlen
+
+- **Koinzidenzindex:** Deutsch 7,6 %, Zufall 3,8 %. Das sind dieselben beiden
+  Zahlen wie die Messlatte der Deutschpunkte aus Etappe 2 (beides ist die
+  Summe der quadrierten Anteile) — Greta kennt sie schon.
+- **Briefentwurf:** 438 Buchstaben, Schlüsselwort RAUPE. Häufigster
+  Geheimbuchstabe 7,1 % (statt 17 % für das E). Koinzidenzindex 4,4 %;
+  nach Spalten zerlegt bei Länge 5 und 10 jeweils 7,2 %, sonst 4,2 bis 4,5 %.
+- **Kasiski:** zwölf wiederholte Vierergruppen, Abstände 25, 40, 80, 200, 245,
+  265, 390 — alle durch 5 teilbar. Bei Dreiergruppen 33 von 40 Abständen.
+- **Spaltenbruch:** `caesar_brechen` aus Etappe 2 liefert je Spalte R, A, U, P, E.
+- **Wie viel Text braucht der Angriff** (ganzer Schlüssel richtig, Länge per
+  Koinzidenzindex, 400 Versuche): bei 100 Buchstaben 77 % (Schlüssellänge 3),
+  51 % (5), 16 % (7), 5 % (9); bei 200: 94 / 96 / 69 / 51 %; bei 300:
+  95 / 99 / 94 / 77 %; bei 500: 95 / 100 / 100 / 98 %.
+- **Carroll:** Schlüsselwort VIGILANCE, Klartext MEET ME ON TUESDAY EVENING AT
+  SEVEN ergibt nachgerechnet HMKBXEBPXPMYLLYRXIIQTOLTFGZZV. Am 2026-12-16 an
+  der Quelle geprüft (Wikisource, „The Alphabet-Cipher (1868)“): Jahr,
+  Schlüsselwort, Klartext und Geheimtext stimmen. Carroll schreibt, ohne
+  Schlüsselwort sei das Entziffern „impossible“; das Wort „unbreakable“
+  steht nicht im Text.
+
+## 2026-12-16 — Etappe 3 geschrieben („Ein Grinsen ohne Katze“)
+
+Christoph: „wir probieren das mal aus, wenn es an einem Tag nicht fertig wird,
+kein Problem“. Damit ist Besuchstag 1 im Entwurf vollständig. Branch
+`feature/etappe3`, nicht gemergt, nicht gepusht.
+
+**Aufbau:** Brief ohne Wortlücken (438 Buchstaben, Schlüsselwort RAUPE) →
+Brecher aus Etappe 2 scheitert → Vigenère von Hand (Quadrat oder Scheibe,
+Carrolls Beispiel) → `vigenere` in Python → Angriff 1: Kasiski von Hand an
+acht markierten Gruppen, danach alle Dreiergruppen in Python → Bleistift 2 und
+Python 3: Koinzidenzindex → Angriff 2: jede Spalte ein Cäsar, dazu die
+Abkürzung über den bekannten Briefanfang → Angriff 3 (Schnellspur):
+Trefferquoten messen → Rätsel zum Mitnehmen (TEEZEIT) → Forschungsauftrag
+Enigma.
+
+**Entscheidungen**
+
+- Wiederholungen sind vormarkiert (sieben echte, eine zufällige Dreiergruppe
+  als Ausreißer); das Suchen übernimmt danach Python. Gretas Aufgabe ist das
+  Schließen, nicht das Suchen.
+- Der Brief steht in Zeilen zu 35 Buchstaben: Vielfaches von 5 und 7, also
+  stehen bei beiden Briefen gleich verschlüsselte Buchstaben untereinander.
+  Platz eines Buchstabens = Zahl links + Zahl über der Spalte.
+- Der Koinzidenzindex ist Pflicht, die Trefferquoten sind Schnellspur.
+- Bekannter Klartext (LIEBE → RAUPE) ist als Brücke zur Enigma eingebaut.
+- Der Forschungsauftrag heißt „Bis zum nächsten Besuchstag“, nicht „über die
+  Weihnachtsferien“, damit das Blatt nicht an ein Datum gebunden ist. Er hat
+  bewusst keine Lösungen; Frage 7 lässt Greta an einem Simulator einen
+  Testwert erzeugen, den ihre Python-Enigma später treffen muss.
+- `\werkresthoehe` setzt jetzt `\nointerlineskip` (sonst rutschte eine Spalte
+  nach einem TikZ-Bild oder einer Textzeile auf die nächste Seite).
+
+**Bogenfolge im Anhang:** Übersicht · Doppelseite Brief/Protokoll ·
+Doppelseite Quadrat/Rätsel · Messbogen (links) · Enigma-Blatt (Vorder- und
+Rückseite). Kein Füllblatt. Einzel-PDF `pdf/chiffrenland-etappe3.pdf`, 28
+Seiten.
+
+**Geprüft:** `etappe3_material.py` endet mit 70 „ok“; `make alles` baut alle
+fünf PDFs ohne LaTeX-Fehler, Bogenprüfung für Buch und Einzel-PDF bestanden;
+Seiten am Bildschirm angesehen.
+
+**Nicht geprüft**
+
+- Kein Ausdruck. Schreibzeilen im Brief sind 4,7 mm breit (Etappe 1: 4,9 mm).
+- Zeiten (zusammen rund 125 Minuten) sind geschätzt; die Etappe ist voll.
+- Historische Angaben aus dem Gedächtnis, nicht an einer Quelle geprüft:
+  Bellaso 1553, Vigenère 1586, Kasiski 1863 (preußischer Major), Friedman
+  Anfang der 1920er-Jahre. Carroll 1868 ist an Wikisource geprüft (siehe oben).
+- Die Enigma-Einstellung in Frage 7 (Walzen I-II-III, Umkehrwalze B, Ringe A,
+  Stellung AAA, keine Stecker) ist eine übliche Testeinstellung; an einem
+  Simulator ausprobiert hat sie hier niemand.
+- Die Aussage in Lösung 3 (d), eine Schwelle von 6,5 koste bei kurzen Texten
+  Treffer, stützt sich auf einen einzelnen Lauf mit 300 Versuchen; im Buch
+  steht sie deshalb nur als Aufforderung zum Ausprobieren.
+
+**Offen:** Tenniels Raupe als Bild (verriete das Schlüsselwort, höchstens in
+der Lösung). `develop` ist 4 Commits vor `origin/develop`.
+
+## 2026-12-16 — Download-Seite für Gretas Dateien
+
+- Ordner `dateien/` wird von `master` als GitHub Pages veröffentlicht
+  (`.github/workflows/pages.yml`): <https://cgommel.github.io/crypto-book/>.
+  Handgeschriebenes HTML ohne fremde Ressourcen, Buchfarben.
+- Zwei Seiten, bewusst getrennt (Christoph): `index.html` = Material für die
+  Arbeit (Textdateien je Etappe), `loesungen.html` = Lösungen zur Verifikation
+  (`loesungen/loesung_*.py`). Die Materialseite nennt keine Lösungsdatei.
+- Einzige Quelle bleibt `latex/code/etappeN/`; `make dateien` kopiert,
+  `make test-code` prüft Gleichstand und Verlinkung
+  (`latex/scripts/dateien_abgleich.py`). Neue Etappe: Datei dort in `MATERIAL`
+  bzw. `LOESUNGEN` eintragen und auf der Seite verlinken.
+- Im Buch: `\datei{name.txt}` setzt hinter jeden Dateinamen ein gezeichnetes
+  Download-Zeichen (TikZ, weil die Symbolschrift keines hat); die
+  Materialzeile jeder Etappe erklärt es und nennt die Adresse.
+- Verworfen: gedruckter Linkzettel (Christoph: die eine Adresse genügt) und
+  Links auf `raw.githubusercontent.com` (nicht abtippbar).
+- Offen: Seite geht erst live, wenn der Stand auf `master` liegt und Pages im
+  Repo auf „GitHub Actions“ gestellt ist. HTML bisher nur lokal angesehen.
