@@ -408,3 +408,11 @@ der Lösung). `develop` ist 4 Commits vor `origin/develop`.
   Links auf `raw.githubusercontent.com` (nicht abtippbar).
 - Offen: Seite geht erst live, wenn der Stand auf `master` liegt und Pages im
   Repo auf „GitHub Actions“ gestellt ist. HTML bisher nur lokal angesehen.
+
+## 2026-12-16 — Release bei jedem Merge nach master
+
+Christoph will bei jedem Merge nach `master` eine GitHub-Release mit dem
+Gesamt-PDF und den Einzelheften. `release.yml` läuft dafür jetzt auch bei
+Push auf `master` und bildet den Tag selbst (`vJJJJ.MM.TT-hash`, der Hash
+hält mehrere Merges am selben Tag auseinander). Tags von Hand gehen weiter.
+In Kauf genommen: Auf `master` bauen `build` und `release` jeweils einmal.

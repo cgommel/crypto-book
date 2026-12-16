@@ -1,5 +1,5 @@
 ---
-stand: 79b36be
+stand: 9770770
 datum: 2026-12-16
 ---
 
@@ -38,16 +38,23 @@ deshalb vorher auf dem Host nach `latex/_gitinfo.tex`; im Container lässt
 - `.github/workflows/build.yml`: bei jedem Push und Pull-Request baut der
   Runner das Buch im selben Container (`make alles`) und lädt die PDFs als
   Artefakt `pdfs` hoch. Ein fehlerhafter Bastelbogen lässt den Lauf scheitern.
-- `.github/workflows/release.yml`: ein Tag der Form `v*` erzeugt eine
-  GitHub-Release mit allen PDFs als Assets:
+- `.github/workflows/release.yml`: **jeder Push auf `master`** (also jeder
+  Merge von `develop`) erzeugt eine GitHub-Release mit allen PDFs als Assets,
+  Gesamtbuch und Einzelhefte. Der Tag entsteht von selbst aus Commit-Datum
+  und Kurz-Hash (`v2026.12.16-3d753ee`). Die neueste Fassung hat feste
+  Adressen: `…/releases/latest` und
+  `…/releases/latest/download/chiffrenland-etappe3.pdf`.
+  Für eine benannte Fassung weiterhin von Hand:
 
   ```bash
   git tag v2026.12.14 && git push origin v2026.12.14
   ```
 
   Im Impressum steht dann der Tag-Name an der Stelle des Branches.
+- `.github/workflows/pages.yml`: veröffentlicht `dateien/` von `master` als
+  Download-Seite (siehe `dateien/README.md`).
 
-`make alles` ist das Sammelziel für beide Workflows; neue PDFs (Auszüge,
+`make alles` ist das Sammelziel für Build und Release; neue PDFs (Auszüge,
 Werkstattbögen) dort eintragen, dann landen sie automatisch in Artefakt und
 Release.
 
